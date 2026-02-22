@@ -28,8 +28,10 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust \
     com.android.sdv.sample.service_bundles_registry.apex_configurable \
     com.android.sdv.sample.service_bundles_registry.apex_with_invalid_sdv_metadata \
-    com.sdv.google.sample.multivd.ipv4 \
-    com.sdv.google.sample.multivd.vsock \
+    sdv_sample_multivd_ipv4_server \
+    sdv_sample_multivd_ipv4_client \
+    sdv_sample_multivd_vsock_server \
+    sdv_sample_multivd_vsock_client \
     com.sdv.google.sample.lifecycle.apex \
     com.sdv.google.sample.lifecycle.userid.apex \
     com.sdv.google.sample.orch.apex \
@@ -41,21 +43,21 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.qux \
     com.sdv.google.sample.vsidl_provider.apex_with_per_bundle_config_file \
     com.sdv.google.sample.vsidl_provider.apex_with_shared_config_file \
-    com.sdv.google.sample.vsidl_vhal_proxy_integration \
+    com.android.sdv.sample.vsidl_vhal_proxy_integration \
     com.sdv.google.sample.someip \
     com.sdv.google.sample.testing.sdv_dump \
     someip_samples_orch_config \
     hm_suspend_to_ram_test_vm_orch_config \
     cujs_orchestration_configurations \
     com.sdv.google.sample.update_manager.client \
-    com.sdv.google.test.authz.bar \
-    com.sdv.google.test.authz.foo \
-    com.sdv.google.test.authz.local_vm_acl_policy_provider \
+    com.android.sdv.test.authz.bar \
+    com.android.sdv.test.authz.foo \
+    com.android.sdv.test.authz.local_vm_acl_policy_provider \
     com.sdv.tm \
     com.android.sdv.sample.perf5 \
     com.android.sdv.sample.perf6 \
     com.android.sdv.sample.stresstest \
-    com.sdv.google.test_messages \
+    com.android.sdv.test_messages \
     android.sdv.samples.gateway \
     liblifecycle_cpp_service_bundle_test \
     sdv_flag_example \
@@ -86,8 +88,8 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     rochambeau_player_rs \
     rochambeau_judge_rs \
     com.sdv.google.sample.sqlite \
-    com.sdv.sample_oem.health.monitored \
-    com.sdv.sample_oem.health.monitoring \
+    com.android.sdv.sample.oem.health.monitored \
+    com.android.sdv.sample.oem.health.monitoring \
     sdv_dice_root_key_extraction_tool \
     com.sdv.someip \
     sdv_integration_test_health_monitored_service \
