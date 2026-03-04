@@ -39,10 +39,10 @@ SDV_CORE_SERVICES_PACKAGES += \
     $(SDV_SOMEIP_AGENT_MODULES) \
     $(SDV_SOMEIP_BROKER_CONFIG) \
     com.android.sdv.health \
-    com.sdv.google.orchestrator \
-    com.sdv.google.update_manager \
-    com.sdv.google.vsidl_provider \
-    google.sdv.dt \
+    com.android.sdv.orchestrator \
+    com.android.sdv.update_manager \
+    com.android.sdv.vsidl_provider \
+    com.android.sdv.dt \
     sdv_vsidl_provider_agent
 
 # The Communication Stack Agents
