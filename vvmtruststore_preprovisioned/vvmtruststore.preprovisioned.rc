@@ -34,7 +34,7 @@ on early-boot && property:ro.boot.sdv.preprovisioned_vvmtruststore=etc \
 #       it undoes any changes.
 on post-fs && property:ro.boot.sdv.preprovisioned_vvmtruststore=img
     # Mount it writable so that we can set file ownership and mode.
-    mount ext4 /dev/block/by-name/vvmtruststore /vvmtruststore noatime nosuid nodev noexec rw
+    mount ext4 ${ro.boot.sdv.vvmtruststore_device} /vvmtruststore noatime nosuid nodev noexec rw
     chown system system /vvmtruststore
     # drwxrwx--x: Service discovery runs using its own user but it's in the system group so write
     # permission must be granted for the group (i.e. for system).

@@ -18,11 +18,11 @@
 
 # mount read-only when locked and not preprovisioned
 on late-fs && property:ro.boot.sdv.boot_mode=locked
-    mount ext4 /dev/block/by-name/vvmtruststore /vvmtruststore noatime nosuid nodev noexec ro
+    mount ext4 ${ro.boot.sdv.vvmtruststore_device} /vvmtruststore noatime nosuid nodev noexec ro
 
 # mount writable when unlocked and not preprovisioned
 on late-fs && property:ro.boot.sdv.boot_mode=unlocked
-    mount ext4 /dev/block/by-name/vvmtruststore /vvmtruststore noatime nosuid nodev noexec rw
+    mount ext4 ${ro.boot.sdv.vvmtruststore_device} /vvmtruststore noatime nosuid nodev noexec rw
     # TODO: b/389638158 - Look into removing the need for fixing the file ownership and mode here.
     # Service discovery runs using its own user and in the system group, and, by default,
     # /vvmtruststore is owned by root. The owner and group must be changed in unlocked mode so
