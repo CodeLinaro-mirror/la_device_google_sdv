@@ -30,7 +30,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     sdv_sample_multivd_ipv4_client \
     sdv_sample_multivd_vsock_server \
     sdv_sample_multivd_vsock_client \
-    com.sdv.google.sample.lifecycle.apex \
+    com.android.sdv.sample.lifecycle \
     com.sdv.google.sample.lifecycle.userid.apex \
     com.android.sdv.test.orchestrator \
     com.android.sdv.sample.complex \
@@ -45,6 +45,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.vsidl_provider.apex_with_shared_config_file \
     com.android.sdv.sample.vsidl_vhal_proxy_integration \
     com.sdv.google.sample.someip \
+    carla_someip_client_cli \
     com.sdv.google.sample.testing.sdv_dump \
     someip_samples_orch_config \
     hm_suspend_to_ram_test_vm_orch_config \
