@@ -22,4 +22,4 @@ type native_sdv_gateway_test_service_exec, exec_type, file_type, vendor_file_typ
 # The sample binary can be triggered from init.
 init_daemon_domain(native_sdv_gateway_test_service)
 
-sdv_gateway_client_domain(native_sdv_gateway_test_service)
+sdv_gateway_native_client_domain(native_sdv_gateway_test_service)

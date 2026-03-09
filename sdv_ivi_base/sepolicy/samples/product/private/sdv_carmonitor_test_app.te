@@ -15,6 +15,8 @@
 type sdv_carmonitor_test_app, domain, coredomain;
 
 app_domain(sdv_carmonitor_test_app)
+# Needed for the testing the internet connectivity
+net_domain(sdv_carmonitor_test_app)
 allow sdv_carmonitor_test_app app_api_service:service_manager find;
 
 sdv_gateway_client_domain(sdv_carmonitor_test_app)

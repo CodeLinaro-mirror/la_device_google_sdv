@@ -36,6 +36,7 @@ allow platform_app sdv_privileged_gatewaynetworking_service:service_manager find
 # The SDV Gateway server uses service discovery.
 typeattribute sdv_gateway sdv_sd_client;
 
+# TODO: b/489961782 - Remove gateway dependency to RPC agent.
 # The SDV Gateway server uses the RPC agent.
 typeattribute sdv_gateway sdv_rpcagent_client;
 
