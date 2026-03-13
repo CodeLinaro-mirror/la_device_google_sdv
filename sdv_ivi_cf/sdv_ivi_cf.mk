@@ -79,10 +79,6 @@ PRODUCT_PACKAGES += vvmtruststore.rc
 # "MUST back up the keystore implementation with an isolated execution environment."
 PRODUCT_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 
-# Runtime Resource Overlay for Connectivity service.
-PRODUCT_PACKAGES += \
-    sdv_ivi_cf_overlay_connectivity
-
 # Contains all the FQINs that sample OEM native services on the vendor partition can register.
 # Using the PRODUCT_COPY_FILES build variable instead of a Soong module to allow different (OEM)
 # targets to define different /vendor/etc/sdv_native_services_names files.

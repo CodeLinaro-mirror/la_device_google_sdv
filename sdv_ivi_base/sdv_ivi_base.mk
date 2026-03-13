@@ -52,20 +52,6 @@ ENABLE_AUTO_ETHERNET := false
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_base/config.fs
 
-# Trigger the Java SDV Gateway networking service to start early:
-# The system server loads sdv_gatewaynetworking_service_loader_service and
-# brings up the SDV Gateway networking service before BOOT_COMPLETED.
-DEVICE_PACKAGE_OVERLAYS += device/google/sdv/sdv_ivi_base/device_overlays
-PRODUCT_PACKAGES += sdv_gatewaynetworking_service_loader_service
-# The order of the modules in the PRODUCT_SYSTEM_SERVER_JARS is important:
-# if X depends on Y, then Y should precede X on the list.
-# This makefile must be added after the AOSP makefile to avoid build errors. Or
-# set PRODUCT_BROKEN_SUBOPTIMAL_ORDER_OF_SYSTEM_SERVER_JARS to true to allow
-# for a non-optimal order of jars on the system server classpath.
-PRODUCT_SYSTEM_SERVER_JARS += sdv_gatewaynetworking_service_loader_service
-
-PRODUCT_PACKAGES += device_google_sdv_ivi_sample_vendor_native_services_permissions
-
 # Perfetto packages for tracing
 PRODUCT_PACKAGES_DEBUG += \
     perfetto \
