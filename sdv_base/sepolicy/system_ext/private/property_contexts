@@ -42,7 +42,7 @@ ro.boot.sdv.authz.enable u:object_r:bootloader_prop:s0 exact enum permissions_on
 #  - strict: Both permissions and ACLs are checked, access granted only if both the checks pass.
 #  - disabled: Authz is completely disabled.
 # Legacy values, to be removed after SDV 2.0 branch cut:
-#  - true == lenient
+#  - true == permissions_only
 #  - false == disabled
 sdv.authz.enable u:object_r:sdv_authz_enable_prop:s0 exact enum permissions_only acls_only lenient strict disabled true false
 
