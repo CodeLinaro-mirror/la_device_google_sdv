@@ -94,9 +94,10 @@ PRODUCT_COPY_FILES += \
 include device/google/sdv/sdv_core_base/sdv_core_base.mk
 # Writable partition mount point for SDV OemUpdater.
 # Run with:
-# cvd create --custom_partition_path="$OUT/oem_ab.img;$OUT/oem_ab.img;$OUT/oem_ab_metadata.img"
+# cvd create --custom_partition_path="$OUT/oem_ab_a.img;$OUT/oem_ab_b.img;$OUT/oem_ab_metadata.img"
 include device/google/sdv/sdv_core_base/oem_ab/oem_ab.mk
 include device/google/sdv/sdv_core_base/oem_ab/oem_ab_metadata.mk
+include device/google/sdv/sdv_core_base/oem_ab/oem_ab_update.mk
 include device/google/sdv/sdv_arm64/sdv_arm64.mk
 
 include device/google/sdv/sdv_core_base/sepolicy/samples/device_sepolicy.mk

@@ -18,6 +18,7 @@ import /system/etc/init/init.sdv_core_base.rc
 import /system_ext/etc/init/vvmtruststore.rc
 import /product/etc/init/vvmtruststore.preprovisioned.rc
 import /product/etc/init/hw/ethernet.sdv_arm64.rc
+import /product/etc/init/oem_partition.rc
 import /vendor/etc/init/android.sdv.hardware.security.keymint-service.nonsecure.rc
 
 on boot

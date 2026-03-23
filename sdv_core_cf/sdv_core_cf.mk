@@ -73,9 +73,10 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
 include device/google/sdv/sdv_core_base/sdv_core_base.mk
 # Writable partition mount point for SDV OemUpdater.
 # Run with:
-# cvd create --custom_partition_path="$OUT/oem_ab.img;$OUT/oem_ab.img;$OUT/oem_ab_metadata.img"
+# cvd create --custom_partition_path="$OUT/oem_ab_a.img;$OUT/oem_ab_b.img;$OUT/oem_ab_metadata.img"
 include device/google/sdv/sdv_core_base/oem_ab/oem_ab.mk
 include device/google/sdv/sdv_core_base/oem_ab/oem_ab_metadata.mk
+include device/google/sdv/sdv_core_base/oem_ab/oem_ab_update.mk
 include device/google/sdv/sdv_cf/sdv_cf.mk
 
 include device/google/sdv/sdv_base/sdv_samples_base_services.mk
@@ -118,11 +119,6 @@ PRODUCT_COPY_FILES += \
 
 # An example lifecycle config file.
 PRODUCT_PACKAGES += lifecycle_config.textproto
-
-# OemUpdater scripts used for initialization.
-PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_core_cf/oem_partition.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/oem_partition.rc \
-    device/google/sdv/sdv_core_cf/recover_oem_partition.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/recover_oem_partition.sh
 
 # The Rust implementation of the non-secure, pure software KeyMint vendor HAL extended with test
 # functionalities for SDV. Among others, the KeyMint HAL provides the
