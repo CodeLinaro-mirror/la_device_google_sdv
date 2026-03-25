@@ -180,10 +180,6 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/seriallogging.rc:vendor/etc/init/seriallogging.rc \
     device/google/sdv/sdv_core_base/initial_boot_checkpoint.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/initial_boot_checkpoint.sh \
 
-# TODO: b/408956504 - merge init_open_dice_service.rc into init_open_dice.rc and remove this.
-PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_base/init_open_dice_service.rc:system_ext/etc/init/init_open_dice_service.rc
-
 PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
     ro.soc.model=$(PRODUCT_DEVICE)
@@ -193,7 +189,8 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.hardware.type=automotive \
-    ro.logd.size=8M
+    ro.logd.size=8M \
+    ro.sdv.profile?=core
 
 
 
@@ -292,10 +289,14 @@ PRODUCT_PACKAGES += \
   update_engine_nonetd \
   update_verifier \
 
+# Add support for Android feature flags
+PRODUCT_PACKAGES += \
+    aflags \
+    com.android.configinfrastructure \
+
 # Utilities for debugging updates
 PRODUCT_PACKAGES_DEBUG += \
   update_engine_client \
 
 PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_core_base/sdv_native_services_names:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sdv_native_services_names
-
