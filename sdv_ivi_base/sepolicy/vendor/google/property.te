@@ -12,8 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# According to system/core/libcutils/include/private/android_filesystem_config.
-# Use the first number in the reserved range for each partition. OEM may customize if needed.
-
-[AID_VENDOR_SDV_SAMPLE]
-value: 2902
+# A vendor property stating wether the RPC network interface is ready.
+vendor_public_prop(vendor_sdv_rpc_ethernet_ready_prop)
+vendor_public_prop(vendor_sdv_rpc_ethernet_available_prop)

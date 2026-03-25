@@ -22,8 +22,8 @@ IP="192.168.98.118"
 
 echo Setting IP address for eth1: $IP > /dev/kmsg
 
-ip addr add "$IP/24" dev eth1
+ifconfig eth1 $IP
 ip route add 224.0.0.0/4 dev eth1
-ip link set eth1 up
+ifconfig eth1 up
 
 echo "sdv-ethernet-setup has started successfully"
