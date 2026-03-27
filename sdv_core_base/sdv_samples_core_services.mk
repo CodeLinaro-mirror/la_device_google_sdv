@@ -64,6 +64,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.perf5 \
     com.android.sdv.sample.perf6 \
     com.android.sdv.sample.stresstest \
+    com.android.sdv.sample.vsidl \
     com.android.sdv.test_messages \
     com.android.sdv.samples.gateway \
     liblifecycle_cpp_service_bundle_test \
