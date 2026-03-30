@@ -40,6 +40,13 @@ typeattribute sdv_gateway sdv_sd_client;
 # The SDV Gateway server uses the RPC agent.
 typeattribute sdv_gateway sdv_rpcagent_client;
 
+# Allow SDV discover and call data tunnel agent AIDL
+# This is still required as SDV Gateway proxies the subscription request.
+# TODO: b/443681168 - Remove this rule after DT subscription logic is removed from gateway.
+binder_call(sdv_gateway, sdv_dt_agent)
+binder_call(sdv_dt_agent, sdv_gateway)
+allow sdv_gateway sdv_dt_service:service_manager find;
+
 # The SDV Gateway uses the privileged interface of SD.
 allow sdv_gateway sdv_privileged_sd_service:service_manager find;
 
@@ -74,11 +81,6 @@ allow sdv_gateway_client sdv_gateway_service:service_manager find;
 binder_call(sdv_gateway_client, sdv_sd_server)
 binder_call(sdv_sd_server, sdv_gateway_client)
 allow sdv_gateway_client sdv_sd_service:service_manager find;
-
-# TODO: b/462005657 - Clean-up SELinux rules for DT use of memfd.
-allow sdv_dt_server sdv_dt_client:memfd_file { read write map };
-allow sdv_dt_client sdv_dt_server:memfd_file { read write map };
-allow sdv_dt_client sdv_dt_client:memfd_file { read write map };
 
 # The SDV Gateway client must NOT bypass the SDV Gateway.
 # TODO: b/391793350 - Remove the rules if they become redundant.

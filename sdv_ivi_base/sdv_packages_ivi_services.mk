@@ -32,7 +32,8 @@ SDV_IVI_SERVICES_PACKAGES += \
 SDV_IVI_SERVICES_PACKAGES += google.sdv.data_tunnel-service.xml
 SDV_IVI_SERVICES_PACKAGES += \
     rpcagent \
-    sdv_sd_agent_no_vpm
+    sdv_sd_agent_no_vpm \
+    dt_agent_ivi
 
 # Vehicle HAL is already included in PRODUCT_PACKAGES, but it must also be part of
 # SDV_IVI_SERVICES_PACKAGES for inclusion in the PDK binary as well.
