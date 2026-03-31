@@ -31,6 +31,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += com.google.cf.vulkan.with_hal
 PRODUCT_VENDOR_PROPERTIES += ro.vulkan.apex=com.google.cf.vulkan
 
+PRODUCT_SYSTEM_PROPERTIES += ro.sdv.profile=media
+
 $(call soong_config_set,cvd,RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL,$(RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL))
 PRODUCT_PACKAGES += com.google.cf.gralloc
 PRODUCT_PACKAGES += \
@@ -53,5 +55,10 @@ PRODUCT_PACKAGES += \
     libtinyalsav2 \
 
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_media_base/init.sdv_media_base.rc:system/etc/init/init.sdv_media_base.rc \
-    device/google/sdv/sdv_media_base/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    device/google/sdv/sdv_media_base/init.sdv_media_base.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.sdv_media_base.rc
+
+# In Android, /vendor/etc/ueventd.rc is loaded automatically, but, by default, no other ueventd
+# entries. To enable multiple ueventd.rc files, SDV Core's ueventd.rc import all ueventd.rc files
+# from /vendor/etc/sdv_core_ueventd/
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_media_base/ueventd.sdv_media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/sdv_core_ueventd/ueventd.sdv_media.rc

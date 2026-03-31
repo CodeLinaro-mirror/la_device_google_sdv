@@ -1,0 +1,48 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+#####################################
+# sdv_gateway_client_domain(domain)
+# Adds all the necessary permissions to the domain required to use the SDV gateway.
+define(`sdv_gateway_client_domain', `
+typeattribute $1 sdv_gateway_client;
+
+# A subset of the netdomain permssions that are requried for the SDV Gateway. These consist of:
+#
+#    1. creating TCP connections required for SDV RPC
+#    2. android_setprocnetwork()
+
+# Bind to ports.
+allow $1 node_type:tcp_socket node_bind;
+
+allow $1 self:tcp_socket create_stream_socket_perms;
+# Required for android_setprocnetwork
+allow $1 self:udp_socket { create getopt setopt };
+
+# Connect to ports.
+allow $1 port_type:tcp_socket name_connect;
+
+# Talks to netd via dnsproxyd socket.
+unix_socket_connect($1, dnsproxyd, netd)
+
+# Talks to netd via fwmarkd socket.
+unix_socket_connect($1, fwmarkd, netd)
+
+# Allow netd to operate on sockets that are passed to it.
+allow netd $1:tcp_socket { read write getattr setattr getopt setopt };
+allow netd $1:fd use;
+
+# Required for android_setprocnetwork
+allow netd $1:udp_socket { read write getopt setopt };
+')
