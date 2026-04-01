@@ -12,9 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Defines SDV Telemetry service.
-type sdv_telemetry_service, protected_service, service_manager_type;
+# SDV Telemetry agent can find and use data tunnel service
+typeattribute sdv_telemetry sdv_dt_client;
 
-# TODO: b/343460855 Remove Configurable Publisher from base and move to ivi after RPC support is available
-# Defines SDV Configurable Publisher Registry service.
-type sdv_configurable_publisher_registry_service, protected_service, service_manager_type;
+# SDV Telemetry agent calls Service Discovery.
+typeattribute sdv_telemetry sdv_sd_client;
+
+# SDV Telemetry agent calls RPC Agent.
+typeattribute sdv_telemetry sdv_rpcagent_client;
+
+# SDV Telemetry agent is a power state client
+typeattribute sdv_telemetry sdv_vpm_agent_notification_client;
+
+system_restricted_prop(sdv_telemetry_prop)
+set_prop(sdv_telemetry, sdv_telemetry_prop)

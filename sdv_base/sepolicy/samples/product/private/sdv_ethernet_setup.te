@@ -53,7 +53,10 @@ allow sdv_ethernet_setup tmpfs:dir { add_name create mounton write };
 allow sdv_ethernet_setup tmpfs:file { create mounton open read };
 allow sdv_ethernet_setup nsfs:file { open read };
 allow sdv_ethernet_setup proc_filesystems:file { getattr open read };
-allow sdv_ethernet_setup self:capability sys_admin;
+allow sdv_ethernet_setup self:capability { sys_admin sys_module };
+
+allow sdv_ethernet_setup self:netlink_route_socket nlmsg;
+allowxperm network_stack self:netlink_route_socket nlmsg RTM_NEWLINK;
 
 # Required for `sysctl -w net.ipv4.ip_local_port_range="min max"`
 allow sdv_ethernet_setup proc_net:file { getattr open read write };
