@@ -68,7 +68,7 @@ To build a sample OEM partition and run SDV with it mounted on `/oem_ab`:
 source build/envsetup.sh
 lunch sdv_core_cf-trunk_staging-userdebug
 m
-cvd create --custom_partition_path=$OUT/oem_ab.img
+cvd create --custom_partition_path=$OUT/oem_ab_a.img
 ```
 
 ### Configuration
@@ -103,7 +103,21 @@ To mount the custom partition with Cuttlefish:
 *   Run Cuttlefish and pass the custom partition image when starting.
 
     ```
-    cvd create --custom_partition_path=$OUT/oem_ab.img
+    cvd create --custom_partition_path=$OUT/oem_ab_a.img
     ```
 
 The VM will boot and expose the OEM partition contents under `/oem_ab` path.
+
+### Updates
+
+Including `sdv_core_base/oem_ab/oem_ab_update.mk` for a target allows using the
+OEM A/B partition update sample implementation. When launching a Cuttlefish VM,
+the OEM A, B, and metadata partitions need to be passed:
+
+```sh
+cvd create --custom_partition_path="$OUT/oem_ab_a.img;$OUT/oem_ab_b.img;$OUT/oem_ab_metadata.img"
+```
+
+See
+`system/software_defined_vehicle/samples/oem_partition_update_client/README.md`
+for more details on the sample implementation.

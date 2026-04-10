@@ -41,6 +41,12 @@ LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.sdv.rc
 # TODO: b/411429498 - Revert the RPC network interface to sdv_rpc.
 SDV_RPC_INTERFACE ?= eth0
 
+# SDV OemUpdater block device properties.
+BOARD_BOOTCONFIG += \
+    androidboot.sdv.oem_slot_a_device=/dev/block/by-name/oem_a \
+    androidboot.sdv.oem_slot_b_device=/dev/block/by-name/oem_b \
+    androidboot.sdv.oem_metadata_device=/dev/block/by-name/oem_ab_metadata
+
 include device/google/sdv/sdv_core_base/BoardConfig.mk
 
 include device/google/sdv/sdv_core_base/sepolicy/samples/board_sepolicy.mk
