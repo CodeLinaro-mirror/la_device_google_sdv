@@ -43,9 +43,8 @@ SDV_RPC_INTERFACE ?= eth0
 
 # SDV OemUpdater block device properties.
 BOARD_BOOTCONFIG += \
-    androidboot.sdv.oem_slot_a_device=/dev/block/by-name/oem_a \
-    androidboot.sdv.oem_slot_b_device=/dev/block/by-name/oem_b \
-    androidboot.sdv.oem_metadata_device=/dev/block/by-name/oem_ab_metadata
+    androidboot.sdv.oem_slot_a_device=/dev/block/by-name/oem_ab_a \
+    androidboot.sdv.oem_slot_b_device=/dev/block/by-name/oem_ab_b
 
 include device/google/sdv/sdv_core_base/BoardConfig.mk
 
