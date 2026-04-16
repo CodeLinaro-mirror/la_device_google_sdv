@@ -47,6 +47,8 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.someip \
     carla_someip_client_cli \
     com.sdv.google.sample.testing.sdv_dump \
+    com.google.sdv.sample.qos_scheduling \
+    com_google_sdv_sample_qos_scheduling_orchestration_configurations \
     someip_samples_orch_config \
     hm_suspend_to_ram_test_vm_orch_config \
     cujs_orchestration_configurations \
@@ -54,7 +56,9 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.test.authz.bar \
     com.android.sdv.test.authz.foo \
     com.android.sdv.test.authz.local_vm_acl_policy_provider \
-    com.android.sdv.sample.vsidl \
+    com.android.sdv.test.permissions.bar \
+    com.android.sdv.test.permissions.foo \
+    com.android.sdv.sample.quickstart \
     com.android.sdv.sample.compatibility.latest \
     com.android.sdv.sample.compatibility.stable \
     com.android.sdv.sample.perf5 \
@@ -93,6 +97,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.sqlite \
     com.android.sdv.sample.oem.health.monitored \
     com.android.sdv.sample.oem.health.monitoring \
+    com.android.sdv.sample.oem.health.qos_monitoring \
     sdv_dice_root_key_extraction_tool \
     com.android.sdv.someip \
     sdv_integration_test_health_monitored_service \
