@@ -17,46 +17,53 @@
 # These are not included in sdv_core_base.mk. Targets need to include them explicitly.
 
 SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
-    com.sdv.google.sample.apex.consumer \
-    com.sdv.google.sample.apex.provider \
+    com.android.sdv.sample.apex.consumer \
+    com.android.sdv.sample.apex.provider \
     sdv_apex_update_sample_catalog_files-vsidl-config.binpb \
-    com.sdv.google.sample.hello.apex \
-    com.sdv.google.sample.test1 \
-    com.sdv.google.sample.logging \
+    com.android.sdv.sample.logging \
     com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_cpp \
     com.android.sdv.sample.service_bundles_registry.apex_with_one_service_bundle_rust \
     com.android.sdv.sample.service_bundles_registry.apex_with_two_service_bundles_cpp_rust \
     com.android.sdv.sample.service_bundles_registry.apex_configurable \
     com.android.sdv.sample.service_bundles_registry.apex_with_invalid_sdv_metadata \
-    com.sdv.google.sample.multivd.ipv4 \
-    com.sdv.google.sample.multivd.vsock \
-    com.sdv.google.sample.lifecycle.apex \
-    com.sdv.google.sample.lifecycle.userid.apex \
-    com.sdv.google.sample.orch.apex \
-    com.sdv.google.sample.updatable_flags.apex.test \
+    sdv_sample_multivd_ipv4_server \
+    sdv_sample_multivd_ipv4_client \
+    sdv_sample_multivd_vsock_server \
+    sdv_sample_multivd_vsock_client \
+    com.android.sdv.sample.lifecycle \
+    com.android.sdv.sample.lifecycle.userid \
+    com.android.sdv.test.orchestrator \
     com.android.sdv.sample.complex \
     com.android.sdv.sample.bar \
     com.android.sdv.sample.baz \
     com.android.sdv.sample.foo \
     com.android.sdv.sample.qux \
-    com.sdv.google.sample.vsidl_provider.apex_with_per_bundle_config_file \
-    com.sdv.google.sample.vsidl_provider.apex_with_shared_config_file \
+    com.android.sdv.sample.hello.apex \
+    com.android.sdv.sample.test1 \
+    com.android.sdv.sample.updatable_flags \
+    com.android.sdv.sample.vsidl_provider.apex_with_per_bundle_config_file \
+    com.android.sdv.sample.vsidl_provider.apex_with_shared_config_file \
     com.android.sdv.sample.vsidl_vhal_proxy_integration \
-    com.sdv.google.sample.someip \
+    com.android.sdv.sample.someip \
+    carla_someip_client_cli \
     com.sdv.google.sample.testing.sdv_dump \
     someip_samples_orch_config \
     hm_suspend_to_ram_test_vm_orch_config \
     cujs_orchestration_configurations \
-    com.sdv.google.sample.update_manager.client \
+    com.android.sdv.sample.update_manager.client \
     com.android.sdv.test.authz.bar \
     com.android.sdv.test.authz.foo \
-    com.sdv.google.test.authz.local_vm_acl_policy_provider \
-    com.sdv.tm \
+    com.android.sdv.test.authz.local_vm_acl_policy_provider \
+    com.android.sdv.test.permissions.bar \
+    com.android.sdv.test.permissions.foo \
+    com.android.sdv.sample.vsidl \
+    com.android.sdv.sample.compatibility.latest \
+    com.android.sdv.sample.compatibility.stable \
     com.android.sdv.sample.perf5 \
     com.android.sdv.sample.perf6 \
     com.android.sdv.sample.stresstest \
     com.android.sdv.test_messages \
-    android.sdv.samples.gateway \
+    com.android.sdv.samples.gateway \
     liblifecycle_cpp_service_bundle_test \
     sdv_flag_example \
     sdv_oem_partition_update_client \
@@ -76,20 +83,20 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     sdv_vsomeip_robustness_tester \
     orch_custom_mode_sample \
     persistent_binder_test_service \
-    com.sdv.google.sample.orchestration \
+    com.android.sdv.sample.orchestrator \
     sdv_service_bundle \
     sdv_tire_pressure \
     sdv_range_remaining_subscriber \
     someip_catalog_protos_with_bp_file-vsidl-config.binpb \
-    com.sdv.google.sample.tracing \
+    com.android.sdv.sample.tracing \
     sdv_server_rust_tracing_sample \
     rochambeau_player_rs \
     rochambeau_judge_rs \
-    com.sdv.google.sample.sqlite \
+    com.android.sdv.sample.sqlite \
     com.android.sdv.sample.oem.health.monitored \
     com.android.sdv.sample.oem.health.monitoring \
     sdv_dice_root_key_extraction_tool \
-    com.sdv.someip \
+    com.android.sdv.someip \
     sdv_integration_test_health_monitored_service \
     sdv_vsomeip_vehicle_health_monitor_sample_target \
     telemetry_catalog_protos_with_bp_file-vsidl-config.binpb \
@@ -103,7 +110,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     update_engine_product_partition_post_install \
     update_engine_system_partition_post_install
 
-# TODO: b/361610453 - include in com.sdv.google.sample.logging
+# TODO: b/361610453 - include in com.android.sdv.sample.logging
 SDV_CORE_SERVICES_SAMPLES_PACKAGES += structured_logging_sdv_rust_sample
 
 SDV_CORE_SERVICES_HOST_SAMPLES_PACKAGES += \

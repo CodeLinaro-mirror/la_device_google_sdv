@@ -12,13 +12,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# virtio-gpu
-/dev/dri/card0 0660 system graphics
-/dev/dri/controlD64 0660 system graphics
-/dev/dri/renderD128 0666 system graphics
-
-# virtio-video cameras, v4l2loopback
-/dev/video* 0660 system camera
-
-# Open-dice devices
-/dev/open-dice0 0660 system_ext_init_open_dice system_ext_init_open_dice
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/samples/product/private
