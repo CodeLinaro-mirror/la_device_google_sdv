@@ -49,6 +49,11 @@ import /system/etc/init/update_engine_nonetd.rc
 import /system/etc/init/update_verifier.rc
 
 # TODO: b/267320398 - Not present on -user builds, same as TODO above
+# The .rc files below are needed to enable 'adb remount' on SDV.
+import /system/etc/init/gsid.rc
+import /system/etc/init/clean_scratch_files.rc
+
+# TODO: b/267320398 - Not present on -user builds, same as TODO above
 # atrace.rc is required by Perfetto as well, since it sets up tracefs permissions.
 import /system/etc/init/perfetto.rc
 import /system/etc/init/atrace.rc
