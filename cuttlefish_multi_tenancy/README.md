@@ -27,7 +27,7 @@ Setup the environment and build the SDV Core VM.
 ```shell
 export OUT_DIR=out_sdv_core
 source build/envsetup.sh
-lunch sdv_core_cf-trunk_staging-userdebug
+lunch aosp_cf_x86_64_sdv_core-trunk_staging-userdebug
 m
 ```
 
@@ -36,8 +36,8 @@ m
 Multi-tenancy requires a canonical configuration that describes the
 configuration for host and the guest machines. Note that the Cuttlefish
 configuration selected in the `android-info.txt`, for instance,
-`sdv_core_cf/config/config_sdv.json`, is still taking affect, the canonical
-configuration works on top of that.
+`aosp_cf_x86_64_sdv_core/config/config_sdv.json`, is still taking affect, the
+canonical configuration works on top of that.
 
 Complete the canonical configuration in the `two-core-vms-example.json` file and
 replace the `<REPLACE_THIS_BY_REPO_ROOT>` by the absolute path to your Android
