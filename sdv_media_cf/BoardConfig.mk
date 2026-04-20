@@ -34,7 +34,7 @@ include device/google/sdv/sdv_media_base/BoardConfig.mk
 # We can't put it in sdv_media_base/BoardConfig.mk, because we end up with
 # duplicated entry for sdv_media_arm64:
 # * one from sdv_media_base,
-# * one from sdv_core_arm64 which requires virtio_dma_buf.ko even without
+# * one from aosp_cf_arm64_sdv_core which requires virtio_dma_buf.ko even without
 #   virtio-gpu.
 # The build system doesn't allow this, so we put the dependency in the
 # Cuttlefish-specific BoardConfig.mk instead.

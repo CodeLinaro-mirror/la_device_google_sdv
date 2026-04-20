@@ -35,8 +35,8 @@ PRODUCT_PACKAGES += \
     vvmtruststore_instance3_etc_uds_certs \
     vvmtruststore_instance3_etc_uds_pubs
 
-PRODUCT_COPY_FILES += device/google/sdv/sdv_core_arm64/ethernet/ethernet.sdv_arm64.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.sdv_arm64.sh
-PRODUCT_COPY_FILES += device/google/sdv/sdv_core_arm64/ethernet/ethernet.sdv_arm64.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/hw/ethernet.sdv_arm64.rc
+PRODUCT_COPY_FILES += device/google/sdv/aosp_cf_arm64_sdv_core/ethernet/ethernet.sdv_arm64.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.sdv_arm64.sh
+PRODUCT_COPY_FILES += device/google/sdv/aosp_cf_arm64_sdv_core/ethernet/ethernet.sdv_arm64.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/hw/ethernet.sdv_arm64.rc
 
 # vvmtruststore mounting logic
 PRODUCT_PACKAGES += vvmtruststore.rc

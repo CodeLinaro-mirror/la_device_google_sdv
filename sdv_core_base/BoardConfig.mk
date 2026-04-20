@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # Put here the common configurations between all SDV core targets:
-# * sdv_core_arm64
+# * aosp_cf_arm64_sdv_core
 # * aosp_cf_x86_64_sdv_core
 
 LOCAL_ANDROIDBOOT_HARDWARE := sdv
