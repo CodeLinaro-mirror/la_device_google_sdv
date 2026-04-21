@@ -37,7 +37,6 @@ service sdv_gateway /system_ext/bin/sdv_gateway
     disabled
     user sdv_dt_agent
     group system
-    enter_namespace net /mnt/run/sdv_dt_ns
 
 # Declare the SDV RPCagent.
 service rpcagent /system_ext/bin/rpcagent
@@ -46,6 +45,13 @@ service rpcagent /system_ext/bin/rpcagent
     user sdv_rpc_agent
     group system
     enter_namespace net /mnt/run/sdv_rpc_ns
+
+service sdv_dt_agent /system_ext/bin/dt_agent_ivi
+    class core
+    disabled
+    user sdv_dt_agent
+    group system
+    enter_namespace net /mnt/run/sdv_dt_ns
 
 # Declare the SDV IVI Runtime
 # SDV IVI RT does not own any resources.
@@ -64,6 +70,7 @@ on property:ro.sdv.ethernet.ready=true
     start sdv_gateway
     start sdv_sd_agent
     start rpcagent
+    start sdv_dt_agent
 
 service sdv_vsidl_provider_agent  /system_ext/bin/sdv_empty_vsidl_provider_agent_for_ivi
     class core

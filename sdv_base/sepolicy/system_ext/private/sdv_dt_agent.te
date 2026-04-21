@@ -14,6 +14,10 @@
 
 core_service(sdv_dt_agent)
 
+# Information from the binder services served by the agent as well as their (custom) binder dump()
+# is allowed to be collected in bugreports.
+dump_sdv_agent(sdv_dt_agent)
+
 # Data Tunnel Agent can use sockets
 net_domain(sdv_dt_agent)
 
