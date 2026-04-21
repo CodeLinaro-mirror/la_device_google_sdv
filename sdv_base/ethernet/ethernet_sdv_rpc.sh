@@ -30,6 +30,10 @@ fi
 ip addr add "$IP/24" dev sdv_rpc
 ip link set sdv_rpc up
 
+# TODO: b/476114552 - Remove once new RPC agent is available. Now loopback enables connectivity
+# between clients and servers on the same VM, used by unit tests.
+ip link set dev lo up
+
 # Setting up an arbitrary port range for automatic port selection for the services that uses
 # sdv_rpc, which is only the SDV RPCAgent.
 # -q instructs sysctl not to print the value to the standard output after writing it.
