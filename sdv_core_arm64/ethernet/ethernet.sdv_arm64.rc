@@ -45,7 +45,8 @@ service sdv-ethernet-setup /product/bin/ethernet/ethernet.sdv_arm64.sh
     oneshot
 
 # Create the network interfaces in separate network namespaces.
-service sdv-ethernet-namespace-setup /product/bin/ethernet/ethernet_namespace_setup.sh eth0
+# TODO: b/493533177 - Remove "--no_sdv_rpc_ns" flag
+service sdv-ethernet-namespace-setup /product/bin/ethernet/ethernet_namespace_setup.sh eth0 --no_sdv_rpc_ns
     class core
     user root
     group shell
