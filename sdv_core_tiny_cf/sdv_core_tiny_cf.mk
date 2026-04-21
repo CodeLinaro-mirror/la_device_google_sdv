@@ -12,15 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
-#
-# sdv_core_tiny_cf is a lunch target that implements the SDV Core
-# functionality and excludes all samples except of update manager
-# client sample.
+# DEPRECATED: sdv_core_tiny_cf is deprecated and will be removed soon.
+# Please use aosp_cf_x86_64_sdv_core_tiny instead.
+
+$(call inherit-product, device/google/sdv/aosp_cf_x86_64_sdv_core_tiny/aosp_cf_x86_64_sdv_core_tiny.mk)
 
 PRODUCT_NAME := sdv_core_tiny_cf
 PRODUCT_DEVICE := sdv_core_tiny_cf
-
-SDV_CORE_TINY_IMAGE := true
-
-include device/google/sdv/sdv_core_cf/sdv_core_cf.mk

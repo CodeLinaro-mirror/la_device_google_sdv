@@ -14,7 +14,7 @@
 # limitations under the License.
 
 # This script is used to handle the case where neither of a system's slots are marked as successful.
-# This happens on the `sdv_core_cf` target after starting for the first time with `cvd create`.
+# This happens on the `aosp_cf_x86_64_sdv_core` target after starting for the first time with `cvd create`.
 # In this scenario, the /data partition is mounted in checkpoint mode. IVold::commitChanges() needs
 # to be called to ensure that any data written during this boot is not lost when the system is
 # rebooted. Calling this function also marks the current slot as successful, which ensures this

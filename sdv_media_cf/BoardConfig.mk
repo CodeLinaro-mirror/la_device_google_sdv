@@ -15,9 +15,9 @@
 # SDV Media specific board config shall go into this file.
 
 # This is usually set by sdv_core_base/BoardConfig (through
-# sdv_core_cf/BoardConfig.mk), but we want to add media-specific init logic on
+# aosp_cf_x86_64_sdv_core/BoardConfig.mk), but we want to add media-specific init logic on
 # top of that one. Because we set this everywhere with ?=, the first definition
-# applies. We need to make sure this is set before sdv_core_cf/BoardConfig.mk.
+# applies. We need to make sure this is set before aosp_cf_x86_64_sdv_core/BoardConfig.mk.
 #
 # TODO: b/267320398 - clean this up once automatic importing of .rc files from
 # /etc/init/ works.
@@ -25,7 +25,7 @@ LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.sdv_media_cf.rc
 
 # Note: include order matters, sdv_media may need to override some of the
 # settings defined in core.
-include device/google/sdv/sdv_core_cf/BoardConfig.mk
+include device/google/sdv/aosp_cf_x86_64_sdv_core/BoardConfig.mk
 include device/google/sdv/sdv_media_base/BoardConfig.mk
 
 # virtio-gpu.ko depends on symbols defined in virtio_dma_buf.ko. Without this,

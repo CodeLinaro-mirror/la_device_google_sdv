@@ -14,6 +14,6 @@
 
 # Root init.rc for sdv_media_cf.
 
-import /system/etc/init/hw/init.sdv_core_cf.rc
+import /system/etc/init/hw/init.aosp_cf_x86_64_sdv_core.rc
 import /system/etc/init/init.sdv_media_base.rc
 import /system_ext/etc/init/sdv_audio_mixer.rc

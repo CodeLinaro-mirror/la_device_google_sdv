@@ -14,7 +14,7 @@
 
 # Put here the common configurations between all SDV core targets:
 # * sdv_core_arm64
-# * sdv_core_cf
+# * aosp_cf_x86_64_sdv_core
 
 LOCAL_ANDROIDBOOT_HARDWARE := sdv
 

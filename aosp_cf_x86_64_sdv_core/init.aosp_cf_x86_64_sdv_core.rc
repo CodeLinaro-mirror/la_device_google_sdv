@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Root init.rc for sdv_core_cf.
+# Root init.rc for aosp_cf_x86_64_sdv_core.
 
 import /system/etc/init/init.sdv_core_base.rc
 import /system/etc/init/init.sdv_cf.rc

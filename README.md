@@ -49,16 +49,16 @@ OEM targets are intended to directly inherit from one SDV "base" target, and a
 
 ## Sample targets
 
-`sdv_core_cf`, `sdv_media_cf` and `sdv_ivi_cf` are examples of the complete SDV
-targets derived from the ones above.
+`aosp_cf_x86_64_sdv_core`, `sdv_media_cf` and `sdv_ivi_cf` are examples of the
+complete SDV targets derived from the ones above.
 
 ## Configuration overrides
 
 Downstream lunch targets can provide their own configuration for some SDV
 components defined by SDV "base" targets.
 
-See `sdv_core_cf/sdv_core_cf.mk` for an example of injecting custom
-target-specific configuration.
+See `aosp_cf_x86_64_sdv_core/aosp_cf_x86_64_sdv_core.mk` for an example of
+injecting custom target-specific configuration.
 
 ## Custom OEM partitions
 
@@ -66,7 +66,7 @@ To build a sample OEM partition and run SDV with it mounted on `/oem_ab`:
 
 ```
 source build/envsetup.sh
-lunch sdv_core_cf-trunk_staging-userdebug
+lunch aosp_cf_x86_64_sdv_core-trunk_staging-userdebug
 m
 cvd create --custom_partition_path=$OUT/oem_ab_a.img
 ```
@@ -84,21 +84,21 @@ To mount the custom partition with Cuttlefish:
 *   In `BoardConfig.mk`, add the partition mount point to
     `BOARD_ROOT_EXTRA_FOLDERS` to ensure it exists in the root filesystem.
 
-    See `sdv_core_cf/BoardConfig.mk` for an example of setting up the `/oem_ab`
-    directory.
+    See `aosp_cf_x86_64_sdv_core/BoardConfig.mk` for an example of setting up
+    the `/oem_ab` directory.
 
 *   Add an `fstab` entry for the partition. The custom partition will be visible
     to the VM as `/dev/block/by-name/custom`.
 
-    See `sdv_core_cf/fstab.sdv` for an example of mounting the oem_ab_metadata
-    partition to the `/oem_ab_metadata` path on the device.
+    See `aosp_cf_x86_64_sdv_core/fstab.sdv` for an example of mounting the
+    oem_ab_metadata partition to the `/oem_ab_metadata` path on the device.
 
 *   Set up SELinux policy rules for the new partition contents, and allow init
     to mount it. See `sdv_core_base/oem_ab/sepolicy/oem_ab/private/oem_ab.te`
     and `sdv_core_base/oem_ab/sepolicy/oem_ab/private/file_contexts`.
 
-*   Build `sdv_core_cf` target with `lunch sdv_core_cf-trunk_staging-userdebug
-    && m`.
+*   Build `aosp_cf_x86_64_sdv_core` target with `lunch
+    aosp_cf_x86_64_sdv_core-trunk_staging-userdebug && m`.
 
 *   Run Cuttlefish and pass the custom partition image when starting.
 
