@@ -14,6 +14,7 @@
 
 # DEPRECATED: sdv_core_cf is deprecated and will be removed soon.
 # Please use aosp_cf_x86_64_sdv_core instead.
+$(warning `sdv_core_cf` is now deprecated and will be removed soon. Please use `aosp_cf_x86_64_sdv_core` instead.)
 
 $(call inherit-product, device/google/sdv/aosp_cf_x86_64_sdv_core/aosp_cf_x86_64_sdv_core.mk)
 
