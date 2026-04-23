@@ -15,8 +15,7 @@
 # Initialize network configuration before init so that routes are configured before services are
 # started.
 
-# TODO: Below ethernet scripts will not work when they are started on post-fs-data trigger.
-on boot
+on post-fs-data
     exec_start sdv-ethernet-setup
     exec_start sdv-ethernet-namespace-setup
     exec_start sdv-ethernet-sd-mesh-setup
@@ -72,7 +71,8 @@ service sdv-ethernet-dt-setup /product/bin/ethernet/ethernet_sdv_dt.sh
     oneshot
 
 # Setup routing rule for the sdv_rpc_ns network namespace designated to SDV RPC traffic.
-service sdv-ethernet-rpc-setup /product/bin/ethernet/ethernet_sdv_rpc.sh 192.168.101.118
+service sdv-ethernet-rpc-setup /product/bin/ethernet/ethernet_sdv_rpc.sh
+    enter_namespace net /mnt/run/sdv_rpc_ns
     class core
     user root
     group shell

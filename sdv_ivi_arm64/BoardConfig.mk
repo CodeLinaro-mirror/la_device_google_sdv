@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# TODO: b/411429498 - Revert the RPC network interface to sdv_rpc.
-SDV_RPC_INTERFACE ?= wlan0
+# Only set the RPC Network interface name if it's not set already.
+SDV_RPC_INTERFACE ?= sdv_rpc
 
 # Move to a newer kernel version once hypervisors widely support virtio-media
 # We only have 6.1 kernel for open-dice driver.

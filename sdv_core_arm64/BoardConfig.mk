@@ -38,8 +38,8 @@ TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := generic
 LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.sdv.rc
-# TODO: b/411429498 - Revert the RPC network interface to sdv_rpc.
-SDV_RPC_INTERFACE ?= eth0
+# Only set the RPC Network interface name if it's not set already.
+SDV_RPC_INTERFACE ?= sdv_rpc
 
 # SDV OemUpdater block device properties.
 BOARD_BOOTCONFIG += \
