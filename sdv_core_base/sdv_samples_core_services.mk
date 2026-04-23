@@ -87,6 +87,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     orch_custom_mode_sample \
     persistent_binder_test_service \
     com.android.sdv.sample.orchestrator \
+    sdv_parking_brake_state \
     sdv_service_bundle \
     sdv_tire_pressure \
     sdv_range_remaining_subscriber \
