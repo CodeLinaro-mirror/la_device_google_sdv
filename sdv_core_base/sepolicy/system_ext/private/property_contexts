@@ -66,8 +66,7 @@ ro.boot.sdv.health_monitor.agent_startup_timeout_sec u:object_r:bootloader_prop:
 sdv.orchestrator.power_state u:object_r:orchestrator_power_state_prop:s0 exact string
 
 # drm.gpu.vendor_name is referred by mesa3d and therefore harry service.
-# TODO: b/349450954 - Temporarily, we assign this property to graphics_config_prop and may want to
-#                     move it to more proper context such as vendor_graphics_config_prop later.
+# This property remains assigned to graphics_config_prop. See b/349450954 for context.
 drm.gpu.vendor_name u:object_r:graphics_config_prop:s0
 
 # The timeout for platform execution of power management suspend to RAM/DISK and power-off defined
