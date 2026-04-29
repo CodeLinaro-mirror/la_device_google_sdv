@@ -12,23 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
-# The 'Media' device/product/model, is an SDV variant with audio/video support.
+# DEPRECATED: sdv_media_arm64 is deprecated and will be removed soon.
+# Please use aosp_cf_arm64_sdv_media instead.
+$(warning `sdv_media_arm64` is now deprecated and will be removed soon. Please use `aosp_cf_arm64_sdv_media` instead.)
+$(call inherit-product, device/google/sdv/aosp_cf_arm64_sdv_media/aosp_cf_arm64_sdv_media.mk)
 
 PRODUCT_NAME := sdv_media_arm64
-PRODUCT_DEVICE := sdv_media_arm64
-
-$(call inherit-product, device/google/sdv/sdv_media_base/sdv_media_base.mk)
-$(call inherit-product, device/google/sdv/aosp_cf_arm64_sdv_core/aosp_cf_arm64_sdv_core.mk)
-
-$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media.json)
-$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance1.json)
-$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance2.json)
-$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance3.json)
-
-include device/google/sdv/sdv_media_base/sdv_samples_media.mk
-
-# For some automotive hypervisors targets, the path of this init file is configured
-# in boot command line in VM configs.
-PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_media_arm64/init.sdv_media_arm64.rc:system/etc/init/hw/init.sdv_media.rc \

@@ -12,11 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# SDV Media specific board config shall go into this file.
-
-LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.sdv_media.rc
-
-# Note: include order matters, sdv_media may need to override some of the
-# settings defined in core.
-include device/google/sdv/aosp_cf_arm64_sdv_core/BoardConfig.mk
-include device/google/sdv/sdv_media_base/BoardConfig.mk
+# DEPRECATED: sdv_core_cf is deprecated and will be removed soon.
+# Please use aosp_cf_arm64_sdv_media instead.
+include device/google/sdv/aosp_cf_arm64_sdv_media/BoardConfig.mk

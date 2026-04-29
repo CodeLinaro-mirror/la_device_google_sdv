@@ -32,7 +32,7 @@ include device/google/sdv/sdv_media_base/BoardConfig.mk
 # aosp_cf_x86_64_sdv_media fails to boot.
 #
 # We can't put it in sdv_media_base/BoardConfig.mk, because we end up with
-# duplicated entry for sdv_media_arm64:
+# duplicated entry for aosp_cf_arm64_sdv_media:
 # * one from sdv_media_base,
 # * one from aosp_cf_arm64_sdv_core which requires virtio_dma_buf.ko even without
 #   virtio-gpu.

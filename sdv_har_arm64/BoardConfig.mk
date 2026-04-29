@@ -14,7 +14,7 @@
 
 LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.sdv_har.rc
 
-include device/google/sdv/sdv_media_arm64/BoardConfig.mk
+include device/google/sdv/aosp_cf_arm64_sdv_media/BoardConfig.mk
 
 BOARD_KERNEL_CMDLINE += androidboot.init_rc=/system/etc/init/hw/init.sdv_har.rc
 
