@@ -43,10 +43,9 @@ PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_ivi_base/sdv.agents.rc:system/etc/init/sdv.agents.rc \
     device/google/sdv/sdv_ivi_base/sdv_gateway_config.json:vendor/etc/sdv_gateway_config.json
 
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.telemetry.metric_config_store_in_mb=10
-
-PRODUCT_SYSTEM_PROPERTIES += ro.sdv.profile=ivi
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.sdv.profile=ivi \
+    ro.sdv.telemetry.metric_config_store_in_mb=10
 
 # Don't use device/google/cuttlefish/shared/auto/auto_ethernet
 ENABLE_AUTO_ETHERNET := false
@@ -58,13 +57,14 @@ TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_base/config.fs
 # brings up the SDV Gateway networking service before BOOT_COMPLETED.
 DEVICE_PACKAGE_OVERLAYS += device/google/sdv/sdv_ivi_base/device_overlays
 PRODUCT_PACKAGES += sdv_gatewaynetworking_service_loader_service
-# List services before sdv_gatewaynetworking_service_loader_service to ensure
-# that the services dependency is listed first allowing for optimal order in
-# the system server classpath. The alternative is to set
-# PRODUCT_BROKEN_SUBOPTIMAL_ORDER_OF_SYSTEM_SERVER_JARS to true.
-PRODUCT_SYSTEM_SERVER_JARS += \
-    services \
-    sdv_gatewaynetworking_service_loader_service
+# The order of the modules in the PRODUCT_SYSTEM_SERVER_JARS is important:
+# if X depends on Y, then Y should precede X on the list.
+# This makefile must be added after the AOSP makefile to avoid build errors. Or
+# set PRODUCT_BROKEN_SUBOPTIMAL_ORDER_OF_SYSTEM_SERVER_JARS to true to allow
+# for a non-optimal order of jars on the system server classpath.
+PRODUCT_SYSTEM_SERVER_JARS += sdv_gatewaynetworking_service_loader_service
+
+PRODUCT_PACKAGES += device_google_sdv_ivi_sample_vendor_native_services_permissions
 
 # Perfetto packages for tracing
 PRODUCT_PACKAGES_DEBUG += \

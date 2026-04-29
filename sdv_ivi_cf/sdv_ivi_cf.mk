@@ -36,6 +36,10 @@ SDV_IVI_SERVICES_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_cf/config.fs
 
+# Define the Soong module with VM level permissions
+# This module has to be an APEX with id "com.oem.sdv.authz"
+SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
+
 include device/google/sdv/sdv_ivi_base/sdv_ivi_base.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_services.mk
@@ -78,3 +82,9 @@ PRODUCT_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 # Runtime Resource Overlay for Connectivity service.
 PRODUCT_PACKAGES += \
     sdv_ivi_cf_overlay_connectivity
+
+# Contains all the FQINs that sample OEM native services on the vendor partition can register.
+# Using the PRODUCT_COPY_FILES build variable instead of a Soong module to allow different (OEM)
+# targets to define different /vendor/etc/sdv_native_services_names files.
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_ivi_cf/sdv_vendor_native_services_names:$(TARGET_COPY_OUT_VENDOR)/etc/sdv_native_services_names
