@@ -81,7 +81,7 @@ Binaries included in this directory were compiled this way.
 
     # Note: this is a busytown target name (go/android-build-targets), not Android
     # lunch target. See http://shortn/_huQCYlJKIt for SDV target definitions.
-    for TARGET in sdv_media_arm64 sdv_media_cf; do
+    for TARGET in sdv_media_arm64 aosp_cf_x86_64_sdv_media; do
        /google/bin/releases/atp-dev/tools/forrest-mpm/forrest-mpm/forrest.par \
            build \
            th:cl:$CL_NUMBER:$TARGET-userdebug:git_udc-swcar-dev
@@ -100,12 +100,12 @@ Binaries included in this directory were compiled this way.
     # Include the P in ID.
     BUILD_ID=P1234567
 
-    # This or sdv_media_cf-userdebug, matching build ID
+    # This or aosp_cf_x86_64_sdv_media-userdebug, matching build ID
     # Note: this is a busytown target name (go/android-build-targets), not Android
     # lunch target. See http://shortn/_huQCYlJKIt for SDV target definitions.
     TARGET=sdv_media_arm64-userdebug
 
-    # Build architecture. x86_64 for sdv_media_cf, arm64 for sdv_media_arm64
+    # Build architecture. x86_64 for aosp_cf_x86_64_sdv_media, arm64 for sdv_media_arm64
     ARCH=arm64
 
     # set to the version from external/mesa3d/VERSION file

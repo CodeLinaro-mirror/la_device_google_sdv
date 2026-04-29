@@ -16,6 +16,7 @@ PRODUCT_MAKEFILES := \
      $(LOCAL_DIR)/aosp_cf_x86_64_sdv_core/aosp_cf_x86_64_sdv_core.mk \
      $(LOCAL_DIR)/aosp_cf_x86_64_sdv_core_perf/aosp_cf_x86_64_sdv_core_perf.mk \
      $(LOCAL_DIR)/aosp_cf_x86_64_sdv_core_tiny/aosp_cf_x86_64_sdv_core_tiny.mk \
+     $(LOCAL_DIR)/aosp_cf_x86_64_sdv_media/aosp_cf_x86_64_sdv_media.mk \
      $(LOCAL_DIR)/sdv_core_arm64/sdv_core_arm64.mk \
      $(LOCAL_DIR)/sdv_core_cf/sdv_core_cf.mk \
      $(LOCAL_DIR)/sdv_core_perf_cf/sdv_core_perf_cf.mk \
@@ -31,8 +32,8 @@ COMMON_LUNCH_CHOICES := \
      aosp_cf_x86_64_sdv_core-trunk_staging-userdebug \
      aosp_cf_x86_64_sdv_core_perf-trunk_staging-userdebug \
      aosp_cf_x86_64_sdv_core_tiny-trunk_staging-userdebug \
+     aosp_cf_x86_64_sdv_media-trunk_staging-userdebug \
      sdv_ivi_arm64-trunk_staging-userdebug \
      sdv_ivi_cf-trunk_staging-userdebug \
      sdv_media_arm64-trunk_staging-userdebug \
-     sdv_media_cf-trunk_staging-userdebug \
      sdv_media_har_arm64-trunk_staging-userdebug

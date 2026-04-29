@@ -49,8 +49,8 @@ OEM targets are intended to directly inherit from one SDV "base" target, and a
 
 ## Sample targets
 
-`aosp_cf_x86_64_sdv_core`, `sdv_media_cf` and `sdv_ivi_cf` are examples of the
-complete SDV targets derived from the ones above.
+`aosp_cf_x86_64_sdv_core`, `aosp_cf_x86_64_sdv_media` and `sdv_ivi_cf` are
+examples of the complete SDV targets derived from the ones above.
 
 ## Configuration overrides
 

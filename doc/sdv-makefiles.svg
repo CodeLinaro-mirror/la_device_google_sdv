@@ -93,15 +93,15 @@
 <path fill="none" stroke="black" d="M358.51,-308.75C359.87,-284.38 362.38,-239.61 364,-210.59"/>
 <polygon fill="black" stroke="black" points="367.51,-210.49 364.58,-200.31 360.52,-210.1 367.51,-210.49"/>
 </g>
-<!-- sdv_media_cf -->
+<!-- aosp_cf_x86_64_sdv_media -->
 <g id="node8" class="node">
-<title>sdv_media_cf</title>
+<title>aosp_cf_x86_64_sdv_media</title>
 <polygon fill="none" stroke="black" points="102.04,-200 9.04,-200 9.04,-164 102.04,-164 102.04,-200"/>
-<text text-anchor="middle" x="55.54" y="-178.3" font-family="Times,serif" font-size="14.00">sdv_media_cf</text>
+<text text-anchor="middle" x="55.54" y="-178.3" font-family="Times,serif" font-size="14.00">aosp_cf_x86_64_sdv_media</text>
 </g>
-<!-- sdv_media_base&#45;&gt;sdv_media_cf -->
+<!-- sdv_media_base&#45;&gt;aosp_cf_x86_64_sdv_media -->
 <g id="edge6" class="edge">
-<title>sdv_media_base&#45;&gt;sdv_media_cf</title>
+<title>sdv_media_base&#45;&gt;aosp_cf_x86_64_sdv_media</title>
 <path fill="none" stroke="black" d="M66.15,-236.81C64.57,-228.79 62.65,-219.05 60.88,-210.07"/>
 <polygon fill="black" stroke="black" points="64.27,-209.16 58.9,-200.03 57.4,-210.52 64.27,-209.16"/>
 </g>
@@ -137,9 +137,9 @@
 <path fill="none" stroke="black" d="M235.25,-158.27C218.62,-146.92 199.05,-133.56 184.72,-123.78"/>
 <polygon fill="black" stroke="black" points="233.4,-161.25 243.63,-163.99 237.35,-155.46 233.4,-161.25"/>
 </g>
-<!-- sdv_media_cf&#45;&gt;sdv_cf -->
+<!-- aosp_cf_x86_64_sdv_media&#45;&gt;sdv_cf -->
 <g id="edge10" class="edge">
-<title>sdv_media_cf&#45;&gt;sdv_cf</title>
+<title>aosp_cf_x86_64_sdv_media&#45;&gt;sdv_cf</title>
 <path fill="none" stroke="black" d="M90.5,-158.23C108.05,-146.8 128.71,-133.34 143.75,-123.55"/>
 <polygon fill="black" stroke="black" points="88.12,-155.6 81.65,-163.99 91.94,-161.47 88.12,-155.6"/>
 </g>

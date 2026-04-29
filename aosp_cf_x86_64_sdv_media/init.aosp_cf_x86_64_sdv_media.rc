@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Root init.rc for sdv_media_cf.
+# Root init.rc for aosp_cf_x86_64_sdv_media.
 
 import /system/etc/init/hw/init.aosp_cf_x86_64_sdv_core.rc
 import /system/etc/init/init.sdv_media_base.rc

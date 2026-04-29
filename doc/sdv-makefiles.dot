@@ -24,7 +24,7 @@ digraph {
 
     oem_core_cf [shape="rectangle", label="oem_core_cf\n(example)"];
     aosp_cf_x86_64_sdv_core [shape="rectangle"];
-    sdv_media_cf [shape="rectangle"];
+    aosp_cf_x86_64_sdv_media [shape="rectangle"];
     sdv_ivi_cf [shape="rectangle"];
 
     sdv_base -> sdv_core_base
@@ -34,18 +34,18 @@ digraph {
     sdv_core_base -> aosp_cf_x86_64_sdv_core
     sdv_core_base -> sdv_media_base
 
-    sdv_media_base -> sdv_media_cf
+    sdv_media_base -> aosp_cf_x86_64_sdv_media
 
     sdv_ivi_base -> sdv_ivi_cf
 
     oem_core_cf -> sdv_cf [dir="back"];
     aosp_cf_x86_64_sdv_core -> sdv_cf [dir="back"];
-    sdv_media_cf -> sdv_cf [dir="back"];
+    aosp_cf_x86_64_sdv_media -> sdv_cf [dir="back"];
 
     { rank = same; sdv_base; }
     { rank = same; sdv_core_base; sdv_ivi_base; }
     { rank = same; sdv_media_base; }
-    { rank = same; oem_core_cf; aosp_cf_x86_64_sdv_core; sdv_media_cf; sdv_ivi_cf; }
+    { rank = same; oem_core_cf; aosp_cf_x86_64_sdv_core; aosp_cf_x86_64_sdv_media; sdv_ivi_cf; }
     { rank = same; sdv_cf; }
   }
 
