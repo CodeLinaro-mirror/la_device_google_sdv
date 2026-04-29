@@ -284,6 +284,13 @@ PRODUCT_PACKAGES += \
 
 # Partition debugging utils
 PRODUCT_PACKAGES_DEBUG += dmctl
+
+# Dependencies needed to enable 'adb remount' on SDV
+PRODUCT_PACKAGES_DEBUG += \
+    remount \
+    overlay_remounter \
+    gsid
+
 # TODO: b/419776968 - stop using bootctl in initial_boot_checkpoint.sh and only include it in
 #       DEBUG builds.
 PRODUCT_PACKAGES += bootctl
