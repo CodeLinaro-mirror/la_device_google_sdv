@@ -71,17 +71,3 @@ allow sdv_gateway proc_net:file { getattr open read };
 allow sdv_gateway_client proc_net:file { getattr open read };
 # Allow the SDV Gateway client to use Binder IPC
 binder_use(sdv_gateway_client);
-# The SDV Gateway client and agent can call each other via Binder IPC.
-binder_call(sdv_gateway_client, sdv_gateway_server)
-binder_call(sdv_gateway_server, sdv_gateway_client)
-# The SDV Gateway client has access to the ISdvGateway Binder IPC service.
-allow sdv_gateway_client sdv_gateway_service:service_manager find;
-
-# The SDV Gateway clients directly call Service Discovery, except for the identity interfaces.
-binder_call(sdv_gateway_client, sdv_sd_server)
-binder_call(sdv_sd_server, sdv_gateway_client)
-allow sdv_gateway_client sdv_sd_service:service_manager find;
-
-# The SDV Gateway client must NOT bypass the SDV Gateway.
-# TODO: b/391793350 - Remove the rules if they become redundant.
-neverallow sdv_gateway_client sdv_id_service:service_manager find;

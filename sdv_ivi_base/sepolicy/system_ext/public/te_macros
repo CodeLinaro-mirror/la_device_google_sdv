@@ -19,6 +19,7 @@ define(`sdv_gateway_client_domain', `
 typeattribute $1 sdv_gateway_client;
 typeattribute $1 sdv_dt_client;
 typeattribute $1 sdv_rpcagent_client;
+typeattribute $1 sdv_sd_client;
 
 ')
 
