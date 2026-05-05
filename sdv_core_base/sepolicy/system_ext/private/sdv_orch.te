@@ -78,7 +78,7 @@ typeattribute sdv_orch_dump_service sdv_crash_monitored_service;
 
 # Information from the binder services served by the agent as well as their (custom) binder dump()
 # is allowed to be collected in bugreports.
-dump_sdv_agent(sdv_orch)
+debug_sdv_agent(sdv_orch)
 
 # Access to crash notification service from LM.
 allow sdv_orch sdv_lc_crash_notification_service:service_manager find;

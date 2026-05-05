@@ -24,4 +24,4 @@ typeattribute sdv_vsidl_provider_agent_dump_service sdv_crash_monitored_service;
 
 # Information from the binder services served by the agent as well as their (custom) binder dump()
 # is allowed to be collected in bugreports.
-dump_sdv_agent(sdv_vsidl_provider_agent)
+debug_sdv_agent(sdv_vsidl_provider_agent)

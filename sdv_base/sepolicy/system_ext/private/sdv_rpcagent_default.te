@@ -40,4 +40,4 @@ allow sdv_rpcagent_client sdv_rpcagent_server:tcp_socket { listen read write acc
 
 # Information from the binder services served by the agent as well as their (custom) binder dump()
 # is allowed to be collected in bugreports.
-dump_sdv_agent(sdv_rpcagent_default)
+debug_sdv_agent(sdv_rpcagent_default)

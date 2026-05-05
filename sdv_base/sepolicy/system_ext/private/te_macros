@@ -29,10 +29,12 @@ binder_use($1)
 ')
 
 #####################################
-# dump_sdv_agent(service_domain)
+# debug_sdv_agent(service_domain)
 # Ability to dump the agent debug info (for example, into a bugreport)
-define(`dump_sdv_agent', `
+define(`debug_sdv_agent', `
 binder_call(dumpstate, $1)
 allow $1 dumpstate:fd use;
 allow $1 dumpstate:fifo_file write;
+allow $1 adbd:fd use;
+allow $1 adbd:unix_stream_socket { read write };
 ')

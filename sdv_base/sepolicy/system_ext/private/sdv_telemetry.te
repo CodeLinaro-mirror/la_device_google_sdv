@@ -54,7 +54,7 @@ add_service(sdv_telemetry, sdv_configurable_publisher_registry_service)
 
 # Information from the binder services served by the agent as well as their (custom) binder dump()
 # is allowed to be collected in bugreports.
-dump_sdv_agent(sdv_telemetry)
+debug_sdv_agent(sdv_telemetry)
 
 # Telemetry reads /dev/cpuctl/cpu.cfs_quota_us and /dev/cpuctl/cpu.cfs_period_us
 # to determine the available CPU quota.
