@@ -27,7 +27,6 @@ typeattribute sdv_orch sdv_sbr_client;
 # File used by orch agent to persist data
 type orch_data_file, file_type, data_file_type, core_data_file_type;
 
-# TODO: b/313827965 - Define proper deplyoment strategy for orch config
 # orchestrator_config_path_prop is a system internal property
 system_internal_prop(orchestrator_config_path_prop)
 # Orchestrator is the only one that can read the orchestrator_config_path_prop
