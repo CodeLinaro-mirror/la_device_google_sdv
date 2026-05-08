@@ -44,7 +44,7 @@ PRODUCT_DEVICE := sdv_har_arm64
 HAR_USE_APEX := true
 
 $(call inherit-product, device/google/sdv/aosp_cf_arm64_sdv_media/aosp_cf_arm64_sdv_media.mk)
-$(call inherit-product, device/google/sdv_display_safety/sdv_harry_common.mk)
+$(call inherit-product, device/google/sdv/aosp_cf_x86_64_sdv_media/sample_harry.mk)
 
 # Add v4l2-ctl to examine v4l2 devices.
 PRODUCT_PACKAGES += v4l2_ctl
