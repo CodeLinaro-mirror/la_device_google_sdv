@@ -34,6 +34,9 @@ $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance2.jso
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance3.json)
 TARGET_BOARD_INFO_FILE ?= device/google/sdv/aosp_cf_x86_64_sdv_media/android-info.txt
 
+# Include the Cuttlefish guest configuration in the build artifacts
+PRODUCT_ADDITIONAL_UPDATE_PACKAGE_FILES += device/google/sdv/aosp_cf_x86_64_sdv_media/cuttlefish-guest-config.txtpb
+
 include device/google/sdv/sdv_base/sdv_samples_base_services.mk
 include device/google/sdv/sdv_core_base/sdv_samples_all.mk
 include device/google/sdv/sdv_media_base/sdv_samples_media.mk
@@ -44,6 +47,3 @@ PRODUCT_COPY_FILES += \
 # Cuttlefish v4l2 camera support
 PRODUCT_PACKAGES += cuttlefish_v4l2_streamer
 PRODUCT_PACKAGES += sdv_draw_camera_rust
-
-# Cuttlefish loopback device based audio mixer
-PRODUCT_PACKAGES += sdv_audio_mixer
