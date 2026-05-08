@@ -27,6 +27,7 @@ PRODUCT_DEVICE := aosp_cf_x86_64_sdv_media
 
 $(call inherit-product, device/google/sdv/sdv_media_base/sdv_media_base.mk)
 $(call inherit-product, device/google/sdv/aosp_cf_x86_64_sdv_core/aosp_cf_x86_64_sdv_core.mk)
+$(call inherit-product, device/google/sdv/aosp_cf_x86_64_sdv_media/sample_harry.mk)
 
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance1.json)

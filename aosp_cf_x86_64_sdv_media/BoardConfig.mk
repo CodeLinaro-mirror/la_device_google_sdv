@@ -21,7 +21,7 @@
 #
 # TODO: b/267320398 - clean this up once automatic importing of .rc files from
 # /etc/init/ works.
-LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.aosp_cf_x86_64_sdv_media.rc
+LOCAL_ANDROIDBOOT_INIT_RC ?= /system/etc/init/hw/init.sdv_har.rc
 
 # Note: include order matters, sdv_media may need to override some of the
 # settings defined in core.
@@ -41,3 +41,12 @@ include device/google/sdv/sdv_media_base/BoardConfig.mk
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(KERNEL_MODULES_PATH)/virtio_dma_buf.ko
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/aosp_cf_x86_64_sdv_media/sepolicy/system_ext/private
+
+# The sdv media har system consumes more space, this line increases the reserved space for dynamic
+# partition metadata by 256MiB
+BOARD_GOOGLE_SYSTEM_DYNAMIC_PARTITIONS_SIZE := \
+    $(shell expr $(BOARD_GOOGLE_SYSTEM_DYNAMIC_PARTITIONS_SIZE) + 268435456)
+
+# The BOARD_SUPER_PARTITION_SIZE must be increased two times as much to account for the A/B slots
+# for updates.
+BOARD_SUPER_PARTITION_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) + 536870912)
