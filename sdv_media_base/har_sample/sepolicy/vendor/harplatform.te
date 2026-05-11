@@ -74,3 +74,6 @@ allow vendor_harplatform device:dir { open read };
 # Allow access to user input
 allow vendor_harplatform input_device:chr_file { ioctl open read write };
 allow vendor_harplatform input_device:dir { open read search };
+
+# Allow access to virtual console serial ports (HVC) mapped to standard serial nodes
+allow vendor_harplatform serial_device:chr_file rw_file_perms;
