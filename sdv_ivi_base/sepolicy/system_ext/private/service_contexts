@@ -12,8 +12,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# SDV Gateway service
-google.sdv.gateway.ISdvGateway/default        u:object_r:sdv_gateway_service:s0
-
 # SDV Gateway service implements the privileged gateway networking interface.
 google.sdv.privileged.gatewaynetworking.IPrivilegedGatewayNetworking/default u:object_r:sdv_privileged_gatewaynetworking_service:s0

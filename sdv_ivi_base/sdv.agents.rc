@@ -30,14 +30,6 @@ service sdv_sd_agent /system_ext/bin/sdv_sd_agent_no_vpm
     group system
     enter_namespace net /mnt/run/sd_mesh_ns
 
-# Declare the SDV Gateway service. Runs the SDV Data Tunnel agent as well.
-# Using sdv_dt_agent as the user, since data tunnel is running inside of sdv_gateway.
-service sdv_gateway /system_ext/bin/sdv_gateway
-    class core
-    disabled
-    user sdv_dt_agent
-    group system
-
 # Declare the SDV RPCagent.
 service rpcagent /system_ext/bin/rpcagent
     class core
@@ -67,7 +59,6 @@ service sdv_ivi_rt /system_ext/bin/sdv_ivi_rt_service
 # the OEM to true once the network configuration is completed.
 on property:ro.sdv.ethernet.ready=true
     start sdv_ivi_rt
-    start sdv_gateway
     start sdv_sd_agent
     start rpcagent
     start sdv_dt_agent

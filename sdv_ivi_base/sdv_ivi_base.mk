@@ -64,6 +64,26 @@ PRODUCT_PACKAGES_DEBUG += \
 PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_ivi_base/sdv_native_services_names:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sdv_native_services_names
 
+# Install VINTF fragment for IPrivilegedGatewayNetworking
+# Otherwise you get such a failure:
+# """
+# servicemanager: Caller(pid=695,uid=1000,sid=u:r:sdv_ivi_rt_default:s0)
+#   Could not find google.sdv.privileged.gatewaynetworking.IPrivilegedGatewayNetworking/default
+#   in the VINTF manifest. No alternative instances declared in VINTF.
+# """
+#
+# Ideally it would be put into a vintf_fragment_modules field of the sdv_ivi_rt_service
+# rust_binary Soong target. But that doesn't work:
+#
+# """
+# error: vendor/google/sdv/sdv_comms_for_ivi/apex/Android.bp:26:1:
+# module "com.android.sdv.comms" variant
+# "android_common_cov_com.android.sdv.comms": VINTF fragment
+# (etc/vintf/google.sdv.privileged.gatewaynetworking.xml) is not supported in
+# updatable APEX.
+# """
+PRODUCT_PACKAGES += google.sdv.privileged.gatewaynetworking.xml
+
 include device/google/sdv/sdv_base/sdv_base.mk
 include device/google/sdv/sdv_ivi_base/sdv_packages_ivi_services.mk
 include device/google/sdv/sdv_ivi_base/sdv_packages_ivi_telemetry.mk

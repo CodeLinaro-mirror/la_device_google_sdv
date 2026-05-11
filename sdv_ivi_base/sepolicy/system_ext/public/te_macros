@@ -16,10 +16,15 @@
 # sdv_gateway_client_domain(domain)
 # Adds all the necessary permissions to the domain required to use the SDV gateway.
 define(`sdv_gateway_client_domain', `
-typeattribute $1 sdv_gateway_client;
 typeattribute $1 sdv_dt_client;
 typeattribute $1 sdv_rpcagent_client;
 typeattribute $1 sdv_sd_client;
+
+# SDV Gateway client can access proc_net to read the somaxconn value of the process.
+allow $1 proc_net:file { getattr open read };
+
+# Allow the SDV Gateway client to use Binder IPC to call the SDV comm stack
+binder_use($1);
 
 ')
 

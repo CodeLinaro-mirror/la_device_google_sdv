@@ -20,6 +20,14 @@ allow sdv_sd_default sdv_privileged_gatewaynetworking_service:service_manager fi
 # SD agent can talk to the SDV IVI RT service.
 binder_call(sdv_sd_default, sdv_ivi_rt_default)
 
+# Allow sdv_ivi_rt_default to call sdv_sd_default to query interface descriptor
+# of listeners and send notifications over the INetworkListener that it
+# receives from SD.
+# Otherwise SDV IVI RT will fail and you will see in logcat entries like:
+# rust_binder: Transaction failed: BR_FAILED_REPLY { source: EACCES } my_pid:698
+# sdv_ivi_rt_service: associateClass: Expecting binder to have class 'google.sdv.privileged.gatewaynetworking.INetworkStateListener' but descriptor is actually ''.
+binder_call(sdv_ivi_rt_default, sdv_sd_default)
+
 # On IVI, the sdv_privileged_sd_service should only be used by the sdv_gateway.
 neverallow {
   domain
@@ -29,5 +37,4 @@ neverallow {
   -atrace
   -dumpstate
   -traceur_app
-  -sdv_gateway
 } sdv_privileged_sd_service:service_manager find;

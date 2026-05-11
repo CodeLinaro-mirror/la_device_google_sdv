@@ -13,9 +13,17 @@
 # limitations under the License.
 
 # The SDV DT Agent service can talk to IPrivilegedGatewayNetworking service
-# from the sdv_gateway_server.
+# from the SDV IVI Runtime (sdv_ivi_rt_default).
 allow sdv_dt_agent sdv_privileged_gatewaynetworking_service:service_manager find;
-binder_call(sdv_dt_agent, sdv_gateway_server)
+binder_call(sdv_dt_agent, sdv_ivi_rt_default)
+
+# Allow sdv_ivi_rt_default to call sdv_dt_agent to query interface descriptor of
+# listeners and send notifications over the INetworkListener that it receives
+# from SD.
+# Otherwise SDV IVI RT will fail and you will see in logcat entries like:
+# rust_binder: Transaction failed: BR_FAILED_REPLY { source: EACCES } my_pid:698
+# sdv_ivi_rt_service: associateClass: Expecting binder to have class 'google.sdv.privileged.gatewaynetworking.INetworkStateListener' but descriptor is actually ''.
+binder_call(sdv_ivi_rt_default, sdv_dt_agent)
 
 # TODO: b/462005657 - Clean-up SELinux rules for DT use of memfd.
 allow sdv_dt_server sdv_dt_client:memfd_file { read write map };
