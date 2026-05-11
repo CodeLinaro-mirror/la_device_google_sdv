@@ -20,9 +20,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
     device/google/sdv/sdv_media_base/sepolicy \
     external/minigbm/cros_gralloc/sepolicy
 
-# Bumping userdata partition size to simplify development of apps (Harry) on SDV Media.
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 536870912 # 512 MiB
-
 # Enable goldfish's encoder.
 # TODO: b/113617962 - Remove this if we decide to use
 # device/generic/opengl-transport to generate the encoder
