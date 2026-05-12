@@ -27,6 +27,8 @@ $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_core_instance3.json
 PRODUCT_NAME := aosp_cf_arm64_sdv_core
 PRODUCT_DEVICE := aosp_cf_arm64_sdv_core
 
+TARGET_BOARD_INFO_FILE ?= device/google/sdv/aosp_cf_arm64_sdv_core/android-info.txt
+
 # Configuration file overrides
 
 ## SOME/IP broker config
