@@ -36,6 +36,8 @@ $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance1.jso
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance2.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance3.json)
 
+TARGET_BOARD_INFO_FILE ?= device/google/sdv/aosp_cf_arm64_sdv_media/android-info.txt
+
 include device/google/sdv/sdv_media_base/sdv_samples_media.mk
 
 # For some automotive hypervisors targets, the path of this init file is configured
