@@ -1,0 +1,2 @@
+/data/product/com.google.display_safety.har(/.*)? u:object_r:harplatform_data_file:s0
+/data/product/com.google.display_safety.har/sockets(/.*)? u:object_r:harplatform_socket:s0
