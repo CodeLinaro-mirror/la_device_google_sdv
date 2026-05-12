@@ -34,6 +34,11 @@ BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH)
 
+# Takes effect only when
+# (1) boot right after OTA from earlier version to the 26Q2 release
+# (2) the property `apexd.config.compressed_apex` is set to true
+PRODUCT_SYSTEM_PROPERTIES += ro.boot.apex.early_adbd=true
+
 # Android V SDK level, matches target-level 202404 in the device manifest.
 PRODUCT_SHIPPING_API_LEVEL := 35
 
@@ -184,13 +189,12 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
     ro.soc.model=$(PRODUCT_DEVICE)
 
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.telemetry.metric_config_store_in_mb=10
-
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.hardware.type=automotive \
     ro.logd.size=8M \
-    ro.sdv.profile?=core
+    ro.sdv.profile?=core \
+    ro.sdv.telemetry.metric_config_store_in_mb=10
+
 
 
 

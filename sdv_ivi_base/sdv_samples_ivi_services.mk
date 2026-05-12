@@ -22,6 +22,9 @@ SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     native_test_app_acl_policy \
     SdvCarMonitorTestApp_product \
     sdv_car_monitor_test_app_acl_policy_product \
+    sdv_user_preferences_client_cpp-permissions-product \
+    sdv_mw_cluster_client-permissions-product \
+    sdv_mw_cluster_server-permissions-product \
     sdv_dt_publisher_cpp_acl_textproto \
     sdv_vhal_proxy_publisher \
     sdv_vhal_proxy_subscriber \
@@ -32,16 +35,19 @@ SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     ivi_acl_provider_product_acl_textproto \
     ivi_acl_provider_system_acl_textproto \
     ivi_acl_provider_system_ext_acl_textproto \
+    ivi_acl_vsidl_provider_agent_textproto \
     rochambeau_player_rs \
     rochambeau_judge_rs \
 
-# Required for Presubmit tests:
+# Required for tests:
 # 1. vm_ivi/sdv/sample/comm_stack_local_perf_test
 # 2. vm_ivi/sdv/sample/comm_stack_test
+# 3. vm_ivi_core2/sdv/sample/factory_provisioning_test
 SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     sdv_comms_client_rs \
     vvmconfig.example \
     sdv_uds_certs_provisioner_sample \
+    sdv_provisioning_tool \
 
 SDV_IVI_SERVICES_HOST_SAMPLES_PACKAGES +=
 

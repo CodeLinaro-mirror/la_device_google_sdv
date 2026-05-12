@@ -26,15 +26,16 @@ on early-init
 service sdv_sd_agent /system_ext/bin/sdv_sd_agent_no_vpm
     class core
     disabled
-    user system_ext_sdv_sd_agent
+    user sdv_sd_agent
     group system
     enter_namespace net /mnt/run/sd_mesh_ns
 
 # Declare the SDV Gateway service. Runs the SDV Data Tunnel agent as well.
-service sdv_gateway /vendor/bin/sdv_gateway
+# Using sdv_dt_agent as the user, since data tunnel is running inside of sdv_gateway.
+service sdv_gateway /system_ext/bin/sdv_gateway
     class core
     disabled
-    user vendor_sdv_gateway
+    user sdv_dt_agent
     group system
     enter_namespace net /mnt/run/sdv_dt_ns
 
@@ -42,14 +43,16 @@ service sdv_gateway /vendor/bin/sdv_gateway
 service rpcagent /system_ext/bin/rpcagent
     class core
     disabled
-    user system_ext_sdv_rpc_agent
+    user sdv_rpc_agent
     group system
 
 # Declare the SDV IVI Runtime
+# SDV IVI RT does not own any resources.
+# Running under system user as SELinux guards its privilege.
 service sdv_ivi_rt /system_ext/bin/sdv_ivi_rt_service
     class core
     disabled
-    user system_ext_sdv_ivi_rt
+    user system
     group system
 
 # The sdv_gateway does the following steps:
@@ -70,15 +73,10 @@ on property:ro.sdv.ethernet.ready=true
     start sdv_sd_agent
     start rpcagent
 
-# Declare and start the SDV Telemetry service agent.
-service sdv_telemetry_service_agent /vendor/bin/sdv_ivi_telemetry_service_agent
+service sdv_vsidl_provider_agent  /system_ext/bin/sdv_empty_vsidl_provider_agent_for_ivi
     class core
     disabled
-    user vendor_sdv_telemetry
-    group vendor_sdv_telemetry system
-on boot && property:ro.boot.sdv.telemetry.enabled=1
-    start sdv_telemetry_service_agent
-
-on post-fs-data
-    # set up directory to persist metric configs for Telemetry service
-    mkdir /data/vendor/telemetry 0770 vendor_sdv_telemetry vendor_sdv_telemetry
+    user system_ext_sdv_vsidl_provider
+    group system
+on property:ro.sdv.ethernet.ready=true
+    start sdv_vsidl_provider_agent
