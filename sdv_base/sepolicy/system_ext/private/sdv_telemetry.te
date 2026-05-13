@@ -43,6 +43,13 @@ typeattribute sdv_telemetry sdv_telemetry_server;
 # TODO: b/343460855 Remove Configurable Publisher from base and move to ivi after RPC support is available
 typeattribute sdv_telemetry sdv_configurable_publisher_registry_server;
 
+# Allow SDV Telemetry agent to use hwbinder for HIDL VHAL communication.
+hwbinder_use(sdv_telemetry)
+# Allow SDV Telemetry agent to use binder for AIDL VHAL communication.
+binder_use(sdv_telemetry)
+# Allow SDV Telemetry agent to access the VHAL as a native client.
+hal_client_domain(sdv_telemetry, hal_vehicle)
+
 # SDV Telemetry agent can read and write directories and files to the /data/ dir
 allow sdv_telemetry telemetry_data_file:dir create_dir_perms;
 allow sdv_telemetry telemetry_data_file:file create_file_perms;
