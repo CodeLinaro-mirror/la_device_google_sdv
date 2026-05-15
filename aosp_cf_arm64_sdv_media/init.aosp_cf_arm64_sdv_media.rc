@@ -17,3 +17,6 @@
 # init.sdv.rc is the arm64 init script
 import /system/etc/init/hw/init.sdv.rc
 import /system/etc/init/init.sdv_media_base.rc
+
+# Init the reference HAR audio service.
+import /vendor/etc/init/com.google.displaysafety.audio.service.rc

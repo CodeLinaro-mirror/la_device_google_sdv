@@ -108,3 +108,6 @@ hal_client_domain(harplatform, hal_graphics_allocator)
 # to prevent log spam.
 dontaudit harplatform vendor_default_prop:file { read open getattr map };
 dontaudit harplatform vndbinder_device:chr_file { getattr };
+
+# Associate with the audio HAL client attribute
+typeattribute harplatform hal_displaysafety_audio_client;
