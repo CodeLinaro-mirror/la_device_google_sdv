@@ -41,6 +41,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_SYSTEM_PROPERTIES += \
      persist.product.harplatform.safetymonitor = "127.0.0.1"
 
+# Enable auto-launch of Harry by default on boot.
+PRODUCT_SYSTEM_PROPERTIES += ro.boot.sdv.har.start_harry=true
+
 SOONG_CONFIG_NAMESPACES += HARRY_PREBUILT
 SOONG_CONFIG_HARRY_PREBUILT += USE_PREBUILT_HARRY_APP
 
