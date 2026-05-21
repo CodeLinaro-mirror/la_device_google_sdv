@@ -73,8 +73,6 @@ type_transition sdv_sd_default vvmtruststorefs:file uds_pubs_file "uds_pubs";
 # SD agent can read the uds_certs file.
 allow sdv_sd_default uds_certs_file:file r_file_perms;
 
-# The privileged SD service. Only for the SDV Gateway on IVI.
-add_service(sdv_sd_default, sdv_privileged_sd_service)
 
 # SDV SD client and server can use Binder IPC.
 binder_call(sdv_sd_client, sdv_sd_server)

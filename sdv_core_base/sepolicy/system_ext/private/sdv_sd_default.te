@@ -25,13 +25,3 @@ typeattribute sdv_sd_service sdv_crash_monitored_service;
 # which Service Discovery (SD) needs to call.
 binder_call(sdv_sd_default, sdv_lc_default)
 
-# On SDV Core, the sdv_privileged_sd_service should not be used by any clients.
-neverallow {
-  domain
-  -sdv_sd_default
-  -shell
-  -system_app
-  -atrace
-  -dumpstate
-  -traceur_app
-} sdv_privileged_sd_service:service_manager find;

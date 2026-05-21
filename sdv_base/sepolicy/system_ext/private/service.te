@@ -12,8 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Defines SDV Privileged SD Binder IPC service.
-type sdv_privileged_sd_service, protected_service, service_manager_type;
 
 # Type representing the service interface for issuing certificates signed by CDI_Leaf
 type sdv_dice_certifier_service, protected_service, service_manager_type;

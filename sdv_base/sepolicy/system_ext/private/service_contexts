@@ -32,12 +32,7 @@ google.sdv.ca.ICertificateAuthority/default u:object_r:sdv_sd_service:s0
 # SDV Transport Support Agent service.
 # TODO(amarchini): tailor the access to the clients.
 google.sdv.service_discovery.discovery.ITransportSupportAgent/default u:object_r:sdv_transport_support_service:s0
-# Privileged Identity Agent service used by SDV Gateway.
-google.sdv.privileged.identity.IPrivilegedIdentityAgent/default u:object_r:sdv_privileged_sd_service:s0
-# Privileged Service Discovery Agent service used by SDV Gateway.
-google.sdv.privileged.service_discovery.IPrivilegedServiceDiscoveryAgent/default u:object_r:sdv_privileged_sd_service:s0
-# Privileged Service Registration Agent service used by SDV Gateway.
-google.sdv.privileged.service_discovery.IPrivilegedServiceRegistrationAgent/default u:object_r:sdv_privileged_sd_service:s0
+
 
 # SDV Mesh uds_pubs provisioning IPC service.
 google.sdv.mesh.provisioning.IUdsPubsProvisioner/default u:object_r:sdv_mesh_provisioning_service:s0
