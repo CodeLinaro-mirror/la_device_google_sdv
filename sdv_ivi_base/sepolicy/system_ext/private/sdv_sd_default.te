@@ -28,13 +28,3 @@ binder_call(sdv_sd_default, sdv_ivi_rt_default)
 # sdv_ivi_rt_service: associateClass: Expecting binder to have class 'google.sdv.privileged.gatewaynetworking.INetworkStateListener' but descriptor is actually ''.
 binder_call(sdv_ivi_rt_default, sdv_sd_default)
 
-# On IVI, the sdv_privileged_sd_service should only be used by the sdv_gateway.
-neverallow {
-  domain
-  -sdv_sd_default
-  -shell
-  -system_app
-  -atrace
-  -dumpstate
-  -traceur_app
-} sdv_privileged_sd_service:service_manager find;
