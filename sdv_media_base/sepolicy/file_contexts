@@ -42,3 +42,6 @@
 # device/google/cuttlefish/shared/virgl/sepolicy/file_contexts
 /vendor/lib(64)?/libglapi.so  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/dri/.*       u:object_r:same_process_hal_file:s0
+
+# Mapped virtual console serial port for SDV > QNX communication. This is currently used to notify QNX to update the window z-order for redirecting touch events
+/dev/hvc3 u:object_r:serial_device:s0
