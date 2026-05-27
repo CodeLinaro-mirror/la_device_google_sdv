@@ -22,9 +22,6 @@ BOARD_USES_METADATA_PARTITION := true
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := false
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := false
 
-# Disable checks of VBMETA checksums which currently fails for SDV
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 2
-
 # TODO: b/320639162 - the effect of setting the BOARD_KERNEL_CMDLINE and BOARD_BOOTCONFIG build
 # variables depends on the hypervisor. They will work in a cf-based hypervisor, but some automotive
 # hypervisors ignore the setting here and configure the command line in their own configuration.
