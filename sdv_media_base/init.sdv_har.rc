@@ -22,4 +22,4 @@ import /system/etc/init/hw/init.sdv_media.rc
 import /system/etc/init/hw/init.aosp_cf_x86_64_sdv_media.rc
 
 # Init Harry (the HAR platform reference implementation).
-import /product/etc/init/init.display_safety.har.rc
+import /vendor/etc/init/harry_init.rc

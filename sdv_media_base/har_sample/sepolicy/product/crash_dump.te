@@ -1,2 +1,0 @@
-# Allow crash_dump to acess harplatform_lib files.
-allow crash_dump harplatform_lib_file:file r_file_perms;

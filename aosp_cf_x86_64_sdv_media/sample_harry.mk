@@ -19,8 +19,8 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 # Add product specific sepolicies
-PRODUCT_PRIVATE_SEPOLICY_DIRS += \
-    device/google/sdv/sdv_media_base/har_sample/sepolicy/product
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    device/google/sdv/sdv_media_base/har_sample/sepolicy/vendor
 
 # Allow HAR SDV Service Bundles to use sockets.
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
@@ -31,9 +31,15 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
 
 # Property set by harry once the GRPC server is running.
 # This is used as a property trigger to start other services.
+PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.harplatform.grpc.started=false
+
+# Set Safety Monitor IP
 PRODUCT_PRODUCT_PROPERTIES += \
-    harplatform.grpc.started=false \
-    persist.harplatform.safetymonitor="127.0.0.1"
+     persist.product.harplatform.safetymonitor = "127.0.0.1"
+
+PRODUCT_SYSTEM_PROPERTIES += \
+     persist.product.harplatform.safetymonitor = "127.0.0.1"
 
 # Enable auto-launch of Harry by default on boot.
 PRODUCT_SYSTEM_PROPERTIES += ro.boot.sdv.har.start_harry=true
