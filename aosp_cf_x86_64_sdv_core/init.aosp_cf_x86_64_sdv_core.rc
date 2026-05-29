@@ -16,7 +16,10 @@
 
 import /system/etc/init/init.sdv_core_base.rc
 import /system/etc/init/init.sdv_cf.rc
-import /system_ext/etc/init/init_open_dice_from_file_service.rc
+# The test_only_init_open_dice_from_file_service.rc will be parsed after
+# init_open_dice_service.rc (from init.sdv_core_base.rc), and override the
+# service defined in it.
+import /system_ext/etc/init/test_only_init_open_dice_from_file_service.rc
 import /system_ext/etc/init/vvmtruststore.rc
 import /product/etc/init/vvmtruststore.preprovisioned.rc
 

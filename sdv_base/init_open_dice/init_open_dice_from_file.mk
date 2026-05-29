@@ -24,11 +24,8 @@
 # init_open_dice_from_file function loads the DICE handover from a static
 # sample file instead of an open-dice device.
 
-# Replaces the "init_open_dice" module with the insecure testing-only
-# "init_open_dice_from_file" module.
-PRODUCT_PACKAGES := \
-  $(filter-out init_open_dice,$(PRODUCT_PACKAGES)) \
-  init_open_dice_from_file
+# Build init_open_dice_from_file, the required init.rc is also included.
+PRODUCT_PACKAGES += init_open_dice_from_file
 
 # The dice_handover_instance[1,2,3] are to enable manual testing of the example
 # mesh described in vvmconfig.example.
