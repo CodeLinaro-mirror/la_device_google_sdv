@@ -1,4 +1,0 @@
-# Copyright 2025 Google LLC
-
-# DriverUI is a client of the SDV Gateway.
-typeattribute platform_app sdv_gateway_client;

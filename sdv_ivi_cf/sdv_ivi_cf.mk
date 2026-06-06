@@ -1,5 +1,17 @@
-# Copyright 2023 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
 # The sdv_ivi variant is the head unit Android OS + SDV components
 #
@@ -17,29 +29,6 @@ PRODUCT_DEVICE := sdv_ivi_cf
 
 LOCAL_VHAL_PRODUCT_PACKAGE := android.hardware.automotive.vehicle@V1-sdv-emulator-service
 
-# On arm64 architectures, init_open_dice runs on early init, consumes and wipes the open-dice
-# device. However, on x86, the open-dice device is not available, so init_open_dice reads this
-# content from a static sample DICE handover file added for testing and development.
-# TODO: b/409316775 - make the open-dice device available on x86 architectures.
-#
-# The dice_handover_instance[1,2,3] are to enable manual testing of the mesh described in
-# vvmconfig.example.
-PRODUCT_PACKAGES += \
-    sample_dice_handover_file \
-    dice_handover_instance1 \
-    dice_handover_instance2 \
-    dice_handover_instance3
-# Adding the modules to the binary PDK as well.
-SDV_IVI_SERVICES_PACKAGES += \
-    sample_dice_handover_file \
-    dice_handover_instance1 \
-    dice_handover_instance2 \
-    dice_handover_instance3
-
-# TODO: b/408956504 - merge init_open_dice_service.rc into init_open_dice.rc and remove this.
-PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_base/init_open_dice_service.rc:system_ext/etc/init/init_open_dice_service.rc
-
 # The SDV KeyMint must be added to the PDK, because the PDK is tested without the sources in
 # system/software_defined_vehicle/ (where the SDV KeyMint is located), so the SDV KeyMint won't be
 # added to the device that tests the PDK.
@@ -47,12 +36,20 @@ SDV_IVI_SERVICES_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_cf/config.fs
 
+# Define the Soong module with VM level permissions
+# This module has to be an APEX with id "com.oem.sdv.authz"
+SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
+
 include device/google/sdv/sdv_ivi_base/sdv_ivi_base.mk
-include device/google/sdv/sdv_base/sdv_samples_base_services.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_telemetry.mk
 include device/google/sdv/vvmtruststore_preprovisioned/vvmtruststore_preprovisioned.mk
+# WARNING: Never use init_open_dice_from_file in production environments.
+#          It is used here to be able to test with Cuttlefish on x86.
+include device/google/sdv/sdv_base/init_open_dice/init_open_dice_from_file.mk
+
+include device/google/sdv/sdv_ivi_base/sepolicy/samples/device_sepolicy.mk
 
 # Preprovisioned vvmtruststore content for /etc.
 # Used in test environments where properly mounting a vvmtruststore partition is
@@ -70,7 +67,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += device/google/sdv/sdv_ivi_cf/ethernet/ethernet.sdv_ivi_cf.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.sdv_ivi_cf.sh
 PRODUCT_COPY_FILES += device/google/sdv/sdv_ivi_cf/ethernet/ethernet.sdv_ivi_cf.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/ethernet.sdv_ivi_cf.rc
 # vvmtruststore mounting logic
-PRODUCT_COPY_FILES += device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/vvmtruststore.rc
+PRODUCT_PACKAGES += vvmtruststore.rc
 
 # The Rust implementation of the non-secure, pure software KeyMint vendor HAL extended with test
 # functionalities for SDV. Among others, the KeyMint HAL provides the
@@ -82,12 +79,8 @@ PRODUCT_COPY_FILES += device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.rc:
 # "MUST back up the keystore implementation with an isolated execution environment."
 PRODUCT_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 
-# Overriding the default KeyMint implementation in Cuttlefish with one that is extended with test
-# functionalities for SDV. There's more detail on the APEX selection developer feature at
-# https://source.android.com/docs/core/ota/vendor-apex#apex_selection_at_bootup
-PRODUCT_VENDOR_PROPERTIES += \
-    persist.vendor.apex.com.android.hardware.keymint=com.android.sdv.hardware.keymint.rust_nonsecure
-
-# Runtime Resource Overlay for Connectivity service.
-PRODUCT_PACKAGES += \
-    sdv_ivi_cf_overlay_connectivity
+# Contains all the FQINs that sample OEM native services on the vendor partition can register.
+# Using the PRODUCT_COPY_FILES build variable instead of a Soong module to allow different (OEM)
+# targets to define different /vendor/etc/sdv_native_services_names files.
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_ivi_cf/sdv_vendor_native_services_names:$(TARGET_COPY_OUT_VENDOR)/etc/sdv_native_services_names

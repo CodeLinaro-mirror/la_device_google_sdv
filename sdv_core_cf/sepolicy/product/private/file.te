@@ -1,7 +1,0 @@
-# Copyright 2024 Google LLC
-
-# OemUpdater oem_updates partition.
-type oem_updates, file_type;
-
-# OemUpdater oem_metadata partition.
-type oem_metadata, file_type;

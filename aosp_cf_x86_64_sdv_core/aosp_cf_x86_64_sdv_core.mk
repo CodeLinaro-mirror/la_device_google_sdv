@@ -1,0 +1,172 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
+#
+# aosp_cf_x86_64_sdv_core is a sample lunch target that implements the SDV Core
+# functionality. It includes all the Google-provided samples.
+#
+# aosp_cf_x86_64_sdv_core is not meant to be extended by OEM targets. Use sdv_core_base
+# instead.
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, device/google/cuttlefish/vsoc_x86_64/bootloader.mk)
+
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_core_instance1.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_core_instance2.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_core_instance3.json)
+
+PRODUCT_NAME := aosp_cf_x86_64_sdv_core
+PRODUCT_DEVICE := aosp_cf_x86_64_sdv_core
+
+TARGET_BOARD_INFO_FILE ?= device/google/sdv/aosp_cf_x86_64_sdv_core/android-info.txt
+
+# Configuration file overrides
+# NOTE: Make sure to set all binary PDK related variables before other files are
+#       included (all variables that start with SDV_)!
+# Context: In most SDV makefiles, we are taking the content of those SDV variables
+#       and adding the current state of them to PRODUCT_PACKAGES and the like.
+#       Therefore, any updates to the SDV variables is not reflected in the
+#       PRODUCT packages variables.
+
+## SOME/IP broker config
+SDV_SOMEIP_BROKER_CONFIG := broker_config.json
+PRODUCT_SYSTEM_PROPERTIES += ro.sdv.someip.broker_config=/system/etc/someip/broker_config.json
+
+# The SDV KeyMint must be added to the PDK, because the PDK is tested without the sources in
+# system/software_defined_vehicle/ (where the SDV KeyMint is located), so there would be no KeyMint
+# added to the device that tests the PDK.
+SDV_BASE_SERVICES_PACKAGES += android.sdv.hardware.security.keymint-service.nonsecure
+
+# Define the Soong modules we want to use for our default services
+SDV_VEHICLE_POWER_STATE_MANAGER_MODULE := vepsm
+SDV_DIAGNOSTICS_AGENT_MODULE := sdv_diagnostics_agent
+SDV_SOMEIP_AGENT_MODULES := \
+    sdv_someip_stack_agent \
+    vsomeip_config.json
+
+# Define the Soong module with VM level permissions
+# This module has to be an APEX with id "com.oem.sdv.authz"
+SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.core
+
+# HM Sample configurations
+SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
+    hm_config_with_someip.textproto \
+    hm_config_without_someip.textproto
+
+# tool allowing vosck_local_cid extraction via adb, for multi-vm tracing testlib purposes
+SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
+    vsock_local_cid
+
+include device/google/sdv/sdv_core_base/sdv_core_base.mk
+# Writable partition mount point for SDV OemUpdater.
+# Run with:
+# cvd create --custom_partition_path="$OUT/oem_ab_a.img;$OUT/oem_ab_b.img;$OUT/oem_ab_metadata.img"
+include device/google/sdv/sdv_core_base/oem_ab/oem_ab.mk
+include device/google/sdv/sdv_core_base/oem_ab/oem_ab_metadata.mk
+include device/google/sdv/sdv_core_base/oem_ab/oem_ab_update.mk
+include device/google/sdv/sdv_cf/sdv_cf.mk
+
+include device/google/sdv/sdv_base/sdv_samples_base_services.mk
+include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
+
+include device/google/sdv/vvmtruststore_preprovisioned/vvmtruststore_preprovisioned.mk
+# WARNING: Never use init_open_dice_from_file in production environments.
+#          It is used here to be able to test with Cuttlefish on x86.
+include device/google/sdv/sdv_base/init_open_dice/init_open_dice_from_file.mk
+
+ifeq ($(SDV_CORE_PERF_IMAGE), true)
+    include device/google/sdv/sdv_core_base/sdv_performance_modules.mk
+else ifeq ($(SDV_CORE_TINY_IMAGE), true)
+    PRODUCT_PACKAGES += sdv.brand_new_apex.config \
+                        com.android.sdv.sample.update_manager.client \
+
+else
+    include device/google/sdv/sdv_core_base/sdv_samples_all.mk
+endif
+
+include device/google/sdv/sdv_core_base/sepolicy/samples/device_sepolicy.mk
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/aosp_cf_x86_64_sdv_core/sepolicy/system_ext/private
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/aosp_cf_x86_64_sdv_core/sepolicy/product/private
+
+# fstab.<name> must match with the value of the androidboot.hardware property.
+PRODUCT_COPY_FILES += \
+    device/google/sdv/aosp_cf_x86_64_sdv_core/fstab.sdv:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.sdv \
+    device/google/sdv/aosp_cf_x86_64_sdv_core/fstab.sdv:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.sdv \
+
+# Root init.rc. File path must match LOCAL_ANDROIDBOOT_INIT_RC defined in BoardConfig.mk.
+PRODUCT_COPY_FILES += \
+    device/google/sdv/aosp_cf_x86_64_sdv_core/init.aosp_cf_x86_64_sdv_core.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/hw/init.aosp_cf_x86_64_sdv_core.rc \
+
+# An example test service_bundle_contexts file that sets custom SELiunx domains to specific service
+# bundles.
+# The service_bundle_contexts is not (yet) part of the standard Android SELinux configuration
+# files, so it's kept separately and placed among other policy files.
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_core_base/sepolicy/samples/service_bundle_contexts:$(TARGET_COPY_OUT_PRODUCT)/etc/service_bundle_contexts
+
+# An example lifecycle config file.
+PRODUCT_PACKAGES += lifecycle_config.textproto
+
+# The Rust implementation of the non-secure, pure software KeyMint vendor HAL extended with test
+# functionalities for SDV. Among others, the KeyMint HAL provides the
+# android.hardware.security.keymint.IRemotelyProvisionedComponent Binder AIDL service required by
+# Service Discovery, and other interfaces for encryption key management which are used by the
+# Keystore system service.
+# This KeyMint implementation of the HAL is only intended to allow testing and policy compliance.
+# A real implementation **must implement the TA in a secure environment**, as per CDD 9.11 [C-1-1]:
+# "MUST back up the keystore implementation with an isolated execution environment."
+PRODUCT_PACKAGES += android.sdv.hardware.security.keymint-service.nonsecure
+
+# Preprovisioned vvmtruststore content for /etc.
+# Used in test environments where properly mounting a vvmtruststore partition is
+# not supported.
+# Note that such a scheme makes no sense and must not exist in production
+# targets.
+PRODUCT_PACKAGES += \
+    vvmtruststore_instance1_etc_uds_certs \
+    vvmtruststore_instance1_etc_uds_pubs \
+    vvmtruststore_instance2_etc_uds_certs \
+    vvmtruststore_instance2_etc_uds_pubs \
+    vvmtruststore_instance3_etc_uds_certs \
+    vvmtruststore_instance3_etc_uds_pubs
+
+# This is a mock MACsec HAL implementation with keys embedded in it. Replace it with a vendor
+# specific HAL implementation.
+PRODUCT_PACKAGES += android.hardware.macsec-service
+# wpa_supplicant build with MACsec support
+PRODUCT_PACKAGES += wpa_supplicant_macsec
+# Configuration file and init for wpa_supplicant with MACsec
+PRODUCT_PACKAGES += \
+    sdv_wpa_supplicant_macsec.conf \
+    sdv_wpa_supplicant_macsec.rc
+
+# Extra debugging tools
+PRODUCT_PACKAGES += \
+    heapprofd \
+    heapprofd_client \
+
+# Add Compliance testing packages if they are available in the checkout.
+PRODUCT_PACKAGES += \
+    sdv_compliance_packages \
+
+# Sample config for new user creation to use in samples.
+TARGET_FS_CONFIG_GEN += device/google/sdv/aosp_cf_x86_64_sdv_core/config.fs
+
+# Contains all the FQINs that sample OEM agents on the product partition can register.
+# Using the PRODUCT_COPY_FILES build variable instead of a Soong module to allow different (OEM)
+# targets to define different /product/etc/sdv_native_services_names files.
+PRODUCT_COPY_FILES += \
+    device/google/sdv/aosp_cf_x86_64_sdv_core/sdv_product_native_services_names:$(TARGET_COPY_OUT_PRODUCT)/etc/sdv_native_services_names

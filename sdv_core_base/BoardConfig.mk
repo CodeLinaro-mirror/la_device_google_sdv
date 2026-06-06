@@ -1,8 +1,20 @@
-# Copyright 2023-2025 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 # Put here the common configurations between all SDV core targets:
-# * sdv_core_arm64
-# * sdv_core_cf
+# * aosp_cf_arm64_sdv_core
+# * aosp_cf_x86_64_sdv_core
 
 LOCAL_ANDROIDBOOT_HARDWARE := sdv
 
@@ -192,14 +204,6 @@ BOARD_SUPER_IMAGE_IN_UPDATE_PACKAGE := true
 
 BOARD_VENDOR_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy/vendor/seriallogging
 
-# Defining the SEPolicies of the SDV packages located on the system_ext partition by amending the
-# private and public policies of the partition. See system/sepolicy/README.md for more details.
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/private
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/system_ext/private
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/public
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/system_ext/public
-PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/product/private
-PRODUCT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/product/public
 BOARD_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/vendor
 BOARD_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/vendor/
 
@@ -217,8 +221,8 @@ BOARD_AVB_PRODUCT_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 
 # 100 MiB is the minimum free space in userdata partition for checkpoint creation.
 # ~175MiB of free space is required in userdata partition to upload system updates.
-# A total of 275MB of free space is needed.
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 805306368 # 768 MiB
+# A total of ~275MB of free space is needed.
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 996147200 # 950 MiB
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 TARGET_USERIMAGES_USE_F2FS := true
 

@@ -1,4 +1,16 @@
-# Copyright 2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 # This is an example service_bundle_contexts file that configures selected Service Bundles to have
 # custom SELinux domains instead of the default untrusted_service_bundle domain.
@@ -7,5 +19,5 @@
 
 # These sample service bundles require a custom SELinux policy to be able to add a Binder service
 # used for testing.
-com.sdv.google.sample.lifecycle.apex.LifecycleRustTestServiceBundle    u:r:test_service_bundle:s0
-com.sdv.google.sample.lifecycle.apex.LifecycleCppTestServiceBundle     u:r:test_service_bundle:s0
+com.android.sdv.sample.lifecycle.LifecycleRustTestServiceBundle    u:r:test_service_bundle:s0
+com.android.sdv.sample.lifecycle.LifecycleCppTestServiceBundle     u:r:test_service_bundle:s0

@@ -1,5 +1,17 @@
-# Copyright 2024-2025 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # SDV Core's init .rc file which is used to start SDV specific services.
 
 ##############################
@@ -12,6 +24,7 @@ service sdv_service_bundles_registry_agent /system_ext/bin/sdv_service_bundles_r
     disabled
     user system_ext_sdv_sbr
     group system
+    oneshot
 # Start SDV Service Bundles Registry agent only when all apexes are mounted.
 on property:apex.all.ready=true
     start sdv_service_bundles_registry_agent
@@ -23,6 +36,7 @@ service sdv_lifecycle_agent /system_ext/bin/sdv_lifecycle_agent
     user system_ext_sdv_lcm
     group system
     capabilities SYS_NICE KILL SETUID SETGID CHOWN
+    oneshot
 on property:ro.sdv.sbr.state.ready=true
     start sdv_lifecycle_agent
 
@@ -52,6 +66,7 @@ service sdv_orchestration_agent /system_ext/bin/sdv_orchestration_agent
     disabled
     user system_ext_sdv_orch
     group system
+    oneshot
 on property:ro.sdv.sbr.state.ready=true
     start sdv_orchestration_agent
 
@@ -70,6 +85,8 @@ service sdv_vsidl_provider_agent  /system_ext/bin/sdv_vsidl_provider_agent
     disabled
     user system_ext_sdv_vsidl_provider
     group system
+    oneshot
+
 on property:ro.sdv.orchestrator.state.ready=true
     start sdv_vsidl_provider_agent
 
@@ -78,7 +95,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 # Setup allows for persisting of runtime prop modifications across device reboots
 on property:persist.sdv.health_monitor.config_path=""
     setprop persist.sdv.health_monitor.config_path \
-        ${ro.sdv.health_monitor.config_path:-/system/etc/health_monitor/hm_config.textproto}
+        ${ro.sdv.health_monitor.config_path}
 
 # Declare and start the SDV Health Monitoring agent.
 # The VM restart is to be controlled by the OEM, therefore, critical option is not set.
@@ -98,22 +115,13 @@ on property:ro.sdv.orchestrator.state.ready=true
 ##  Communication stack agents  ##
 ##################################
 
-# Retrieve the local vsock CID and store it in ro.sdv.vsock_local_cid.
-service vsock_local_cid /system_ext/bin/vsock_local_cid ro.sdv.vsock_local_cid
-  class core
-  user root
-  group shell
-  oneshot
-on post-fs-data
-  start vsock_local_cid
-
 # Declare and start the SDV Service Discovery service.
 # The VM restart is to be controlled by the OEM, therefore, critical property is not set.
 # As OEMs control VM restart if SD crashes, OEMs would miss a VM health report and restart VM.
 service sdv_sd_agent /system_ext/bin/sdv_sd_agent
     class core
     disabled
-    user system_ext_sdv_sd
+    user sdv_sd_agent
     group system
     # SD is not restarted once it completes, due to a failure, to allow OEMs to control VM restart.
     oneshot
@@ -132,7 +140,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 service dt_agent /system_ext/bin/dt_agent
     class core
     disabled
-    user system_ext_sdv_dt
+    user sdv_dt_agent
     group system
     # DT is not restarted once it completes, due to a failure, to allow OEMs to control VM restart.
     oneshot
@@ -144,8 +152,11 @@ on property:ro.sdv.orchestrator.state.ready=true
 service rpcagent /system_ext/bin/rpcagent
     class core
     disabled
-    user system_ext_sdv_rpc
+    user sdv_rpc_agent
     group system
+    oneshot
+    # TODO: b/493533177 - Enable the networking namespace
+    # enter_namespace net /mnt/run/sdv_rpc_ns
 
 on property:ro.sdv.orchestrator.state.ready=true
     start rpcagent
@@ -160,6 +171,8 @@ service sdv_vpm_agent  /system_ext/bin/sdv_vpm_agent
     disabled
     user system_ext_sdv_vpm
     group system
+    oneshot
+
 on property:ro.sdv.orchestrator.state.ready=true
     start sdv_vpm_agent
 
@@ -168,7 +181,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 ###################################
 
 # Declare and start the SDV Telemetry service agent.
-service sdv_telemetry_service_agent /vendor/bin/sdv_telemetry_service_agent
+service sdv_telemetry_service_agent /system_ext/bin/sdv_telemetry_service_agent
     class core
     disabled
     user system_ext_sdv_telemetry

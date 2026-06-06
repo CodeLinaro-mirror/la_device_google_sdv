@@ -1,5 +1,17 @@
-# Copyright 2023 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # SDV's primary init .rc file which is loaded first by the init process. It contains rules that
 # apply to all targets.
 #
@@ -19,9 +31,11 @@ import /system/etc/init/apexd.rc
 import /system/etc/init/mdnsd.rc
 import /system/etc/init/servicemanager.rc
 import /system/etc/init/vold.rc
+import /system/etc/init/lpdumpd.rc
 import /system/etc/init/logd.rc
 import /system/etc/init/keystore2.rc
 import /system/etc/init/sdv.agents.rc
+
 import /system_ext/etc/init/init_authz_property.rc
 import /system_ext/etc/init/init_open_dice.rc
 import /system_ext/etc/init/init_open_dice_service.rc
@@ -31,8 +45,13 @@ import /system_ext/etc/init/init_open_dice_service.rc
 import /system/etc/init/logcatd.rc
 import /system/etc/init/dumpstate.rc
 import /system/etc/init/tombstoned.rc
-import /system/etc/init/update_engine_nostats.rc
+import /system/etc/init/update_engine_nonetd.rc
 import /system/etc/init/update_verifier.rc
+
+# TODO: b/267320398 - Not present on -user builds, same as TODO above
+# The .rc files below are needed to enable 'adb remount' on SDV.
+import /system/etc/init/gsid.rc
+import /system/etc/init/clean_scratch_files.rc
 
 # TODO: b/267320398 - Not present on -user builds, same as TODO above
 # atrace.rc is required by Perfetto as well, since it sets up tracefs permissions.
@@ -318,16 +337,26 @@ on post-fs-data
     mkdir /data/misc/vold 0700 root root
 
     # set up directory to persist metric configs for Telemetry service
-    mkdir /data/vendor/telemetry 0770 system system
+    mkdir /data/telemetry 0770 system_ext_sdv_telemetry system_ext_sdv_telemetry
 
     # Set up directory to persist orchestator configuration
     mkdir /data/orchestrator 0770 system system
     # The content of the json needs to be clear every time the VM starts.
     # We do not persist values across reboots.
     write /data/orchestrator/modes_backup.json "{}"
+    # Set ownership back to the orchestrator to prevent PermissionDenied
+    # errors when trying to read at boot.
+    chown system_ext_sdv_orch system_ext_sdv_orch /data/orchestrator/modes_backup.json
+    # Ensure the orch can read and write the file
+    chmod 0660 /data/orchestrator/modes_backup.json
     # We also clear the tmp file in case it was not successful to be renamed to avoid
     # restoring from it.
     write /data/orchestrator/modes_backup.json.tmp "{}"
+    # Set ownership back to the orchestrator to prevent PermissionDenied
+    # errors when trying to read at boot.
+    chown system_ext_sdv_orch system_ext_sdv_orch /data/orchestrator/modes_backup.json.tmp
+    # Ensure the orch can read and write the file
+    chmod 0660 /data/orchestrator/modes_backup.json.tmp
 
     # All permissions needed for integration test process that will use this dir to launch
     # vsomeip instances
@@ -387,12 +416,6 @@ on post-fs-data
     #  - All writable partitions (data, metadata, misc) mounted and encryption
     #    is setup (needed to read 'care_map.pb')
     exec_start update_verifier
-
-on early-boot
-    # Network setup happens on post-fs-data. Restart adbd after that happens to
-    # avoid 3s delay due to initial mdnsd failure when we attempt to start
-    # before network is up.
-    restart adbd
 
 on boot
     ifup lo

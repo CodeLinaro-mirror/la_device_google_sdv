@@ -1,5 +1,17 @@
-# Copyright 2023 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
 # The 'Media' device/product/model, AKA "Rapid Boot VM"/RBVM, is an SDV variant
 # with audio/video support.
@@ -16,8 +28,10 @@
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/graphics/init_graphics.vendor.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init_graphics.vendor.rc \
 
-PRODUCT_PACKAGES += com.google.cf.vulkan
+PRODUCT_PACKAGES += com.google.cf.vulkan.with_hal
 PRODUCT_VENDOR_PROPERTIES += ro.vulkan.apex=com.google.cf.vulkan
+
+PRODUCT_SYSTEM_PROPERTIES += ro.sdv.profile=media
 
 $(call soong_config_set,cvd,RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL,$(RELEASE_SM_OPEN_DECLARED_PASSTHROUGH_HAL))
 PRODUCT_PACKAGES += com.google.cf.gralloc
@@ -41,5 +55,10 @@ PRODUCT_PACKAGES += \
     libtinyalsav2 \
 
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_media_base/init.sdv_media_base.rc:system/etc/init/init.sdv_media_base.rc \
-    device/google/sdv/sdv_media_base/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    device/google/sdv/sdv_media_base/init.sdv_media_base.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.sdv_media_base.rc
+
+# In Android, /vendor/etc/ueventd.rc is loaded automatically, but, by default, no other ueventd
+# entries. To enable multiple ueventd.rc files, SDV Core's ueventd.rc import all ueventd.rc files
+# from /vendor/etc/sdv_core_ueventd/
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_media_base/ueventd.sdv_media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/sdv_core_ueventd/ueventd.sdv_media.rc

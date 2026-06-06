@@ -1,0 +1,53 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+#####################################
+# sdv_gateway_client_domain(domain)
+# Adds all the necessary permissions to the domain required to use the SDV gateway.
+define(`sdv_gateway_client_domain', `
+typeattribute $1 sdv_dt_client;
+typeattribute $1 sdv_rpcagent_client;
+typeattribute $1 sdv_sd_client;
+
+# SDV Gateway client can access proc_net to read the somaxconn value of the process.
+allow $1 proc_net:file { getattr open read };
+
+# Allow the SDV Gateway client to use Binder IPC to call the SDV comm stack
+binder_use($1);
+
+')
+
+#####################################
+# sdv_gateway_native_client_domain(domain)
+# Adds all the necessary permissions to the domain required to use the SDV gateway
+# and additional permissions required by native clients using the IP:port API of
+# libsdvgatewayclient instead of the socket file descriptor API.
+define(`sdv_gateway_native_client_domain', `
+# Set the base permissions
+sdv_gateway_client_domain($1)
+
+# These consist of creating TCP connections required for SDV RPC using the
+# IP:port libsdvgatewayclient API. The IP:port RPC API can only be used if the
+# client is in the sdv_rpc network namespace.
+
+# Bind to ports (used by IP:port RPC API).
+allow $1 node_type:tcp_socket node_bind;
+
+# Create sockets (used by IP:port RPC API).
+allow $1 self:tcp_socket create_stream_socket_perms;
+
+# Connect to ports (used by IP:port RPC API).
+allow $1 port_type:tcp_socket name_connect;
+
+')

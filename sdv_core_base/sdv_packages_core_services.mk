@@ -1,5 +1,17 @@
-# Copyright 2023-2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # All the packages from core_services/ required to be installed into the target
 # or made available to the host are placed here.
 
@@ -23,22 +35,20 @@ SDV_CORE_SERVICES_PACKAGES += \
     lifecycle_service_bundle_runner \
     sdv_someip_broker_agent_comms \
     sdv_update_manager_agent \
-    sdv.sample.apex.fake.update.manager \
     sdv_health_monitor \
     $(SDV_SOMEIP_AGENT_MODULES) \
     $(SDV_SOMEIP_BROKER_CONFIG) \
-    com.sdv.google.health \
-    com.sdv.google.orchestrator \
-    com.sdv.google.update_manager \
-    com.sdv.google.vsidl_provider \
-    google.sdv.dt \
+    com.android.sdv.health \
+    com.android.sdv.orchestrator \
+    com.android.sdv.update_manager \
+    com.android.sdv.vsidl_provider \
+    com.android.sdv.dt \
     sdv_vsidl_provider_agent
 
-# The Communication Stack Agents and init_open_dice
+# The Communication Stack Agents
 SDV_CORE_SERVICES_PACKAGES += \
     dt_agent \
     rpcagent \
-    init_open_dice \
     sdv_sd_agent
 
 # The testing utilities.
@@ -53,3 +63,6 @@ SDV_CORE_SERVICES_HOST_PACKAGES += \
 PRODUCT_PACKAGES += $(SDV_CORE_SERVICES_PACKAGES)
 
 PRODUCT_HOST_PACKAGES += $(SDV_CORE_SERVICES_HOST_PACKAGES)
+
+$(call soong_config_set, sdv_config, SDV_CORE_SERVICES_PACKAGES, $(SDV_CORE_SERVICES_PACKAGES))
+$(call soong_config_set, sdv_config, SDV_CORE_SERVICES_HOST_PACKAGES, $(SDV_CORE_SERVICES_HOST_PACKAGES))

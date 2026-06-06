@@ -1,4 +1,16 @@
-# Copyright 2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 # SD agent is a core service and system process.
 core_service(sdv_sd_default)
@@ -9,9 +21,6 @@ net_domain(sdv_sd_default)
 
 # SD Mesh gRPC server needs access to /proc/sys/net/core/somaxconn
 allow sdv_sd_default proc_net:file { read open getattr };
-
-# SD agent can read the CID of the VM.
-allow sdv_sd_default vsock_device:chr_file { ioctl open read };
 
 # SD agent can talk to KeyMint to get the Secure World DICE chain
 # (via IRemotelyProvisionedComponent)
@@ -64,6 +73,27 @@ type_transition sdv_sd_default vvmtruststorefs:file uds_pubs_file "uds_pubs";
 # SD agent can read the uds_certs file.
 allow sdv_sd_default uds_certs_file:file r_file_perms;
 
+
+# SDV SD client and server can use Binder IPC.
+binder_call(sdv_sd_client, sdv_sd_server)
+binder_call(sdv_sd_server, sdv_sd_client)
+
+# SDV SD client can find the IPC service.
+allow sdv_sd_client sdv_id_service:service_manager find;
+allow sdv_sd_client sdv_sd_service:service_manager find;
+
+# SDV SD server can register the IPC service.
+add_service(sdv_sd_server, sdv_id_service)
+add_service(sdv_sd_server, sdv_sd_service)
+add_service(sdv_sd_server, sdv_transport_support_service)
+
+# Information from the binder services served by the agent as well as their (custom) binder dump()
+# is allowed to be collected in bugreports.
+debug_sdv_agent(sdv_sd_default)
+
+# For veryifying the FQIN belonging to a process calling createIdentity().
+allow sdv_sd_default sdv_identity_verifier_service:service_manager find;
+
 # The uds_pubs_file is owned by SD, and it's sensitive for SDV mesh security, because it contains
 # the list of devices whose VMs can join the mesh. These devices must be authentic, the
 # uds_pubs_file does not grant trust/authenticity.
@@ -73,15 +103,3 @@ neverallow {
   -vendor_init
   -sdv_sd_default
 } uds_pubs_file:file no_w_file_perms;
-
-# Privileged APIs. Only for SDV Gateway usage.
-
-# SDV privileged SD client and server can use Binder IPC.
-binder_call(sdv_privileged_sd_client, sdv_sd_default)
-binder_call(sdv_sd_default, sdv_privileged_sd_client)
-
-# SDV privileged SD client can find the IPC service.
-allow sdv_privileged_sd_client sdv_privileged_sd_service:service_manager find;
-
-# SDV SD server can register the privileged IPC service.
-add_service(sdv_sd_default, sdv_privileged_sd_service)

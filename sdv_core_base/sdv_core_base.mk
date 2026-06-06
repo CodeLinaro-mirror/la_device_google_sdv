@@ -1,5 +1,17 @@
-# Copyright 2023-2025 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
 # The 'Core' device/product/model defines the base SDV functionality to be reused/inherited by other
 # functional SDV profiles (cluster, telemetry, telematics, etc) and by the OEMs.
@@ -22,6 +34,11 @@ BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH)
 
+# Takes effect only when
+# (1) boot right after OTA from earlier version to the 26Q2 release
+# (2) the property `apexd.config.compressed_apex` is set to true
+PRODUCT_SYSTEM_PROPERTIES += ro.boot.apex.early_adbd=true
+
 # Android V SDK level, matches target-level 202404 in the device manifest.
 PRODUCT_SHIPPING_API_LEVEL := 35
 
@@ -32,6 +49,15 @@ TARGET_COPY_OUT_VENDOR := vendor
 
 # Enable OTA from target file.
 PRODUCT_BUILD_GENERIC_OTA_PACKAGE := true
+
+# Defining the SEPolicies of the SDV packages located on the system_ext partition by amending the
+# private and public policies of the partition. See system/sepolicy/README.md for more details.
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/private
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/system_ext/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/public
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/system_ext/public
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/product/private
+PRODUCT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/product/public
 
 # TODO: b/356431569 - This is a quick fix for the missing ro.build. properties. Find a final
 # solution for adding them back.
@@ -112,6 +138,9 @@ PRODUCT_PACKAGES += \
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_core_base/config.fs
 
+# Contains all the FQINs that SDV agents on the (system_ext) partition can register.
+PRODUCT_PACKAGES += sdv_native_services_names
+
 # Packages included only for eng or userdebug builds
 # su needed for logpersist.* commands
 PRODUCT_PACKAGES_DEBUG += \
@@ -156,20 +185,16 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/seriallogging.rc:vendor/etc/init/seriallogging.rc \
     device/google/sdv/sdv_core_base/initial_boot_checkpoint.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/initial_boot_checkpoint.sh \
 
-# TODO: b/408956504 - merge init_open_dice_service.rc into init_open_dice.rc and remove this.
-PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_base/init_open_dice_service.rc:system_ext/etc/init/init_open_dice_service.rc
-
 PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
     ro.soc.model=$(PRODUCT_DEVICE)
 
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.telemetry.metric_config_store_in_mb=10
-
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.hardware.type=automotive \
-    ro.logd.size=8M
+    ro.logd.size=8M \
+    ro.sdv.profile?=core \
+    ro.sdv.telemetry.metric_config_store_in_mb=10
+
 
 
 
@@ -190,8 +215,6 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     sdv.orchestrator.bootup.power_mode.ready=false \
     sdv.orchestrator.bootup.vehicle_mode.ready=false
 
-## Health Monitoring config
-SDV_HEALTH_MONITOR_CONFIG := hm_config.textproto
 # Configure power management.
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     sdv.vpm.platform.timeout_ms=1000 \
@@ -261,15 +284,30 @@ PRODUCT_PACKAGES += \
 
 # Partition debugging utils
 PRODUCT_PACKAGES_DEBUG += dmctl
+
+# Dependencies needed to enable 'adb remount' on SDV
+PRODUCT_PACKAGES_DEBUG += \
+    remount \
+    overlay_remounter \
+    gsid
+
 # TODO: b/419776968 - stop using bootctl in initial_boot_checkpoint.sh and only include it in
 #       DEBUG builds.
 PRODUCT_PACKAGES += bootctl
 
 # System update support
 PRODUCT_PACKAGES += \
-  update_engine_nostats \
+  update_engine_nonetd \
   update_verifier \
+
+# Add support for Android feature flags
+PRODUCT_PACKAGES += \
+    aflags \
+    com.android.configinfrastructure \
 
 # Utilities for debugging updates
 PRODUCT_PACKAGES_DEBUG += \
   update_engine_client \
+
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_core_base/sdv_native_services_names:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sdv_native_services_names

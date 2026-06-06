@@ -1,4 +1,18 @@
-<!-- Copyright 2024 Google LLC -->
+<!--
+  Copyright (C) 2026 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 
 # Example configuration for using Cuttlefish Multi-tenancy with SDV
 
@@ -13,7 +27,7 @@ Setup the environment and build the SDV Core VM.
 ```shell
 export OUT_DIR=out_sdv_core
 source build/envsetup.sh
-lunch sdv_core_cf-trunk_staging-userdebug
+lunch aosp_cf_x86_64_sdv_core-trunk_staging-userdebug
 m
 ```
 
@@ -22,8 +36,8 @@ m
 Multi-tenancy requires a canonical configuration that describes the
 configuration for host and the guest machines. Note that the Cuttlefish
 configuration selected in the `android-info.txt`, for instance,
-`sdv_core_cf/config/config_sdv.json`, is still taking affect, the canonical
-configuration works on top of that.
+`aosp_cf_x86_64_sdv_core/config/config_sdv.json`, is still taking affect, the
+canonical configuration works on top of that.
 
 Complete the canonical configuration in the `two-core-vms-example.json` file and
 replace the `<REPLACE_THIS_BY_REPO_ROOT>` by the absolute path to your Android
@@ -35,7 +49,7 @@ Start the two SDV Core VMs defined in `two-core-vms-example.json` by running the
 following command from the repo root:
 
 ```shell
-cvd start --config_file=device/google/sdv/cuttlefish_multi_tenancy/two-core-vms-example.json
+cvd create --config_file=device/google/sdv/cuttlefish_multi_tenancy/two-core-vms-example.json
 ```
 
 Once the `cvd start` has returned, you can verify that the VMs have appeared on

@@ -1,0 +1,30 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Extends sdv_base/sepolicy/system_ext/private/sdv_sd_default.te
+
+# SD agent can talk to the privileged gateway networking service.
+allow sdv_sd_default sdv_privileged_gatewaynetworking_service:service_manager find;
+
+# SD agent can talk to the SDV IVI RT service.
+binder_call(sdv_sd_default, sdv_ivi_rt_default)
+
+# Allow sdv_ivi_rt_default to call sdv_sd_default to query interface descriptor
+# of listeners and send notifications over the INetworkListener that it
+# receives from SD.
+# Otherwise SDV IVI RT will fail and you will see in logcat entries like:
+# rust_binder: Transaction failed: BR_FAILED_REPLY { source: EACCES } my_pid:698
+# sdv_ivi_rt_service: associateClass: Expecting binder to have class 'google.sdv.privileged.gatewaynetworking.INetworkStateListener' but descriptor is actually ''.
+binder_call(sdv_ivi_rt_default, sdv_sd_default)
+

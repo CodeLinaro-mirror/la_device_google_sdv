@@ -1,5 +1,17 @@
-# Copyright 2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
 #
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # SDV-IVI's init .rc file which is used to start SDV specific services on IVI.
 
 on early-init
@@ -8,47 +20,53 @@ on early-init
     # executes first, before this trigger.
     setprop ro.sdv.apex.bootstrap.ready true
 
-    # Disable IPv6
-    write /proc/sys/net/ipv6/conf/all/disable_ipv6 1
-
-# Retrieve local vsock CID and store it in ro.sdv.vsock_local_cid.
-service vsock_local_cid /system_ext/bin/vsock_local_cid ro.sdv.vsock_local_cid
-  class core
-  user root
-  group shell
-  oneshot
-on post-fs-data
-  start vsock_local_cid
-
 # Declare the SDV service discovery (SD) service.
 # Since IVI does not have a VPM service, we use a build of the SD service that
 # does not rely on VPM.
 service sdv_sd_agent /system_ext/bin/sdv_sd_agent_no_vpm
     class core
     disabled
-    user system_ext_sdv_sd_agent
+    user sdv_sd_agent
     group system
     enter_namespace net /mnt/run/sd_mesh_ns
-
-# Declare the SDV Gateway service. Runs the SDV Data Tunnel agent as well.
-service sdv_gateway /vendor/bin/sdv_gateway
-    class core
-    disabled
-    user vendor_sdv_gateway
-    group system
-    enter_namespace net /mnt/run/sdv_dt_ns
 
 # Declare the SDV RPCagent.
 service rpcagent /system_ext/bin/rpcagent
     class core
     disabled
-    user system_ext_sdv_rpc_agent
+    user sdv_rpc_agent
+    group system
+    enter_namespace net /mnt/run/sdv_rpc_ns
+
+service sdv_dt_agent /system_ext/bin/dt_agent_ivi
+    class core
+    disabled
+    user sdv_dt_agent
+    group system
+    enter_namespace net /mnt/run/sdv_dt_ns
+
+# Declare the SDV IVI Runtime
+# SDV IVI RT does not own any resources.
+# Running under system user as SELinux guards its privilege.
+service sdv_ivi_rt /system_ext/bin/sdv_ivi_rt_service
+    class core
+    disabled
+    user system
     group system
 
-# Start the SDV Gateway process before the rpcagent because it starts the DTAgent service
-# as well. SDV Gateway AIDL service will only be ready once the rpcagent is also started.
-# Can only start once the network setup is complete, but that is done earlier in post-fs.
+# Wait for the network setup to be completed (indicated by ro.sdv.ethernet.ready set to true)
+# before starting the SDV gateway and agents on IVI. The ro.sdv.ethernet.ready must be set by
+# the OEM to true once the network configuration is completed.
 on property:ro.sdv.ethernet.ready=true
+    start sdv_ivi_rt
     start sdv_sd_agent
-    start sdv_gateway
     start rpcagent
+    start sdv_dt_agent
+
+service sdv_vsidl_provider_agent  /system_ext/bin/sdv_empty_vsidl_provider_agent_for_ivi
+    class core
+    disabled
+    user system_ext_sdv_vsidl_provider
+    group system
+on property:ro.sdv.ethernet.ready=true
+    start sdv_vsidl_provider_agent

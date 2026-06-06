@@ -1,4 +1,16 @@
-# Copyright 2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 # ro.boot. properties used for SDV Authentication, set based on kernel commandline arguments.
 ro.boot.sdv.instance_name u:object_r:bootloader_prop:s0 exact string
@@ -9,10 +21,6 @@ ro.boot.sdv.ignore_avb_state u:object_r:bootloader_prop:s0 exact bool
 ro.boot.sdv.preprovisioned_vvmtruststore u:object_r:bootloader_prop:s0 exact enum img etc
 ro.boot.sdv.vvmconfig u:object_r:bootloader_prop:s0 exact string
 
-# The vsock_local_cid property is written by the vsock_local_cid service once, and then read by
-# data tunnel.
-ro.sdv.vsock_local_cid u:object_r:vsock_local_cid_prop:s0
-
 # Used by init_open_dice to notify init that it has finished wiping the open_dice device. init can
 # then continue the boot process.
 ro.init_open_dice.device_wiped u:object_r:init_open_dice_device_wiped_prop:s0 exact bool
@@ -21,12 +29,22 @@ ro.init_open_dice.device_wiped u:object_r:init_open_dice_device_wiped_prop:s0 ex
 # be executed.
 ro.sdv.apex.bootstrap.ready u:object_r:sdv_apex_bootstrap_ready_prop:s0 exact bool
 
-# System property for setting sdv.authz.enable property at boot time.
-ro.boot.sdv.authz.enable u:object_r:bootloader_prop:s0 exact bool
+# System property for setting sdv.authz.enable property to the corresponding value at boot time.
+ro.boot.sdv.authz.enable u:object_r:bootloader_prop:s0 exact enum permissions_only acls_only lenient strict disabled true false
 
-# System property for disabling authz enforcement. Only used in engineering builds (userdebug/eng).
-# Production builds ignore this system property.
-sdv.authz.enable u:object_r:sdv_authz_enable_prop:s0 exact bool
+# System property for configuring authz enforcement.
+# Only used in engineering builds (userdebug/eng). Production builds ignore this system property.
+#
+# Allowed values:
+#  - permissions_only: only permissions are taken into account, ACLs are ignored.
+#  - acls_only: Only ACLs are taken into account, no permissions checks are performed.
+#  - lenient: Both permissions and ACLs are checked, access granted if either of the checks pass.
+#  - strict: Both permissions and ACLs are checked, access granted only if both the checks pass.
+#  - disabled: Authz is completely disabled.
+# Legacy values, to be removed after SDV 2.0 branch cut:
+#  - true == lenient
+#  - false == disabled
+sdv.authz.enable u:object_r:sdv_authz_enable_prop:s0 exact enum permissions_only acls_only lenient strict disabled true false
 
 # sdv.mesh_missing_vms.count used to query the mesh state.
 sdv.mesh_missing_vms.count u:object_r:mesh_missing_vms_prop:s0 exact int
@@ -34,3 +52,9 @@ sdv.mesh_missing_vms.count u:object_r:mesh_missing_vms_prop:s0 exact int
 # System property containing the name of the network interface SDV RPC should get its local IP
 # address from.
 ro.boot.sdv.rpc.interface u:object_r:bootloader_prop:s0 exact string
+
+# Controls telemetry execution at start
+ro.boot.sdv.telemetry.enabled u:object_r:bootloader_prop:s0 exact bool
+
+# The property used by SDV-CTS tests to indicate if the system is 'core' 'media' or 'ivi'.
+ro.sdv.profile u:object_r:sdv_cts_tests_prop:s0 exact string

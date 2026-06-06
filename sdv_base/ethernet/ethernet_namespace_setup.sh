@@ -1,5 +1,17 @@
 #!/system/bin/sh
-# Copyright 2024 Google LLC
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 # Fail on errors
 set -e
@@ -49,6 +61,18 @@ ip link set sdv_dt netns sdv_dt_ns
 ######################################################################################
 
 ip link add link "${NETWORK_INTERFACE}" name sdv_rpc type vlan id 3
+
+# Create a separate sdv_rpc_ns namespace solely for the use of the RPC agent, and move the sdv_rpc
+# network  interface to that network namespace, so only the RPC agent can access that VLAN
+# interface for security isolation.
+# Once the sdv_rpc network interface is moved, we will no longer be able to see it from here
+# without entering sdv_rpc_ns network namespace.
+# TODO: b/493533177 - Enable the networking namespace for core and IVI
+USE_RPC_SDV_NS="$2"
+if [ "$USE_RPC_SDV_NS" != "--no_sdv_rpc_ns" ]; then
+  ip netns add sdv_rpc_ns
+  ip link set sdv_rpc netns sdv_rpc_ns
+fi
 
 setprop ro.sdv.oem.eth.namespaces.ready true
 

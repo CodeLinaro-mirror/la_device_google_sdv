@@ -1,3 +1,17 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # According to system/core/libcutils/include/private/android_filesystem_config.
 # The range 7500-7999 is reserved for the system_ext partition.
 
@@ -28,22 +42,6 @@ value: 7505
 # User for Life Cycle Management agent.
 [AID_SYSTEM_EXT_SDV_LCM]
 value: 7506
-
-# User for RPC agent.
-[AID_SYSTEM_EXT_SDV_RPC]
-value: 7507
-
-# User for Service Discovery agent.
-[AID_SYSTEM_EXT_SDV_SD]
-value: 7508
-
-# User for Data tunnel agent.
-[AID_SYSTEM_EXT_SDV_DT]
-value: 7509
-
-# User for init_open_dice.
-[AID_SYSTEM_EXT_INIT_OPEN_DICE]
-value: 7510
 
 # User for sdv_update_manager_agent.
 [AID_SYSTEM_EXT_SDV_VSIDL_PROVIDER]
