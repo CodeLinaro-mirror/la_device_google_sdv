@@ -23,6 +23,8 @@ PRODUCT_BRAND := google
 PRODUCT_MANUFACTURER := Google
 PRODUCT_MODEL := Software-Defined Vehicle Core
 
+PRODUCT_PACKAGES_EXCLUDE += wm
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
 PRODUCT_COMPRESSED_APEX := false
@@ -179,11 +181,11 @@ PRODUCT_PACKAGES += \
     init.environ.rc \
 
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_core_base/init.sdv_core_base.rc:system/etc/init/init.sdv_core_base.rc \
-    device/google/sdv/sdv_core_base/sdv.agents.rc:system/etc/init/sdv.agents.rc \
+    device/google/sdv/sdv_core_base/init.sdv_core_base.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.sdv_core_base.rc \
+    device/google/sdv/sdv_core_base/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc \
     device/google/sdv/sdv_core_base/ueventd.rc:vendor/etc/ueventd.rc \
     device/google/cuttlefish/shared/config/seriallogging.rc:vendor/etc/init/seriallogging.rc \
-    device/google/sdv/sdv_core_base/initial_boot_checkpoint.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/initial_boot_checkpoint.sh \
+    device/google/sdv/sdv_core_base/initial_boot_checkpoint.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/initial_boot_checkpoint.sh \
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \

@@ -20,5 +20,4 @@ prebuilt_etc {
     name: "init_open_dice.rc",
     srcs: ["init_open_dice.rc"],
     sub_dir: "init",
-    system_ext_specific: true,
 }

@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # Declare and start the SDV Telemetry service agent.
-service sdv_telemetry_service_agent /system_ext/bin/sdv_ivi_telemetry_service_agent
+service sdv_telemetry_service_agent /system/bin/sdv_ivi_telemetry_service_agent
     class core
     disabled
     user system_ext_sdv_telemetry

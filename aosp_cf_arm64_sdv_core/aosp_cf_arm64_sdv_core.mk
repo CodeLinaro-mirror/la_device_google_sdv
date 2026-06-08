@@ -47,7 +47,7 @@ PRODUCT_CHARACTERISTICS := nosdcard,automotive
 # For some automotive hypervisors targets, the path of this init file is configured in boot
 # command line in VM configs.
 PRODUCT_COPY_FILES += \
-    device/google/sdv/aosp_cf_arm64_sdv_core/init.aosp_cf_arm64_sdv_core.rc:system/etc/init/hw/init.sdv.rc \
+    device/google/sdv/aosp_cf_arm64_sdv_core/init.aosp_cf_arm64_sdv_core.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/hw/init.sdv.rc \
 
 # fstab.<name> must match with the value of the androidboot.hardware property.
 PRODUCT_COPY_FILES += \

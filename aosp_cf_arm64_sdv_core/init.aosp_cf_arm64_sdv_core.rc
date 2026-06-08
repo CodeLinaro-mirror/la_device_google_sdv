@@ -15,7 +15,7 @@
 # SDV's primary init .rc file which is loaded first by the init process.
 
 import /system/etc/init/init.sdv_core_base.rc
-import /system_ext/etc/init/vvmtruststore.rc
+import /system/etc/init/vvmtruststore.rc
 import /product/etc/init/vvmtruststore.preprovisioned.rc
 import /product/etc/init/hw/ethernet.sdv_arm64.rc
 import /product/etc/init/oem_partition.rc
@@ -50,7 +50,7 @@ on property:dev.bootcomplete=1 && property:ro.boot.sdv.someip.enable=true
     start sdv_someip_stack_agent
 
 # Declare and start the SDV SOME/IP broker agent.
-service sdv_someip_broker_agent /system_ext/bin/sdv_someip_broker_agent_comms
+service sdv_someip_broker_agent /system/bin/sdv_someip_broker_agent_comms
     class core
     disabled
     user system_ext_sdv_someip
@@ -95,7 +95,7 @@ on property:sdv.orchestrator.power_state=POWER_OFF_EXIT && property:ro.boot.simp
 # and executing commands.
 # TODO(b/430823209): Until this service provides an appropriate way of key verification, it must not
 # be used in production systems.
-service adbd_auth_service /system_ext/bin/adbd_auth_service
+service adbd_auth_service /system/bin/adbd_auth_service
     user system
     group system
 

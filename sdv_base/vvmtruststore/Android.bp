@@ -20,7 +20,6 @@ prebuilt_etc {
     name: "vvmtruststore.rc",
     srcs: ["vvmtruststore.rc"],
     sub_dir: "init",
-    system_ext_specific: true,
 }
 
 filegroup {

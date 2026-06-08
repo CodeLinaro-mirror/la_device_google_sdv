@@ -31,4 +31,88 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.authz</name>
+        <version>2</version>
+        <interface>
+            <name>IAuthzService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.ca</name>
+        <version>1</version>
+        <interface>
+            <name>ICertificateAuthority</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.identity</name>
+        <version>2</version>
+        <interface>
+            <name>IIdentityAgent</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.mesh</name>
+        <version>1</version>
+        <interface>
+            <name>IMeshStatus</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.mesh.provisioning</name>
+        <version>1</version>
+        <interface>
+            <name>IUdsPubsProvisioner</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.privileged.identity</name>
+        <version>2</version>
+        <interface>
+            <name>IPrivilegedIdentityAgent</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.privileged.service_discovery</name>
+        <version>2</version>
+        <interface>
+            <name>IPrivilegedServiceDiscoveryAgent</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IPrivilegedServiceRegistrationAgent</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.rpc</name>
+        <version>2</version>
+        <interface>
+            <name>IRpcAgent</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>google.sdv.service_discovery.discovery</name>
+        <version>2</version>
+        <interface>
+            <name>IServiceDiscoveryAgent</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IServiceRegistrationAgent</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>ITransportSupportAgent</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
 </compatibility-matrix>

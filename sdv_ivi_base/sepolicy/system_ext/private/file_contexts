@@ -13,11 +13,11 @@
 # limitations under the License.
 
 # SDV service discovery agent on IVI, which does not have a VPM service
-/(system_ext|system/system_ext)/bin/sdv_sd_agent_ivi u:object_r:sdv_sd_default_exec:s0
-/(system_ext|system/system_ext)/bin/sdv_ivi_rt_service u:object_r:sdv_ivi_rt_default_exec:s0
-/(system_ext|system/system_ext)/bin/dt_agent_ivi u:object_r:sdv_dt_agent_exec:s0
+/system/bin/sdv_sd_agent_ivi u:object_r:sdv_sd_default_exec:s0
+/system/bin/sdv_ivi_rt_service u:object_r:sdv_ivi_rt_default_exec:s0
+/system/bin/dt_agent_ivi u:object_r:sdv_dt_agent_exec:s0
 
 # SDV Vsidl provider agent
-/(system_ext|system/system_ext)/bin/sdv_empty_vsidl_provider_agent_for_ivi u:object_r:sdv_vsidl_provider_agent_exec:s0
+/system/bin/sdv_empty_vsidl_provider_agent_for_ivi u:object_r:sdv_vsidl_provider_agent_exec:s0
 # SDV Telemetry Service
-/(system_ext|system/system_ext)/bin/sdv_ivi_telemetry_service_agent    u:object_r:sdv_telemetry_exec:s0
+/system/bin/sdv_ivi_telemetry_service_agent    u:object_r:sdv_telemetry_exec:s0
