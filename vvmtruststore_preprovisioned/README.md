@@ -57,6 +57,6 @@ Edit the `Android.bp`, if needed.
 Update the vvmfactorytrust that is passed to cvd when the `--preprovisioned`
 option in [sdv-cf.sh] is present.
 
-[vvmconfig.example]: /system/software_defined_vehicle/core_services/samples/vvmconfig_generator/README.md
-[sdv_provisioning_tool documentation]: /system/software_defined_vehicle/core_services/tools/sdv_provisioning_tool/README.md
+[vvmconfig.example]: /system/software_defined_vehicle/samples/vvmconfig_generator/README.md
+[sdv_provisioning_tool documentation]: /system/software_defined_vehicle/tools/sdv_provisioning_tool/README.md
 [sdv-cf.sh]: /system/software_defined_vehicle/platform/tools/sdv-cf/sdv-cf.sh

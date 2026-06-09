@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# All the packages from core_services/ required to be installed into the target
+# All the packages from system/software_defined_vehicle/ required to be installed into the target
 # or made available to the host are placed here.
 
 ifeq ($(SDV_SOMEIP_BROKER_CONFIG),)

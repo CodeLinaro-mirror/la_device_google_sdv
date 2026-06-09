@@ -250,7 +250,7 @@ PRODUCT_PACKAGES += vdc
 
 include device/google/sdv/sdv_base/sdv_base.mk
 include device/google/sdv/sdv_core_base/sdv_packages_automotive_services.mk
-include device/google/sdv/sdv_core_base/sdv_packages_core_services.mk
+include device/google/sdv/sdv_core_base/sdv_packages_core.mk
 include device/google/sdv/sdv_core_base/sdv_packages_platform.mk
 include device/google/sdv/sdv_core_base/sdv_packages_telemetry.mk
 

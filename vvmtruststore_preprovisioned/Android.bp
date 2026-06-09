@@ -100,10 +100,10 @@ android_filesystem {
 // atest sdv_keymint_test
 // adb pull /data/local/tmp/keymint_uds_pub.pem
 // test_uds_certs_generator --ca-private-key-list-pem-files \
-//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
+//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
 //   --uds-hexes 279bf45f435dc4a141b9f186711ef9adeb6d109e378faa592806b37783e80576 \
 //   --ca-private-key-list-pem-files-for-uds-pubs \
-//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
+//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
 //   --uds-pub-pem-files keymint_uds_pub.pem \
 //   --output-uds-certs-file \
 //   $ANDROID_BUILD_TOP/device/google/sdv/sdv_base/vvmtruststore_preprovisioned/instance1/vvmtruststore/uds_certs
@@ -135,10 +135,10 @@ android_filesystem {
 // atest sdv_keymint_test
 // adb pull /data/local/tmp/keymint_uds_pub.pem
 // test_uds_certs_generator --ca-private-key-list-pem-files \
-//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
+//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
 //   --uds-hexes bf9e52aba848de15ee39d55ce21039d108cbf2eb7c601c5a29370c9dc5fddba0 \
 //   --ca-private-key-list-pem-files-for-uds-pubs \
-//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
+//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
 //   --uds-pub-pem-files keymint_uds_pub.pem \
 //   --output-uds-certs-file \
 //   $ANDROID_BUILD_TOP/device/google/sdv/sdv_base/vvmtruststore_preprovisioned/instance2/vvmtruststore/uds_certs
@@ -170,10 +170,10 @@ android_filesystem {
 // atest sdv_keymint_test
 // adb pull /data/local/tmp/keymint_uds_pub.pem
 // test_uds_certs_generator --ca-private-key-list-pem-files \
-//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
+//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
 //   --uds-hexes 03e27c0cdbee875ce9c2bd6c5ef401b1f674013a6f67d01b9ad34977853f565f \
 //   --ca-private-key-list-pem-files-for-uds-pubs \
-//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/core_services/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
+//   $ANDROID_BUILD_TOP/system/software_defined_vehicle/tools/test_uds_certs_generator/test/test_uds_ca_private_keys.pem \
 //   --uds-pub-pem-files keymint_uds_pub.pem \
 //   --output-uds-certs-file \
 //   $ANDROID_BUILD_TOP/device/google/sdv/sdv_base/vvmtruststore_preprovisioned/instance3/vvmtruststore/uds_certs

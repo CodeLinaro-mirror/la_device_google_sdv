@@ -15,7 +15,7 @@
 # All the packages required to be installed into the SDV_IVI target are placed
 # here.
 
-# Components in core_services/ specific to SDV_IVI target
+# Components in middleware/ specific to SDV_IVI target
 SDV_IVI_SERVICES_PACKAGES += \
     com.android.sdv.gateway.client \
     libsdvgatewayclient \
