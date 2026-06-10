@@ -12,11 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-type init_open_dice, domain;
-typeattribute init_open_dice coredomain;
-type init_open_dice_exec, exec_type, system_file_type, file_type;
-
-init_daemon_domain(init_open_dice)
+core_service(init_open_dice)
 
 # Allow init_open_dice to read and wipe the content of the /dev/open-dice0.
 allow init_open_dice open_dice_device:chr_file rw_file_perms;
@@ -34,7 +30,7 @@ userdebug_or_eng(`
 system_internal_prop(init_open_dice_device_wiped_prop)
 set_prop(init_open_dice, init_open_dice_device_wiped_prop)
 
-binder_use(init_open_dice)
+
 
 # init_open_dice provides the DICE chain it reads from /dev/open-dice0 in a
 # binder service.
