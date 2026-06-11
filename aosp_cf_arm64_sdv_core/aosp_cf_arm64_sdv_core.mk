@@ -40,7 +40,7 @@ PRODUCT_SYSTEM_PROPERTIES += ro.sdv.someip.broker_config=/system/etc/someip/brok
 SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.core
 
 ## VvmConfig
-PRODUCT_SDV_VVM_CONFIG := system/software_defined_vehicle/core_services/service_discovery/sdv_sd_agent/configs/vvm_config.textproto
+PRODUCT_SDV_VVM_CONFIG := system/software_defined_vehicle/middleware/service_discovery/sdv_sd_agent/configs/vvm_config.textproto
 
 PRODUCT_CHARACTERISTICS := nosdcard,automotive
 
