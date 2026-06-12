@@ -20,3 +20,11 @@ value: 2902
 
 [AID_VENDOR_IVI_SAMPLE_APEX_UPDATE]
 value: 2903
+
+# User for Comms Sample Producer.
+[AID_PRODUCT_SDV_MW_RS_PRODUCER]
+value: 7052
+
+# User for Comms Sample Consumer.
+[AID_PRODUCT_SDV_MW_RS_CONSUMER]
+value: 7053
