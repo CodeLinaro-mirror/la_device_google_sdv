@@ -52,7 +52,7 @@ USE_PREBUILT_HARRY_APP ?= false
 SOONG_CONFIG_HARRY_PREBUILT_USE_PREBUILT_HARRY_APP := ${USE_PREBUILT_HARRY_APP}
 
 # Add Harry APEX bundle with all required packages.
-PRODUCT_PACKAGES += com.google.display_safety.har
+PRODUCT_PACKAGES += com.google.sdv.display_safety.har
 
 ifeq ($(HARRY_CONFIG_FILES_LIST),)
 HARRY_CONFIG_FILES_LIST ?= \
@@ -72,7 +72,7 @@ $(call soong_config_set_string_list, HARRY, HARRY_CONFIG_FILES, ${HARRY_CONFIG_F
 
 # Add SDV Services
 PRODUCT_PACKAGES += \
-    com.sdv.google.display_safety.services_bundle.apex
+    com.google.sdv.display_safety.services_bundle.apex
 
 # Add tools/utils
 PRODUCT_PACKAGES += \
