@@ -19,21 +19,21 @@
 SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.ivi.service \
     native_sdv_gateway_test_app \
-    native_test_app_acl_policy \
+    native_test_app_authz_policy \
     SdvCarMonitorTestApp_product \
-    sdv_car_monitor_test_app_acl_policy_product \
+    sdv_car_monitor_test_app_authz_policy_product \
     sdv_user_preferences_client_cpp-permissions-product \
     sdv_mw_cluster_client-permissions-product \
     sdv_mw_cluster_server-permissions-product \
-    sdv_dt_publisher_cpp_acl_textproto \
-    vhal_service_acl_policy \
-    range_remaining_sample_acl_textproto \
-    sunroof_server_acl_policy \
-    ivi_acl_provider_vendor_acl_textproto \
-    ivi_acl_provider_product_acl_textproto \
-    ivi_acl_provider_system_acl_textproto \
-    ivi_acl_provider_system_ext_acl_textproto \
-    ivi_acl_vsidl_provider_agent_textproto \
+    sdv_dt_publisher_cpp_permissions_textproto \
+    vhal_service_authz_policy \
+    range_remaining_sample_permissions_textproto \
+    sunroof_server_authz_policy \
+    ivi_acl_provider_vendor_permissions_textproto \
+    ivi_acl_provider_product_permissions_textproto \
+    ivi_acl_provider_system_permissions_textproto \
+    ivi_acl_provider_system_ext_permissions_textproto \
+    ivi_permissions_vsidl_provider_agent_textproto \
     rochambeau_player_rs \
     rochambeau_judge_rs \
 
