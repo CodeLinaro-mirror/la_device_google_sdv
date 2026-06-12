@@ -15,7 +15,7 @@
 # All the packages required to be installed into the SDV_IVI target are placed
 # here.
 
-# Samples in core_services/ specific to SDV_IVI target
+# Samples in middleware/ specific to SDV_IVI target
 SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.ivi.service \
     native_sdv_gateway_test_app \

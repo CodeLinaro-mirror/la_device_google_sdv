@@ -23,7 +23,7 @@ on early-init
 # Declare the SDV service discovery (SD) service.
 # Since IVI does not have a VPM service, we use a build of the SD service that
 # does not rely on VPM.
-service sdv_sd_agent /system_ext/bin/sdv_sd_agent_no_vpm
+service sdv_sd_agent /system_ext/bin/sdv_sd_agent_ivi
     class core
     disabled
     user sdv_sd_agent

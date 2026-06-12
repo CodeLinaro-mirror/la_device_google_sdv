@@ -15,7 +15,7 @@
 # All the packages required to be installed into the SDV_IVI target are placed
 # here.
 
-# Components in core_services/ specific to SDV_IVI target
+# Components in middleware/ specific to SDV_IVI target
 SDV_IVI_SERVICES_PACKAGES += \
     com.android.sdv.gateway.client \
     libsdvgatewayclient \
@@ -31,7 +31,7 @@ SDV_IVI_SERVICES_PACKAGES += \
 SDV_IVI_SERVICES_PACKAGES += google.sdv.data_tunnel-service.xml
 SDV_IVI_SERVICES_PACKAGES += \
     rpcagent \
-    sdv_sd_agent_no_vpm \
+    sdv_sd_agent_ivi \
     dt_agent_ivi
 
 # Vehicle HAL is already included in PRODUCT_PACKAGES, but it must also be part of

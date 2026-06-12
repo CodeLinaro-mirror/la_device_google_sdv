@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# All the samples from core_services/.
+# All the samples from samples/.
 #
 # These are not included in sdv_core_base.mk. Targets need to include them explicitly.
 
