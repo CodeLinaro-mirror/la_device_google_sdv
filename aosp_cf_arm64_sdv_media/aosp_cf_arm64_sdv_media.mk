@@ -43,7 +43,7 @@ include device/google/sdv/sdv_media_base/sdv_samples_media.mk
 # For some automotive hypervisors targets, the path of this init file is configured
 # in boot command line in VM configs.
 PRODUCT_COPY_FILES += \
-    device/google/sdv/aosp_cf_arm64_sdv_media/init.aosp_cf_arm64_sdv_media.rc:system/etc/init/hw/init.sdv_media.rc \
+    device/google/sdv/aosp_cf_arm64_sdv_media/init.aosp_cf_arm64_sdv_media.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/hw/init.sdv_media.rc \
 
 # Add v4l2-ctl to examine v4l2 devices.
 PRODUCT_PACKAGES += v4l2_ctl

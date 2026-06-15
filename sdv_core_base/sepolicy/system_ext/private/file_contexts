@@ -21,40 +21,40 @@
 #
 
 # SDV Lifecycle manager agent
-/(system_ext|system/system_ext)/bin/sdv_lifecycle_agent u:object_r:sdv_lc_default_exec:s0
+/system/bin/sdv_lifecycle_agent u:object_r:sdv_lc_default_exec:s0
 
 # SDV Service Bundles Registry agent
-/(system_ext|system/system_ext)/bin/sdv_service_bundles_registry_agent u:object_r:sdv_sbr_exec:s0
+/system/bin/sdv_service_bundles_registry_agent u:object_r:sdv_sbr_exec:s0
 
 # SDV Data Tunnel Agent
-/(system_ext|system/system_ext)/bin/dt_agent        u:object_r:sdv_dt_agent_exec:s0
+/system/bin/dt_agent        u:object_r:sdv_dt_agent_exec:s0
 
 # SDV Orchestrator agent
-/(system_ext|system/system_ext)/bin/sdv_orchestration_agent u:object_r:sdv_orch_exec:s0
+/system/bin/sdv_orchestration_agent u:object_r:sdv_orch_exec:s0
 
 # SDV Update Manager agent
-/(system_ext|system/system_ext)/bin/sdv_update_manager_agent u:object_r:sdv_update_manager_agent_exec:s0
+/system/bin/sdv_update_manager_agent u:object_r:sdv_update_manager_agent_exec:s0
 
 # SDV VPM agent
-/(system_ext|system/system_ext)/bin/sdv_vpm_agent u:object_r:sdv_vpm_agent_exec:s0
+/system/bin/sdv_vpm_agent u:object_r:sdv_vpm_agent_exec:s0
 
 # SDV Lifecycle Service Bundle runner
-/(system_ext|system/system_ext)/bin/lifecycle_service_bundle_runner u:object_r:lifecycle_service_bundle_runner_exec:s0
+/system/bin/lifecycle_service_bundle_runner u:object_r:lifecycle_service_bundle_runner_exec:s0
 
 # SDV SOME/IP Broker
-/(system_ext|system/system_ext)/bin/sdv_someip_broker_agent_comms u:object_r:sdv_someip_broker_default_exec:s0
+/system/bin/sdv_someip_broker_agent_comms u:object_r:sdv_someip_broker_default_exec:s0
 
 # SDV Health Monitor
-/(system_ext|system/system_ext)/bin/sdv_health_monitor u:object_r:sdv_health_monitor_exec:s0
+/system/bin/sdv_health_monitor u:object_r:sdv_health_monitor_exec:s0
 
 # SDV Vsidl provider agent
-/(system_ext|system/system_ext)/bin/sdv_vsidl_provider_agent u:object_r:sdv_vsidl_provider_agent_exec:s0
+/system/bin/sdv_vsidl_provider_agent u:object_r:sdv_vsidl_provider_agent_exec:s0
 
 # SDV Telemetry Service
-/(system_ext|system/system_ext)/bin/sdv_telemetry_service_agent    u:object_r:sdv_telemetry_exec:s0
+/system/bin/sdv_telemetry_service_agent    u:object_r:sdv_telemetry_exec:s0
 
 # Initial boot checkpoint handler
-/(system_ext|system/system_ext)/bin/initial_boot_checkpoint.sh u:object_r:initial_boot_checkpoint_exec:s0
+/system/bin/initial_boot_checkpoint.sh u:object_r:initial_boot_checkpoint_exec:s0
 
 #############################
 # data files

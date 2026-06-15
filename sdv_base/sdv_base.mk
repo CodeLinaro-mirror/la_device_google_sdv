@@ -40,7 +40,7 @@ PRODUCT_EXTRA_STUB_LIBRARIES += \
   libsdv_comms_sd_ffi
 
 PRODUCT_COPY_FILES += \
-  device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init_authz_property.rc
+  device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
 
 # Add linker config so that binaries in the /product partition can load Comms Stack libs.
 PRODUCT_PRODUCT_LINKER_CONFIG_FRAGMENTS += device/google/sdv/sdv_base/linker.config.json \

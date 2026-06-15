@@ -55,7 +55,7 @@ value: 7511
 # owner for the /system_ext/bin/lifecycle_service_bundle_runner file. The service bundle runner
 # executable should only be run by the lifecycle manager, so this configuration sets the AID for
 # lifecycle manager to be the owner of the executable.
-[system_ext/bin/lifecycle_service_bundle_runner]
+[system/bin/lifecycle_service_bundle_runner]
 mode: 0555
 user: AID_SYSTEM_EXT_SDV_LCM
 group: AID_SYSTEM_EXT_SDV_LCM
