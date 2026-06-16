@@ -19,7 +19,7 @@
 ##############################
 
 # Declare SDV Service Bundles Registry agent.
-service sdv_service_bundles_registry_agent /system_ext/bin/sdv_service_bundles_registry_agent
+service sdv_service_bundles_registry_agent /system/bin/sdv_service_bundles_registry_agent
     class core
     disabled
     user system_ext_sdv_sbr
@@ -30,7 +30,7 @@ on property:apex.all.ready=true
     start sdv_service_bundles_registry_agent
 
 # Declare and start the SDV Lifecycle manager agent.
-service sdv_lifecycle_agent /system_ext/bin/sdv_lifecycle_agent
+service sdv_lifecycle_agent /system/bin/sdv_lifecycle_agent
     class core
     disabled
     user system_ext_sdv_lcm
@@ -61,7 +61,7 @@ on property:persist.sdv.orchestrator_config_path=""
         ${ro.boot.sdv.orchestrator_config_path:-/system/etc/orch/orch_config.textproto}
 
 # Declare and start the SDV Orchestrator agent.
-service sdv_orchestration_agent /system_ext/bin/sdv_orchestration_agent
+service sdv_orchestration_agent /system/bin/sdv_orchestration_agent
     class core
     disabled
     user system_ext_sdv_orch
@@ -71,7 +71,7 @@ on property:ro.sdv.sbr.state.ready=true
     start sdv_orchestration_agent
 
 # Declare and start the SDV Update Manager agent.
-service sdv_update_manager_agent /system_ext/bin/sdv_update_manager_agent
+service sdv_update_manager_agent /system/bin/sdv_update_manager_agent
     class core
     disabled
     user system
@@ -80,7 +80,7 @@ on property:ro.sdv.orchestrator.state.ready=true
     start sdv_update_manager_agent
 
  # Declare and start the SDV Diagnostics agent.
-service sdv_vsidl_provider_agent  /system_ext/bin/sdv_vsidl_provider_agent
+service sdv_vsidl_provider_agent  /system/bin/sdv_vsidl_provider_agent
     class core
     disabled
     user system_ext_sdv_vsidl_provider
@@ -100,7 +100,7 @@ on property:persist.sdv.health_monitor.config_path=""
 # Declare and start the SDV Health Monitoring agent.
 # The VM restart is to be controlled by the OEM, therefore, critical option is not set.
 # As OEMs control VM restart if HM crashes, OEMs would miss a VM health report and restart VM.
-service sdv_health_monitor /system_ext/bin/sdv_health_monitor
+service sdv_health_monitor /system/bin/sdv_health_monitor
     class core
     disabled
     user system_ext_sdv_hm
@@ -118,7 +118,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 # Declare and start the SDV Service Discovery service.
 # The VM restart is to be controlled by the OEM, therefore, critical property is not set.
 # As OEMs control VM restart if SD crashes, OEMs would miss a VM health report and restart VM.
-service sdv_sd_agent /system_ext/bin/sdv_sd_agent
+service sdv_sd_agent /system/bin/sdv_sd_agent
     class core
     disabled
     user sdv_sd_agent
@@ -137,7 +137,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 # notifications before we can stop relying on shell permissions.
 # The VM restart is to be controlled by the OEM, therefore, critical property is not set.
 # As OEMs control VM restart if DT crashes, OEMs would miss a VM health report and restart VM.
-service dt_agent /system_ext/bin/dt_agent
+service dt_agent /system/bin/dt_agent
     class core
     disabled
     user sdv_dt_agent
@@ -149,7 +149,7 @@ on property:ro.sdv.orchestrator.state.ready=true
     start dt_agent
 
 # Declare and start the SDV RPC agent.
-service rpcagent /system_ext/bin/rpcagent
+service rpcagent /system/bin/rpcagent
     class core
     disabled
     user sdv_rpc_agent
@@ -166,7 +166,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 ##########################
 
 # Declare and start the SDV VPM agent.
-service sdv_vpm_agent  /system_ext/bin/sdv_vpm_agent
+service sdv_vpm_agent  /system/bin/sdv_vpm_agent
     class core
     disabled
     user system_ext_sdv_vpm
@@ -181,7 +181,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 ###################################
 
 # Declare and start the SDV Telemetry service agent.
-service sdv_telemetry_service_agent /system_ext/bin/sdv_telemetry_service_agent
+service sdv_telemetry_service_agent /system/bin/sdv_telemetry_service_agent
     class core
     disabled
     user system_ext_sdv_telemetry

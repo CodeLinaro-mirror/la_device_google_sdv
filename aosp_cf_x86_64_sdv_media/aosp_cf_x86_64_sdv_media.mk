@@ -43,7 +43,7 @@ include device/google/sdv/sdv_core_base/sdv_samples_all.mk
 include device/google/sdv/sdv_media_base/sdv_samples_media.mk
 
 PRODUCT_COPY_FILES += \
-    device/google/sdv/aosp_cf_x86_64_sdv_media/init.aosp_cf_x86_64_sdv_media.rc:system/etc/init/hw/init.aosp_cf_x86_64_sdv_media.rc \
+    device/google/sdv/aosp_cf_x86_64_sdv_media/init.aosp_cf_x86_64_sdv_media.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/hw/init.aosp_cf_x86_64_sdv_media.rc \
 
 # Cuttlefish v4l2 camera support
 PRODUCT_PACKAGES += cuttlefish_v4l2_streamer

@@ -40,7 +40,7 @@ DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/sdv/sdv_ivi_base/produ
 # TODO: b/341159539 - Figure out the correct init order for SDV agents on IVI wrt other
 # binaries started at init on IVI.
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_ivi_base/sdv.agents.rc:system/etc/init/sdv.agents.rc \
+    device/google/sdv/sdv_ivi_base/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc \
     device/google/sdv/sdv_ivi_base/sdv_gateway_config.json:vendor/etc/sdv_gateway_config.json
 
 PRODUCT_SYSTEM_PROPERTIES += \
@@ -82,7 +82,10 @@ PRODUCT_COPY_FILES += \
 # (etc/vintf/google.sdv.privileged.gatewaynetworking.xml) is not supported in
 # updatable APEX.
 # """
-PRODUCT_PACKAGES += google.sdv.privileged.gatewaynetworking.xml
+PRODUCT_PACKAGES += \
+    google.sdv.privileged.gatewaynetworking.xml \
+    google.sdv.rpc-service.xml-vendor \
+    google.sdv.sd-service.xml-vendor
 
 include device/google/sdv/sdv_base/sdv_base.mk
 include device/google/sdv/sdv_ivi_base/sdv_packages_ivi_services.mk
