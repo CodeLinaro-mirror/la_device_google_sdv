@@ -130,11 +130,6 @@ on property:ro.sdv.orchestrator.state.ready=true
     start sdv_sd_agent
 
 # Declare and start SDV Data Tunnel agent.
-# TODO: b/307953753 - Don't use the filesystem to generate notifications
-# We launch the agent as shell for compatibility with PDK8 where this tool
-# was started manually via adb shell; system/system is the better
-# credential here, but we need to change how we obtain file descriptors for
-# notifications before we can stop relying on shell permissions.
 # The VM restart is to be controlled by the OEM, therefore, critical property is not set.
 # As OEMs control VM restart if DT crashes, OEMs would miss a VM health report and restart VM.
 service dt_agent /system/bin/dt_agent
