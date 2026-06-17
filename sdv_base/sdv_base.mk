@@ -29,7 +29,6 @@ include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
 
 include device/google/sdv/sdv_base/init_open_dice/init_open_dice.mk
 
-# TODO: b/343460855 Remove Configurable Publisher from base and move to ivi after RPC support is available
 PRODUCT_PACKAGES += sdv_product_compatibility_matrix.xml
 
 # Declare Comms Stack as stub libraries so that they can be loaded dynamically.
