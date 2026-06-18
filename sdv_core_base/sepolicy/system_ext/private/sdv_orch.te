@@ -73,8 +73,7 @@ set_prop(sdv_orch, orchestrator_state_ready_prop)
 type sdv_orch_dump_service, protected_service, service_manager_type;
 add_service(sdv_orch, sdv_orch_dump_service)
 
-# Orchestrator agent is crash monitored on its sdv_orch_dump_service binder interface
-typeattribute sdv_orch_dump_service sdv_crash_monitored_service;
+
 
 # Information from the binder services served by the agent as well as their (custom) binder dump()
 # is allowed to be collected in bugreports.
@@ -88,6 +87,9 @@ allow sdv_orch sdv_lc_crash_notification_service:service_manager find;
 type sdv_orch_sb_recovery_service, protected_service, service_manager_type;
 # Allow sdv_orch to create and register service
 add_service(sdv_orch, sdv_orch_sb_recovery_service)
+
+# Orchestrator agent is crash monitored on its sdv_orch_sb_recovery_service binder interface
+typeattribute sdv_orch_sb_recovery_service sdv_crash_monitored_service;
 # Allow clients to find the service:
 allow sdv_orch_sb_recovery_client sdv_orch_sb_recovery_service:service_manager find;
 # Allow binder RPC between service and clients
