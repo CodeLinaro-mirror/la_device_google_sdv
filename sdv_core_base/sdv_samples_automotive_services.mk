@@ -25,7 +25,6 @@ SDV_AUTOMOTIVE_SERVICES_SAMPLES_PACKAGES += \
     libdiagnostics_v1_sample_catalog_files-vsidl-config.binpb \
     vpm_power_state_client \
     vpm_vehicle_state_client \
-    test_vm_health_subscriber \
     com.android.sdv.sample.user_preferences \
     user_preferences_samples_orch_config \
     diagnostics_provider1_sample_orch_config \

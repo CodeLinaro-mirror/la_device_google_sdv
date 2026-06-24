@@ -30,7 +30,6 @@ SDV_PERF_PACKAGES = \
     libhealth_vsidl_with_bp_file-vsidl-config.binpb \
     sdv_vsomeip_vehicle_health_monitor_sample_target \
     com.android.sdv.sample.oem.health.monitoring \
-    test_vm_health_subscriber \
     com.android.sdv.sample.bar \
     com.android.sdv.sample.baz \
     com.android.sdv.sample.foo \
