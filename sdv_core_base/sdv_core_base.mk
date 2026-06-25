@@ -174,7 +174,6 @@ PRODUCT_PACKAGES += \
     selinux_policy \
     sanitizer.libraries.txt \
     com.android.adbd \
-    mdnsd \
 
 PRODUCT_BUGREPORTS_SYMLINK_TARGET := /data/local/tmp/bugreports
 PRODUCT_PACKAGES += \
