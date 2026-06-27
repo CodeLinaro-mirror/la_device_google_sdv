@@ -1,5 +1,3 @@
-# Property trigger to tell the safetymonitor process is ready to accept connections.
-persist.product.harplatform.safetymonitor u:object_r:product_harplatform_props:s0 exact string
-
 # Property to control whether to skip the fake vehicle data publisher demo sequence.
-ro.boot.display_safety.skip_demo_seq u:object_r:product_harplatform_props:s0 exact bool
+ro.boot.display_safety.skip_demo_seq u:object_r:harplatform_props:s0 exact bool
+
