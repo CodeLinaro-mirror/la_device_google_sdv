@@ -14,6 +14,7 @@
 
 package {
     default_applicable_licenses: ["Android-Apache-2.0"],
+    default_team: "trendy_team_automotive",
 }
 
 // The configurations containing the default flag values when running SDV with Cuttlefish
@@ -53,7 +54,10 @@ prebuilt_etc_host {
 genrule {
     name: "cvd_config_sdv_media_instance1_gen",
     defaults: ["merge_with_sdv_dev_mesh_instance1_default"],
-    srcs: ["config_sdv_media.json"],
+    srcs: [
+        "config_sdv_media.json",
+        "config_sdv_media_disp.json",
+    ],
     out: ["cvd_config_sdv_media_instance1_gen"],
 }
 
@@ -66,7 +70,10 @@ prebuilt_etc_host {
 genrule {
     name: "cvd_config_sdv_media_instance2_gen",
     defaults: ["merge_with_sdv_dev_mesh_instance2_default"],
-    srcs: ["config_sdv_media.json"],
+    srcs: [
+        "config_sdv_media.json",
+        "config_sdv_media_disp.json",
+    ],
     out: ["cvd_config_sdv_media_instance2_gen"],
 }
 
@@ -79,6 +86,77 @@ prebuilt_etc_host {
 genrule {
     name: "cvd_config_sdv_media_instance3_gen",
     defaults: ["merge_with_sdv_dev_mesh_instance3_default"],
-    srcs: ["config_sdv_media.json"],
+    srcs: [
+        "config_sdv_media.json",
+        "config_sdv_media_disp.json",
+    ],
     out: ["cvd_config_sdv_media_instance3_gen"],
+}
+
+// Instance 1, 2 displays
+prebuilt_etc_host {
+    name: "cvd_config_sdv_media_instance1_2disp.json",
+    src: ":cvd_config_sdv_media_instance1_2disp_gen",
+    sub_dir: "cvd_config",
+}
+
+genrule {
+    name: "cvd_config_sdv_media_instance1_2disp_gen",
+    defaults: ["merge_with_sdv_dev_mesh_instance1_default"],
+    srcs: [
+        "config_sdv_media.json",
+        "config_sdv_media_disp_2disp.json",
+    ],
+    out: ["cvd_config_sdv_media_instance1_2disp_gen"],
+}
+
+// Instance 2, 2 displays
+prebuilt_etc_host {
+    name: "cvd_config_sdv_media_instance2_2disp.json",
+    src: ":cvd_config_sdv_media_instance2_2disp_gen",
+    sub_dir: "cvd_config",
+}
+
+genrule {
+    name: "cvd_config_sdv_media_instance2_2disp_gen",
+    defaults: ["merge_with_sdv_dev_mesh_instance2_default"],
+    srcs: [
+        "config_sdv_media.json",
+        "config_sdv_media_disp_2disp.json",
+    ],
+    out: ["cvd_config_sdv_media_instance2_2disp_gen"],
+}
+
+// Instance 3, 2 displays
+prebuilt_etc_host {
+    name: "cvd_config_sdv_media_instance3_2disp.json",
+    src: ":cvd_config_sdv_media_instance3_2disp_gen",
+    sub_dir: "cvd_config",
+}
+
+genrule {
+    name: "cvd_config_sdv_media_instance3_2disp_gen",
+    defaults: ["merge_with_sdv_dev_mesh_instance3_default"],
+    srcs: [
+        "config_sdv_media.json",
+        "config_sdv_media_disp_2disp.json",
+    ],
+    out: ["cvd_config_sdv_media_instance3_2disp_gen"],
+}
+
+python_test_host {
+    name: "cvd_config_sdv_media_tests",
+    main: "cvd_config_sdv_media_test.py",
+    srcs: ["cvd_config_sdv_media_test.py"],
+    data: [
+        ":cvd_config_sdv_media_instance1_gen",
+        ":cvd_config_sdv_media_instance2_gen",
+        ":cvd_config_sdv_media_instance3_gen",
+        ":cvd_config_sdv_media_instance1_2disp_gen",
+        ":cvd_config_sdv_media_instance2_2disp_gen",
+        ":cvd_config_sdv_media_instance3_2disp_gen",
+    ],
+    test_options: {
+        unit_test: true,
+    },
 }

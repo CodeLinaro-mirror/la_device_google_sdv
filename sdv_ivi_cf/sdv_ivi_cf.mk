@@ -23,6 +23,9 @@ $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.m
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance2.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance2_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3_2disp.json)
 
 PRODUCT_NAME := sdv_ivi_cf
 PRODUCT_DEVICE := sdv_ivi_cf
