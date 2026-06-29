@@ -44,10 +44,6 @@ BOARD_BOOTCONFIG += \
 BOARD_BOOTCONFIG += \
     androidboot.sdv.max_bundles_management_threads=12
 
-# HM agent monitoring wait for binder timeout property
-BOARD_BOOTCONFIG += \
-    androidboot.sdv.health_monitor.agent_startup_timeout_sec=3
-
 # Configuration required for MACsec. See device/google/cuttlefish/shared/BoardConfig.mk.
 BOARD_WLAN_DEVICE           := emulator
 BOARD_HOSTAPD_PRIVATE_LIB   := lib_driver_cmd_simulated_cf_bp
