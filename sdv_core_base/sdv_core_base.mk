@@ -20,7 +20,10 @@
 # by OEM targets that require SDV Core functionality.
 
 PRODUCT_BRAND := google
-PRODUCT_MANUFACTURER := Google
+ifneq ($(TARGET_SDV_ENABLED), true)
+  PRODUCT_MANUFACTURER := Google
+endif #TARGET_SDV_ENABLED
+
 PRODUCT_MODEL := Software-Defined Vehicle Core
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
@@ -185,9 +188,11 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/seriallogging.rc:vendor/etc/init/seriallogging.rc \
     device/google/sdv/sdv_core_base/initial_boot_checkpoint.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/initial_boot_checkpoint.sh \
 
-PRODUCT_VENDOR_PROPERTIES += \
+ifneq ($(TARGET_SDV_ENABLED), true)
+  PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
     ro.soc.model=$(PRODUCT_DEVICE)
+endif #TARGET_SDV_ENABLED
 
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.hardware.type=automotive \
