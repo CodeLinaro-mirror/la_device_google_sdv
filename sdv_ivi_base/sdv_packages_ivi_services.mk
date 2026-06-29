@@ -22,7 +22,8 @@ SDV_IVI_SERVICES_PACKAGES += \
     libvhal_proxy \
     libvhal_proxy_config_loader \
     sdv_empty_vsidl_provider_agent_for_ivi \
-    sdv_ivi_rt_service
+    sdv_ivi_rt.identity_verifier \
+    sdv_ivi_rt.privileged_gateway_networking
 
 # Adding the VINTF fragment of the DT agent manually, because data tunnel is part of the gateway
 # binary.

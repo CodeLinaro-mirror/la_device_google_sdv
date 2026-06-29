@@ -14,7 +14,8 @@
 
 # SDV service discovery agent on IVI, which does not have a VPM service
 /system/bin/sdv_sd_agent_ivi u:object_r:sdv_sd_default_exec:s0
-/system/bin/sdv_ivi_rt_service u:object_r:sdv_ivi_rt_default_exec:s0
+/system/bin/sdv_ivi_rt\.identity_verifier u:object_r:sdv_ivi_rt_default_exec:s0
+/system/bin/sdv_ivi_rt\.privileged_gateway_networking u:object_r:sdv_ivi_rt_default_exec:s0
 /system/bin/dt_agent_ivi u:object_r:sdv_dt_agent_exec:s0
 
 # SDV Vsidl provider agent
