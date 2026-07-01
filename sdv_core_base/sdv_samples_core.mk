@@ -55,6 +55,7 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.update_manager.client \
     com.android.sdv.test.authz.bar \
     com.android.sdv.test.authz.foo \
+    vm_authz_test_orch_config.textproto \
     com.android.sdv.test.authz.local_vm_acl_policy_provider \
     com.android.sdv.test.permissions.bar \
     com.android.sdv.test.permissions.foo \
@@ -65,6 +66,9 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.perf6 \
     com.android.sdv.sample.stresstest \
     com.android.sdv.sample.vsidl \
+    com.android.sdv.sample.system_graph.manager \
+    com.android.sdv.sample.system_graph.monitor \
+    vm_vm1_orchestration_configurations \
     com.android.sdv.test_messages \
     com.android.sdv.samples.gateway \
     liblifecycle_cpp_service_bundle_test \

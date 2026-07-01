@@ -123,6 +123,8 @@ service sdv_sd_agent /system/bin/sdv_sd_agent
     disabled
     user sdv_sd_agent
     group system
+    interface aidl google.sdv.service_discovery.discovery.IServiceRegistrationAgent/default
+    interface aidl google.sdv.service_discovery.discovery.ITransportSupportAgent/default
     # SD is not restarted once it completes, due to a failure, to allow OEMs to control VM restart.
     oneshot
     enter_namespace net /mnt/run/sd_mesh_ns
