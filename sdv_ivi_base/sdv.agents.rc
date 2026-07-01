@@ -45,10 +45,14 @@ service sdv_dt_agent /system/bin/dt_agent_ivi
     group system
     enter_namespace net /mnt/run/sdv_dt_ns
 
-# Declare the SDV IVI Runtime
-# SDV IVI RT does not own any resources.
-# Running under system user as SELinux guards its privilege.
-service sdv_ivi_rt /system/bin/sdv_ivi_rt_service
+# Declare the SDV IVI Runtime Services
+service sdv_ivi_rt_identity_verifier /system/bin/sdv_ivi_rt.identity_verifier
+    class core
+    disabled
+    user system
+    group system
+
+service sdv_ivi_rt_privileged_gateway_networking /system/bin/sdv_ivi_rt.privileged_gateway_networking
     class core
     disabled
     user system
@@ -58,7 +62,8 @@ service sdv_ivi_rt /system/bin/sdv_ivi_rt_service
 # before starting the SDV gateway and agents on IVI. The ro.sdv.ethernet.ready must be set by
 # the OEM to true once the network configuration is completed.
 on property:ro.sdv.ethernet.ready=true
-    start sdv_ivi_rt
+    start sdv_ivi_rt_identity_verifier
+    start sdv_ivi_rt_privileged_gateway_networking
     start sdv_sd_agent
     start rpcagent
     start sdv_dt_agent
