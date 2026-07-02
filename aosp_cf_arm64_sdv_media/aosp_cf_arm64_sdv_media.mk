@@ -35,6 +35,9 @@ $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance1.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance2.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance3.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance1_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance2_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance3_2disp.json)
 
 TARGET_BOARD_INFO_FILE ?= device/google/sdv/aosp_cf_arm64_sdv_media/android-info.txt
 
