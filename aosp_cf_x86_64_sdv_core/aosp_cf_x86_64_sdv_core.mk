@@ -45,11 +45,6 @@ TARGET_BOARD_INFO_FILE ?= device/google/sdv/aosp_cf_x86_64_sdv_core/android-info
 SDV_SOMEIP_BROKER_CONFIG := broker_config.json
 PRODUCT_SYSTEM_PROPERTIES += ro.sdv.someip.broker_config=/system/etc/someip/broker_config.json
 
-# The SDV KeyMint must be added to the PDK, because the PDK is tested without the sources in
-# system/software_defined_vehicle/ (where the SDV KeyMint is located), so there would be no KeyMint
-# added to the device that tests the PDK.
-SDV_BASE_SERVICES_PACKAGES += android.sdv.hardware.security.keymint-service.nonsecure
-
 # Define the Soong modules we want to use for our default services
 SDV_VEHICLE_POWER_STATE_MANAGER_MODULE := vepsm
 SDV_DIAGNOSTICS_AGENT_MODULE := sdv_diagnostics_agent
@@ -128,7 +123,7 @@ PRODUCT_PACKAGES += lifecycle_config.textproto
 # This KeyMint implementation of the HAL is only intended to allow testing and policy compliance.
 # A real implementation **must implement the TA in a secure environment**, as per CDD 9.11 [C-1-1]:
 # "MUST back up the keystore implementation with an isolated execution environment."
-PRODUCT_PACKAGES += android.sdv.hardware.security.keymint-service.nonsecure
+PRODUCT_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 
 # Preprovisioned vvmtruststore content for /etc.
 # Used in test environments where properly mounting a vvmtruststore partition is
