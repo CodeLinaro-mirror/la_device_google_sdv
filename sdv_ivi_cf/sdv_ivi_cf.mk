@@ -23,16 +23,14 @@ $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.m
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance2.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance2_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3_2disp.json)
 
 PRODUCT_NAME := sdv_ivi_cf
 PRODUCT_DEVICE := sdv_ivi_cf
 
 LOCAL_VHAL_PRODUCT_PACKAGE := android.hardware.automotive.vehicle@V1-sdv-emulator-service
-
-# The SDV KeyMint must be added to the PDK, because the PDK is tested without the sources in
-# system/software_defined_vehicle/ (where the SDV KeyMint is located), so the SDV KeyMint won't be
-# added to the device that tests the PDK.
-SDV_IVI_SERVICES_PACKAGES += com.android.sdv.hardware.keymint.rust_nonsecure
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_cf/config.fs
 
