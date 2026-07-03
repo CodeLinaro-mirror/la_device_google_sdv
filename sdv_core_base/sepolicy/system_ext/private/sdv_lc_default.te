@@ -38,9 +38,9 @@ allow sdv_lc_default self:capability { kill };
 # processes.
 allow sdv_lc_default servicebundledomain:process signal;
 
-# Allow the sdv lifecycle agent to change scheduling parameters.
-allow sdv_lc_default self:capability sys_nice;
-allow sdv_lc_default servicebundledomain:process setsched;
+# Allow the sdv lifecycle agent to change scheduling parameters and resource limits.
+allow sdv_lc_default self:capability { sys_nice sys_resource };
+allow sdv_lc_default servicebundledomain:process { setsched setrlimit };
 
 # The Lifecycle agent and the service bundles spawned by it can call each other via Binder IPC.
 binder_call(servicebundledomain, sdv_lc_default)
