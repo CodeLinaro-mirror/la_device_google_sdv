@@ -48,7 +48,7 @@ sdv.orchestrator.bootup.power_mode.ready u:object_r:orchestrator_power_boot_comp
 # (as VPM could have crashed) and messages can still be lost.
 sdv.orchestrator.bootup.vehicle_mode.ready u:object_r:orchestrator_vehicle_boot_complete_prop:s0 exact bool
 # The property to configure the path to the SDV Lifecycle agent configuration file.
-sdv.lifecycle.config_path u:object_r:lifecycle_config_path_prop:s0 exact string
+ro.boot.sdv.lifecycle.config_path u:object_r:bootloader_prop:s0 exact string
 
 # The health_monitor_config_path_prop read by Health Monitor to configure the
 # path to the configuration file. Defaults to ro.sdv.health_monitor.config_path.
