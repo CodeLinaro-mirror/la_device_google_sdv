@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 PRODUCT_MAKEFILES := \
+     $(LOCAL_DIR)/aosp_cf_arm64_auto_sdv.mk \
      $(LOCAL_DIR)/aosp_cf_arm64_sdv_core/aosp_cf_arm64_sdv_core.mk \
      $(LOCAL_DIR)/aosp_cf_arm64_sdv_media/aosp_cf_arm64_sdv_media.mk \
      $(LOCAL_DIR)/aosp_cf_x86_64_auto_sdv.mk \
@@ -30,6 +31,7 @@ PRODUCT_MAKEFILES := \
      $(LOCAL_DIR)/sdv_media_cf/sdv_media_cf.mk
 
 COMMON_LUNCH_CHOICES := \
+     aosp_cf_arm64_auto_sdv-trunk_staging-userdebug \
      aosp_cf_arm64_sdv_core-trunk_staging-userdebug \
      aosp_cf_arm64_sdv_media-trunk_staging-userdebug \
      aosp_cf_x86_64_auto_sdv-trunk_staging-userdebug \
