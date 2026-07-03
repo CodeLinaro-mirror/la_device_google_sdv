@@ -58,6 +58,7 @@ import /system/etc/init/perfetto.rc
 import /system/etc/init/atrace.rc
 import /system/etc/init/atrace_userdebug.rc
 
+import /system/etc/init/aconfigd.rc
 # Cgroups are mounted right before early-init using list from /etc/cgroups.json
 on early-init
     # set RLIMIT_NICE to allow priorities from 19 to -20
@@ -232,6 +233,12 @@ on late-fs && property:ro.debuggable=1 && property:ro.boot.fastboot.boottrace=en
     setprop debug.atrace.app_0 *
 
 on post-fs-data
+    # Trigger the aconfigd as soon as /metadata is mounted.
+    # This matches system/core/rootdir/init.rc
+    start system_aconfigd_socket_service
+    exec_start mainline_aconfigd_init
+    start mainline_aconfigd_socket_service
+
     mark_post_data
 
     exec - system system -- /system/bin/vdc checkpoint prepareCheckpoint
