@@ -28,7 +28,7 @@ endif
 # TODO: b/415334868 - Investigate/prune the list SDV_BASE_SERVICES_PACKAGES.
 # It is possible that some of these items might not be actually needed in IVI
 SDV_BASE_SERVICES_PACKAGES += \
-    sdv_dt_agent_acl_textproto \
+    sdv_dt_agent_permissions_textproto \
     libsdv_authz_policy \
     libsdv_comms_ctx_ffi \
     libsdv_comms_ctx_impl \
