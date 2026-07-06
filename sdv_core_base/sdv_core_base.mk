@@ -303,8 +303,13 @@ PRODUCT_PACKAGES += \
 
 # Add support for Android feature flags
 PRODUCT_PACKAGES += \
-    aflags \
-    com.android.configinfrastructure \
+  aconfigd-system \
+  aflags \
+  build_flag_product \
+  build_flag_system \
+  build_flag_system_ext \
+  build_flag_vendor \
+  com.android.configinfrastructure
 
 # Utilities for debugging updates
 PRODUCT_PACKAGES_DEBUG += \
