@@ -64,15 +64,6 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(TARGET_KERNEL_MODULES_PATH)/8021q.ko
 
 include device/google/sdv/sdv_ivi_base/sepolicy/samples/board_sepolicy.mk
 
-BOARD_BOOTCONFIG += \
-    androidboot.fstab_suffix=cf.f2fs.hctr2 \
-    androidboot.vsock_tombstone_port=6600 \
-    androidboot.cuttlefish_config_server_port=6800 \
-    androidboot.vhal_proxy_server_port=9210 \
-    androidboot.modem_simulator_ports=9200 \
-    androidboot.vendor.apex.com.android.hardware.gatekeeper=com.android.hardware.gatekeeper.nonsecure \
-    androidboot.vendor.apex.com.android.hardware.graphics.composer=com.android.hardware.graphics.composer.ranchu.apex \
-
 BOARD_ROOT_EXTRA_FOLDERS := vvmtruststore
 
 # Inclusion of ramdisk in board image zip: <product>-img.zip:
