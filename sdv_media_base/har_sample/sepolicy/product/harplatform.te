@@ -65,6 +65,7 @@ allow harplatform vendor_aconfig_storage_file:dir { getattr search };
 
 # Allow access to sysfs (needed for graphics/input)
 allow harplatform sysfs:dir { search getattr };
+allow harplatform sysfs_gpu:file r_file_perms;
 
 # Allow to access /dev/video*.
 allow harplatform video_device:chr_file rw_file_perms;

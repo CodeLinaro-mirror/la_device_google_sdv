@@ -1,0 +1,1 @@
+genfscon sysfs /devices/platform/vdevs/1c160000.virtio_gpu/uevent u:object_r:sysfs_gpu:s0
