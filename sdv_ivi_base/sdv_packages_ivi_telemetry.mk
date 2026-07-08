@@ -19,7 +19,8 @@
 # given SDV Runtime on IVI is currently not supported.
 
 SDV_IVI_TELEMETRY_PACKAGES += \
-    sdv_ivi_telemetry_service_agent
+    sdv_ivi_telemetry_service_agent \
+    sdv_telemetry_stats_publisher
 
 SDV_IVI_TELEMETRY_HOST_PACKAGES +=
 
