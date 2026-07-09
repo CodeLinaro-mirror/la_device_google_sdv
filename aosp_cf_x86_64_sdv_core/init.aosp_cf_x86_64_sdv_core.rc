@@ -27,6 +27,8 @@ import /product/etc/init/vvmtruststore.preprovisioned.rc
 import /system/etc/init/heapprofd.rc
 
 import /product/etc/init/oem_partition.rc
+import /product/etc/init/sdv_mw_native_rs_producer.rc
+import /product/etc/init/sdv_mw_native_rs_consumer.rc
 import /vendor/etc/init/android.sdv.hardware.security.keymint-service.nonsecure.rc
 import /vendor/etc/init/android.hardware.macsec.rc
 import /vendor/etc/init/sdv_wpa_supplicant_macsec.rc

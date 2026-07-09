@@ -59,7 +59,10 @@ SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.core
 # HM Sample configurations
 SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     hm_config_with_someip.textproto \
-    hm_config_without_someip.textproto
+    hm_config_without_someip.textproto \
+    com.android.sdv.samples.mw.rs \
+    sdv_mw_native_rs_producer \
+    sdv_mw_native_rs_consumer
 
 # tool allowing vosck_local_cid extraction via adb, for multi-vm tracing testlib purposes
 SDV_CORE_SERVICES_SAMPLES_PACKAGES += \

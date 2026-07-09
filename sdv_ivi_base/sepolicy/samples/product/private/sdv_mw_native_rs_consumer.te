@@ -12,6 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-include device/google/sdv/sdv_ivi_arm64/BoardConfig.mk
+type sdv_mw_native_rs_consumer, domain;
+typeattribute sdv_mw_native_rs_consumer coredomain;
+type sdv_mw_native_rs_consumer_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(sdv_mw_native_rs_consumer)
+binder_use(sdv_mw_native_rs_consumer)
 
-TARGET_BOARD_INFO_FILE := device/google/sdv/sdv_ivi_arm64_ds/android-info.txt
+sdv_gateway_native_client_domain(sdv_mw_native_rs_consumer)
