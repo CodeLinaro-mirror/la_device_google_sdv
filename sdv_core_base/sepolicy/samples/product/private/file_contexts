@@ -17,3 +17,7 @@
 
 # Giving telemetry client on product permissions to interact with telemetry service
 /(product|system/product)/bin/sdv_telemetry_cross_partition_client u:object_r:sdv_telemetry_product_client_exec:s0
+
+# Samples for native services on product.
+/(product|system/product)/bin/sdv_mw_native_rs_producer u:object_r:sdv_mw_native_rs_producer_exec:s0
+/(product|system/product)/bin/sdv_mw_native_rs_consumer u:object_r:sdv_mw_native_rs_consumer_exec:s0

@@ -22,3 +22,11 @@ value: 7050
 # User for the sample sdv_diagnostics_agent.
 [AID_PRODUCT_SDV_DIAGNOSTICS_AGENT]
 value: 7051
+
+# User for Comms Sample Producer.
+[AID_PRODUCT_SDV_MW_RS_PRODUCER]
+value: 7052
+
+# User for Comms Sample Consumer.
+[AID_PRODUCT_SDV_MW_RS_CONSUMER]
+value: 7053
