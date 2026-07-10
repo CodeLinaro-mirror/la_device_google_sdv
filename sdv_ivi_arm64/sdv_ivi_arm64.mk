@@ -45,14 +45,14 @@ PRODUCT_COPY_FILES += \
 # This module has to be an APEX with id "com.oem.sdv.authz"
 SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 
-include device/google/sdv/sdv_ivi_base/sdv_ivi_base.mk
-include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_services.mk
-include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_telemetry.mk
+include device/google/sdv/sdv_ivi/sdv_ivi.mk
+include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
+include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 
 PRODUCT_CHARACTERISTICS := nosdcard,automotive
 
-include device/google/sdv/sdv_ivi_base/sepolicy/samples/device_sepolicy.mk
+include device/google/sdv/sdv_ivi/sepolicy/samples/device_sepolicy.mk
 
 # The Rust implementation of the non-secure, pure software KeyMint vendor HAL extended with test
 # functionalities for SDV. Among others, the KeyMint HAL provides the

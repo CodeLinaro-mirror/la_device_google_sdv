@@ -19,7 +19,7 @@ SDV_RPC_INTERFACE ?= sdv_rpc
 # We only have 6.1 kernel for open-dice driver.
 TARGET_KERNEL_USE ?= 6.1
 
-include device/google/sdv/sdv_ivi_base/BoardConfig.mk
+include device/google/sdv/sdv_ivi/BoardConfig.mk
 include device/google/cuttlefish/vsoc_arm64_only/BoardConfig.mk
 
 # The open-dice driver is a thin layer that passes a memory region specified in the Device Tree
@@ -62,7 +62,7 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
 TARGET_KERNEL_MODULES_PATH ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(TARGET_KERNEL_MODULES_PATH)/8021q.ko
 
-include device/google/sdv/sdv_ivi_base/sepolicy/samples/board_sepolicy.mk
+include device/google/sdv/sdv_ivi/sepolicy/samples/board_sepolicy.mk
 
 BOARD_BOOTCONFIG += \
     androidboot.fstab_suffix=cf.f2fs.hctr2 \

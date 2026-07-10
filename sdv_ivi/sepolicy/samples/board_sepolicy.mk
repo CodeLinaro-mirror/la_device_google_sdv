@@ -12,19 +12,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Common configurations between all IVI targets
-
-# Have SD Agent on IVI read ACL file mappings from directories
-$(call soong_config_set,sdv_authz,acl_provider_type,ivi_acl_provider)
-
-ifdef SDV_RPC_INTERFACE
-BOARD_BOOTCONFIG += \
-  androidboot.sdv.rpc.interface=$(SDV_RPC_INTERFACE)
-endif
-
-BOARD_BOOTCONFIG += \
-    androidboot.sdv.telemetry.enabled=1
-
-BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/auto/sepolicy/vhal
-BOARD_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/vendor
-BOARD_SEPOLICY_DIRS += device/google/sdv/sdv_ivi_base/sepolicy/vendor/google/
+include device/google/sdv/sdv_base/sepolicy/samples/board_sepolicy.mk
+BOARD_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/samples/vendor
