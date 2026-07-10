@@ -163,6 +163,8 @@ PRODUCT_PACKAGES += \
     strace \
     toolbox \
     toybox \
+    lshal \
+    vintf \
 
 # Additional packages
 PRODUCT_PACKAGES += \
