@@ -39,7 +39,7 @@ OEM targets are intended to directly inherit from one SDV "base" target, and a
 *   `sdv_media_base` is the base for lunch targets that, aside from SDV Core
     services, also require media API support.
 
-*   `sdv_ivi_base` is the base for AAOS IVI lunch targets capable of
+*   `sdv_ivi` is the base for AAOS IVI lunch targets capable of
     communicating with SDV services on other VMs.
 
 ### Vendor targets

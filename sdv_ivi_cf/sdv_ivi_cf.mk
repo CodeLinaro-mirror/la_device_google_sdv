@@ -15,7 +15,7 @@
 # Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
 # The sdv_ivi variant is the head unit Android OS + SDV components
 #
-# sdv_ivi_cf is not meant to be extended by OEM targets. Use sdv_ivi_base
+# sdv_ivi_cf is not meant to be extended by OEM targets. Use sdv_ivi
 # instead.
 
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.mk)
@@ -38,16 +38,16 @@ TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_cf/config.fs
 # This module has to be an APEX with id "com.oem.sdv.authz"
 SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 
-include device/google/sdv/sdv_ivi_base/sdv_ivi_base.mk
+include device/google/sdv/sdv_ivi/sdv_ivi.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
-include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_services.mk
-include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_telemetry.mk
+include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
+include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
 include device/google/sdv/vvmtruststore_preprovisioned/vvmtruststore_preprovisioned.mk
 # WARNING: Never use init_open_dice_from_file in production environments.
 #          It is used here to be able to test with Cuttlefish on x86.
 include device/google/sdv/sdv_base/init_open_dice/init_open_dice_from_file.mk
 
-include device/google/sdv/sdv_ivi_base/sepolicy/samples/device_sepolicy.mk
+include device/google/sdv/sdv_ivi/sepolicy/samples/device_sepolicy.mk
 
 # Preprovisioned vvmtruststore content for /etc.
 # Used in test environments where properly mounting a vvmtruststore partition is

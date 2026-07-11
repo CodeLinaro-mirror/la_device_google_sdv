@@ -15,16 +15,16 @@
 # Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
 # The 'IVI' variant defines the head unit Android OS + SDV components.
 #
-# sdv_ivi_base defines all the SDV IVI elements. It's intended to be included
+# sdv_ivi defines all the SDV IVI elements. It's intended to be included
 # by OEM targets that require SDV IVI functionality.
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/private
 # The vvmtruststore partition is owned by the framework i.e. system(_ext).
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/vvmtruststore/private
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi_base/sepolicy/system_ext/private
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/public
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi_base/sepolicy/system_ext/public
-PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi_base/sepolicy/product/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext/public
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/product/private
 PRODUCT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/product/public
 
 PRODUCT_BRAND := google
@@ -35,13 +35,13 @@ PRODUCT_MODEL := IVI and Software-Defined Vehicle Core
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
 
 # TODO: b/328846455 - Migrate to Soong way of adding product compatibility matrix.
-DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/sdv/sdv_ivi_base/product_comp_matrix.xml
+DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/sdv/sdv_ivi/product_comp_matrix.xml
 
 # TODO: b/341159539 - Figure out the correct init order for SDV agents on IVI wrt other
 # binaries started at init on IVI.
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_ivi_base/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc \
-    device/google/sdv/sdv_ivi_base/sdv_gateway_config.json:vendor/etc/sdv_gateway_config.json
+    device/google/sdv/sdv_ivi/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc \
+    device/google/sdv/sdv_ivi/sdv_gateway_config.json:vendor/etc/sdv_gateway_config.json
 
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.sdv.profile=ivi \
@@ -50,7 +50,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # Don't use device/google/cuttlefish/shared/auto/auto_ethernet
 ENABLE_AUTO_ETHERNET := false
 
-TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_base/config.fs
+TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi/config.fs
 
 # Perfetto packages for tracing
 PRODUCT_PACKAGES_DEBUG += \
@@ -62,7 +62,7 @@ PRODUCT_PACKAGES_DEBUG += \
 # Contains all the local FQINs that SDV agents can register.
 # TODO: b/411314604 - DT agent is running within SdvGateway process for now
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_ivi_base/sdv_native_services_names:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sdv_native_services_names
+    device/google/sdv/sdv_ivi/sdv_native_services_names:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sdv_native_services_names
 
 # Install VINTF fragment for IPrivilegedGatewayNetworking
 # Otherwise you get such a failure:
@@ -88,5 +88,5 @@ PRODUCT_PACKAGES += \
     google.sdv.sd-service.xml-vendor
 
 include device/google/sdv/sdv_base/sdv_base.mk
-include device/google/sdv/sdv_ivi_base/sdv_packages_ivi_services.mk
-include device/google/sdv/sdv_ivi_base/sdv_packages_ivi_telemetry.mk
+include device/google/sdv/sdv_ivi/sdv_packages_ivi_services.mk
+include device/google/sdv/sdv_ivi/sdv_packages_ivi_telemetry.mk

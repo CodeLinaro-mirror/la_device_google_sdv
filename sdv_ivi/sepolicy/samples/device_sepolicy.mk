@@ -13,5 +13,5 @@
 # limitations under the License.
 
 include device/google/sdv/sdv_base/sepolicy/samples/device_sepolicy.mk
-PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi_base/sepolicy/samples/product/private
-PRODUCT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi_base/sepolicy/samples/product/public
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/samples/product/private
+PRODUCT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/samples/product/public
