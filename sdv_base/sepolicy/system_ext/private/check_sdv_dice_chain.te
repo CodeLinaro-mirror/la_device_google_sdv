@@ -1,0 +1,35 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+type check_sdv_dice_chain, domain, coredomain;
+type check_sdv_dice_chain_exec, exec_type, system_file_type, file_type;
+
+# Allow domain transition from shell
+domain_auto_trans(shell, check_sdv_dice_chain_exec, check_sdv_dice_chain)
+
+
+# Allow check_sdv_dice_chain to use binder
+binder_use(check_sdv_dice_chain)
+
+# Allow check_sdv_dice_chain to find and call the init_open_dice service
+allow check_sdv_dice_chain sdv_dice_chain_provider_service:service_manager find;
+binder_call(check_sdv_dice_chain, init_open_dice)
+
+
+# Allow logging/printing to stdout (which is the shell's tty)
+allow check_sdv_dice_chain devpts:chr_file { read write getattr ioctl };
+allow check_sdv_dice_chain adbd:fd use;
+allow check_sdv_dice_chain adbd:unix_stream_socket { read write getattr ioctl };
+allow check_sdv_dice_chain shell:fd use;
+allow check_sdv_dice_chain shell:fifo_file { read write getattr ioctl };

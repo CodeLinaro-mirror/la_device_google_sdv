@@ -37,3 +37,6 @@
 
 # Telemetry data
 /data/telemetry(/.*)?      u:object_r:telemetry_data_file:s0
+
+# check_sdv_dice_chain CLI utility
+/system/bin/check_sdv_dice_chain u:object_r:check_sdv_dice_chain_exec:s0
