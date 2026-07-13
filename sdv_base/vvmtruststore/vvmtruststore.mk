@@ -12,11 +12,27 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-BOARD_ROOT_EXTRA_FOLDERS += vvmtruststore
+# Use sort to remove duplicates from BOARD_ROOT_EXTRA_FOLDERS
+# and from BOARD_CUSTOMIMAGES_PARTITION_LIST.
+# This is required because this makefile can be indirectly include multiple times when
+# $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.mk)
+# is called multiple times by upstream targets. The inherit-product macro does not
+# prevent this makefile from being evaluated twice by chains like the example:
+# > some_target.mk
+# >   inherit-product aosp_cf.mk
+# >     inherit-product sdv_ivi_system.mk
+# >       include vvmtruststore.mk
+# >   inherit-product aosp_cf.mk
+# >     inherit-product sdv_ivi_system.mk
+# >       # evaluated a second time, and inherit-product
+# >       # does not deduplicate the BOARD_* values
+# >       include vvmtruststore.mk
+
+BOARD_ROOT_EXTRA_FOLDERS := $(sort $(BOARD_ROOT_EXTRA_FOLDERS) vvmtruststore)
 
 # Makes the vvmtruststore image installed to the $OUT directory on build and included in the
 # sdv_core_*-img-*.zip on disting.
-BOARD_CUSTOMIMAGES_PARTITION_LIST += vvmtruststore
+BOARD_CUSTOMIMAGES_PARTITION_LIST := $(sort $(BOARD_CUSTOMIMAGES_PARTITION_LIST) vvmtruststore)
 
 # Must tell the build system where to find the build artifact of the vvmtruststore image.
 ifeq ($(CLANG_COVERAGE),true)

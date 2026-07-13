@@ -25,6 +25,11 @@ CF_VENDOR_NO_UWB := true
 DEVICE_VIRTWIFI_PORT ?= eth0
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.disable_rename_eth0=true
 
+# Define the Soong module with VM level permissions
+# This module has to be an APEX with id "com.oem.sdv.authz"
+SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
+ENABLE_SDV_INTEGRATION := true
+
 $(call inherit-product, device/google/cuttlefish/vsoc_arm64_only/auto/aosp_cf.mk)
 
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1.json)
@@ -40,7 +45,12 @@ TARGET_BOARD_INFO_FILE ?= device/google/sdv/sdv_ivi_arm64/android-info.txt
 PRODUCT_NAME := sdv_ivi_arm64
 PRODUCT_DEVICE := sdv_ivi_arm64
 
+# Disable artifact path enforcement, because there are SDV-IVI samples and config on /system that
+# is not upstreamed.
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
+
 PRODUCT_COPY_FILES += \
+  device/google/sdv/sdv_ivi/sdv.init.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/sdv.init.rc \
   device/google/sdv/sdv_ivi_arm64/init.sdv_ivi_arm64.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/init.sdv_ivi_arm64.rc
 
 PRODUCT_PACKAGES += \
@@ -57,7 +67,6 @@ SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
-include device/google/sdv/sdv_ivi/sdv_ivi.mk
 include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
@@ -132,4 +141,3 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
 
 ENABLE_CLUSTER_OS_DOUBLE := true
-
