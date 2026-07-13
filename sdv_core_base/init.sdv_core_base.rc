@@ -318,6 +318,10 @@ on post-fs-data
     # Do not place files or directories in /data/local/tmp
     mkdir /data/local/tmp 0771 shell shell
 
+    # adevice stores cache to this path.
+    # Other components may assume the path exists.
+    mkdir /data/cache 0770 system cache encryption=Require
+
     # Create directories to push tests to for each linker namespace.
     # Create the subdirectories in case the first test is run as root
     # so it doesn't end up owned by root.
