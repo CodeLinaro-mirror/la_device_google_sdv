@@ -51,3 +51,8 @@ PRODUCT_COPY_FILES += \
 # Cuttlefish v4l2 camera support
 PRODUCT_PACKAGES += cuttlefish_v4l2_streamer
 PRODUCT_PACKAGES += sdv_draw_camera_rust
+
+# Set config for Display Safety Audio vendor service
+$(call soong_config_set, HAR_AUDIO, AUDIO_CONFIG_FILE, src/cuttlefish-audio-device-config.json)
+
+PRODUCT_PACKAGES += har_audio_config

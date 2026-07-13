@@ -1,0 +1,15 @@
+attribute hal_displaysafety_audio_client;
+expandattribute hal_displaysafety_audio_client true;
+
+attribute hal_displaysafety_audio_server;
+expandattribute hal_displaysafety_audio_server false;
+
+type hal_displaysafety_audio_service, hal_service_type, protected_service, service_manager_type;
+
+# Allow binder call between client and server attributes
+binder_call(hal_displaysafety_audio_client, hal_displaysafety_audio_server)
+binder_call(hal_displaysafety_audio_server, hal_displaysafety_audio_client)
+
+# Allow client to find the service, and server to add the service
+allow hal_displaysafety_audio_client hal_displaysafety_audio_service:service_manager find;
+add_service(hal_displaysafety_audio_server, hal_displaysafety_audio_service)
