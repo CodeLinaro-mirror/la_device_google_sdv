@@ -16,3 +16,6 @@
 
 import /system/etc/init/hw/init.aosp_cf_x86_64_sdv_core.rc
 import /system/etc/init/init.sdv_media_base.rc
+
+# Init the reference HAR audio service.
+import /vendor/etc/init/com.google.displaysafety.audio.service.rc

@@ -31,6 +31,12 @@ HARRY_CONFIG_FILES_LIST := \
 
 $(call inherit-product, device/google/sdv/aosp_cf_x86_64_sdv_media/sample_harry.mk)
 
+# Set config for Display Safety Audio vendor service
+$(call soong_config_set, HAR_AUDIO, AUDIO_CONFIG_FILE, src/hardware-audio-device-config.json)
+
+PRODUCT_PACKAGES += \
+    har_audio_config
+
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance1.json)
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_media_instance2.json)

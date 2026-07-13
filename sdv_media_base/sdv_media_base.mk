@@ -53,6 +53,7 @@ PRODUCT_PACKAGES += \
 # Audio related dependencies
 PRODUCT_PACKAGES += \
     libtinyalsav2 \
+    com.google.displaysafety.audio.matrix \
 
 PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_media_base/init.sdv_media_base.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.sdv_media_base.rc

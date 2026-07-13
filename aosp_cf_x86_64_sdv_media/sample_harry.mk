@@ -22,6 +22,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 PRODUCT_PRIVATE_SEPOLICY_DIRS += \
     device/google/sdv/sdv_media_base/har_sample/sepolicy/product
 
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    device/google/sdv/sdv_media_base/har_sample/sepolicy/vendor
+
 # Allow HAR SDV Service Bundles to use sockets.
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
     device/google/sdv/sdv_media_base/har/sepolicy/system_ext/public
@@ -68,7 +71,8 @@ $(call soong_config_set_string_list, HARRY, HARRY_CONFIG_FILES, ${HARRY_CONFIG_F
 
 # Add SDV Services
 PRODUCT_PACKAGES += \
-    com.google.sdv.display_safety.services_bundle.apex
+    com.google.sdv.display_safety.services_bundle.apex \
+    com.google.displaysafety.audio.service
 
 # Add tools/utils
 PRODUCT_PACKAGES += \

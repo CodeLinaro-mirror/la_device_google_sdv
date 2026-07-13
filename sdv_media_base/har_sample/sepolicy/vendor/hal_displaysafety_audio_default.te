@@ -1,0 +1,15 @@
+# Define the daemon domain and executable type
+type hal_displaysafety_audio_default, domain;
+type hal_displaysafety_audio_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_displaysafety_audio_default)
+
+# Associate with the public HAL server attribute
+typeattribute hal_displaysafety_audio_default hal_displaysafety_audio_server;
+
+# Allow daemon to register with servicemanager and use binder
+add_service(hal_displaysafety_audio_default, hal_displaysafety_audio_service)
+binder_use(hal_displaysafety_audio_default)
+
+# Allow daemon to read/write tinyalsa character devices (/dev/snd/*)
+allow hal_displaysafety_audio_default audio_device:chr_file rw_file_perms;
+allow hal_displaysafety_audio_default audio_device:dir r_dir_perms;
