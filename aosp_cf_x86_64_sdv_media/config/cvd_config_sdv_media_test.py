@@ -64,7 +64,7 @@ class CvdConfigSdvMediaTest(unittest.TestCase):
       config = self.configs[name]
       self.assertIn("display0", config)
       self.assertNotIn("display1", config)
-      self.assertEqual(config["display0"], "width=1920,height=1080,dpi=160")
+      self.assertEqual(config["display0"], "width=1920,height=1080,dpi=140")
 
     # 2 display configs
     for name in [
@@ -75,7 +75,7 @@ class CvdConfigSdvMediaTest(unittest.TestCase):
       config = self.configs[name]
       self.assertIn("display0", config)
       self.assertIn("display1", config)
-      self.assertEqual(config["display0"], "width=1920,height=1080,dpi=160")
+      self.assertEqual(config["display0"], "width=1920,height=1080,dpi=140")
       self.assertEqual(config["display1"], "width=1920,height=720,dpi=160")
 
   def test_instance_keys(self):
