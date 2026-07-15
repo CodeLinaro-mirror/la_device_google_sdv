@@ -30,6 +30,7 @@ PRODUCT_PACKAGES += init_open_dice_from_file
 # The dice_handover_instance[1,2,3] are to enable manual testing of the example
 # mesh described in vvmconfig.example.
 PRODUCT_PACKAGES += \
+  check_sdv_dice_chain \
   dice_handover_instance1 \
   dice_handover_instance2 \
   dice_handover_instance3 \
