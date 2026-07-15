@@ -14,5 +14,6 @@
 
 # init_open_dice runs on early init, consumes and wipes the open-dice device.
 PRODUCT_PACKAGES += \
+  check_sdv_dice_chain \
   init_open_dice \
   init_open_dice.rc

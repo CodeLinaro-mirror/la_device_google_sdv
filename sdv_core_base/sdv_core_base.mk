@@ -148,6 +148,7 @@ PRODUCT_PACKAGES += sdv_native_services_names
 PRODUCT_PACKAGES_DEBUG += \
     logpersist.start \
     su \
+    adevice_fingerprint
 
 # Start logcatd by default and keep up to 30 rotated files around in userdebug/eng builds
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
