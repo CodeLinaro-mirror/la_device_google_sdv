@@ -17,4 +17,4 @@ on boot
     # ro.boot.sdv.authz.enable.
     #
     # Defaults to true (i.e. enabled) if ro.boot.sdv.authz.enable is not set.
-    setprop sdv.authz.enable ${ro.boot.sdv.authz.enable:-true}
+    setprop sdv.authz.enable ${ro.boot.sdv.authz.enable:-permissions_only}
