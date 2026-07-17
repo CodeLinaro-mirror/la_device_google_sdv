@@ -28,18 +28,5 @@ include device/google/sdv/sdv_base/init_open_dice/init_open_dice.mk
 
 PRODUCT_PACKAGES += sdv_product_compatibility_matrix.xml
 
-# Declare Comms Stack as stub libraries so that they can be loaded dynamically.
-PRODUCT_EXTRA_STUB_LIBRARIES += \
-  libsdv_comms_ctx_ffi \
-  libsdv_comms_dt_ffi \
-  libsdv_comms_id_ffi \
-  libsdv_comms_sd_ffi
-
 PRODUCT_COPY_FILES += \
   device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
-
-# Add linker config so that binaries in the /product partition can load Comms Stack libs.
-PRODUCT_PRODUCT_LINKER_CONFIG_FRAGMENTS += device/google/sdv/sdv_base/linker.config.json \
-
-# Add linker config so that binaries in the /vendor partition can load Comms Stack libs.
-PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += device/google/sdv/sdv_base/linker.config.json \

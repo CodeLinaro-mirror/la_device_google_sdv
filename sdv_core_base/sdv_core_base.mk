@@ -258,6 +258,19 @@ include device/google/sdv/sdv_core_base/sdv_packages_core.mk
 include device/google/sdv/sdv_core_base/sdv_packages_platform.mk
 include device/google/sdv/sdv_core_base/sdv_packages_telemetry.mk
 
+# Declare Comms Stack as stub libraries so that they can be loaded dynamically.
+PRODUCT_EXTRA_STUB_LIBRARIES += \
+  libsdv_comms_ctx_ffi \
+  libsdv_comms_dt_ffi \
+  libsdv_comms_id_ffi \
+  libsdv_comms_sd_ffi
+
+# Add linker config so that binaries in the /product partition can load Comms Stack libs.
+PRODUCT_PRODUCT_LINKER_CONFIG_FRAGMENTS += device/google/sdv/sdv_core_base/linker.config.json \
+
+# Add linker config so that binaries in the /vendor partition can load Comms Stack libs.
+PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += device/google/sdv/sdv_core_base/linker.config.json
+
 # Enable tracing and test services on userdebug and eng
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
   # This property is required for unified multi-vm Perfetto tracing.
