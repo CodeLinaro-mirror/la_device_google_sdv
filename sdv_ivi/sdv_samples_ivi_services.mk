@@ -27,7 +27,6 @@ SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     sdv_mw_cluster_server-permissions-product \
     sdv_dt_publisher_cpp_permissions_textproto \
     vhal_service_authz_policy \
-    range_remaining_sample_permissions_textproto \
     sunroof_server_authz_policy \
     ivi_acl_provider_vendor_permissions_textproto \
     ivi_acl_provider_product_permissions_textproto \
