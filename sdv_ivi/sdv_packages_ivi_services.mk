@@ -25,11 +25,6 @@ SDV_IVI_SERVICES_PACKAGES += \
     sdv_ivi_rt.identity_verifier \
     sdv_ivi_rt.privileged_gateway_networking
 
-# Adding the VINTF fragment of the DT agent manually, because data tunnel is part of the gateway
-# binary.
-# TODO: b/377688035 - Remove the inclusion of the Communication Stack agents here
-# once we have them deployed from an APEX.
-SDV_IVI_SERVICES_PACKAGES += google.sdv.data_tunnel-service.xml
 SDV_IVI_SERVICES_PACKAGES += \
     rpcagent \
     sdv_sd_agent_ivi \
