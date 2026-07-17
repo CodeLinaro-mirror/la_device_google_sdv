@@ -27,9 +27,9 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext
 PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/product/private
 PRODUCT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/product/public
 
-PRODUCT_BRAND := google
-PRODUCT_MANUFACTURER := Google
-PRODUCT_MODEL := IVI and Software-Defined Vehicle Core
+PRODUCT_BRAND ?= google
+PRODUCT_MANUFACTURER ?= Google
+PRODUCT_MODEL ?= IVI and Software-Defined Vehicle Core
 
 # TODO hack to alloc sdv binary to be install to system partition
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
