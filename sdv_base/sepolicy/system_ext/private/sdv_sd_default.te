@@ -94,6 +94,9 @@ debug_sdv_agent(sdv_sd_default)
 # For veryifying the FQIN belonging to a process calling createIdentity().
 allow sdv_sd_default sdv_identity_verifier_service:service_manager find;
 
+# For querying the SPIFFE ID of a (UID, PID).
+allow sdv_sd_default sdv_spiffe_id_resolver_service:service_manager find;
+
 # The uds_pubs_file is owned by SD, and it's sensitive for SDV mesh security, because it contains
 # the list of devices whose VMs can join the mesh. These devices must be authentic, the
 # uds_pubs_file does not grant trust/authenticity.
