@@ -76,7 +76,8 @@ PRODUCT_PACKAGES += \
 
 # Add tools/utils
 PRODUCT_PACKAGES += \
-    harry_rpc_client
+    harry_rpc_client \
+    libharry_demo_publisher_service_bundle
 
 # Copy the main init rc.
 PRODUCT_COPY_FILES += \
