@@ -30,14 +30,10 @@ endif
 SDV_BASE_SERVICES_PACKAGES += \
     sdv_dt_agent_permissions_textproto \
     libsdv_authz_policy \
-    libsdv_comms_ctx_ffi \
     libsdv_comms_ctx_impl \
     libsdv_comms_dt \
-    libsdv_comms_dt_ffi \
     libsdv_comms_id \
-    libsdv_comms_id_ffi \
     libsdv_comms_sd \
-    libsdv_comms_sd_ffi \
     libsdv_dt_core \
     libsdv_status \
     $(SDV_VM_LEVEL_PERMISSIONS_MODULE)
