@@ -89,3 +89,8 @@ PRODUCT_PACKAGES += \
     sdv_mw_native_rs_consumer_ivi_permissions \
     sdv_mw_native_rs_producer \
     sdv_mw_native_rs_consumer
+
+# Include Display Safety packages and configs
+$(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
+
+ENABLE_CLUSTER_OS_DOUBLE := true

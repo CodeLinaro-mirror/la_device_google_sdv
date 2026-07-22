@@ -115,3 +115,9 @@ TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_arm64/config.fs
 # targets to define different /vendor/etc/sdv_native_services_names files.
 PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_ivi_arm64/sdv_vendor_native_services_names:$(TARGET_COPY_OUT_VENDOR)/etc/sdv_native_services_names
+
+# Include Display Safety packages and configs
+$(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
+
+ENABLE_CLUSTER_OS_DOUBLE := true
+
