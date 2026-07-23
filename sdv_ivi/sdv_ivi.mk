@@ -44,8 +44,7 @@ PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_ivi/sdv_gateway_config.json:vendor/etc/sdv_gateway_config.json
 
 PRODUCT_SYSTEM_PROPERTIES += \
-    ro.sdv.profile=ivi \
-    ro.sdv.telemetry.metric_config_store_in_mb=10
+    ro.sdv.profile=ivi
 
 # Don't use device/google/cuttlefish/shared/auto/auto_ethernet
 ENABLE_AUTO_ETHERNET := false
@@ -89,4 +88,3 @@ PRODUCT_PACKAGES += \
 
 include device/google/sdv/sdv_base/sdv_base.mk
 include device/google/sdv/sdv_ivi/sdv_packages_ivi_services.mk
-include device/google/sdv/sdv_ivi/sdv_packages_ivi_telemetry.mk

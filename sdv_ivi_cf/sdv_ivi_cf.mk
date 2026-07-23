@@ -41,6 +41,7 @@ SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi/sdv_ivi.mk
+include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
 include device/google/sdv/vvmtruststore_preprovisioned/vvmtruststore_preprovisioned.mk
@@ -90,3 +91,8 @@ PRODUCT_PACKAGES += \
     sdv_mw_native_rs_consumer_ivi_permissions \
     sdv_mw_native_rs_producer \
     sdv_mw_native_rs_consumer
+
+# Include Display Safety packages and configs
+$(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
+
+ENABLE_CLUSTER_OS_DOUBLE := true

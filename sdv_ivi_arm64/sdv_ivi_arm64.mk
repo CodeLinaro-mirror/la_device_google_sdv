@@ -48,6 +48,7 @@ SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi/sdv_ivi.mk
+include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
 
@@ -116,3 +117,9 @@ TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_arm64/config.fs
 # targets to define different /vendor/etc/sdv_native_services_names files.
 PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_ivi_arm64/sdv_vendor_native_services_names:$(TARGET_COPY_OUT_VENDOR)/etc/sdv_native_services_names
+
+# Include Display Safety packages and configs
+$(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
+
+ENABLE_CLUSTER_OS_DOUBLE := true
+
