@@ -43,6 +43,7 @@ SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
 # 3. vm_ivi_core2/sdv/sample/factory_provisioning_test
 SDV_IVI_SERVICES_SAMPLES_PACKAGES += \
     sdv_comms_client_rs \
+    sdv_comms_client_cpp \
     vvmconfig.example \
     sdv_uds_certs_provisioner_sample \
     sdv_provisioning_tool \
