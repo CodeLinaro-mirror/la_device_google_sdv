@@ -41,6 +41,7 @@ SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi/sdv_ivi.mk
+include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
 include device/google/sdv/vvmtruststore_preprovisioned/vvmtruststore_preprovisioned.mk
