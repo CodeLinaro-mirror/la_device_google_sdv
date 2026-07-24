@@ -23,6 +23,10 @@ google.sdv.lifecycle.ILifecycleManager/default          u:object_r:sdv_lc_manage
 # use to communicate.
 google.sdv.lifecycle.internal.IServiceManager/default u:object_r:sdv_lc_service_manager_service:s0
 
+# IIdentityRegistry is an internal interface for querying the QIN of a (UID,PID), used for getting
+# the identity of a Service Discovery agent binder client.
+google.sdv.lifecycle.internal.IIdentityRegistry/default u:object_r:sdv_lc_identity_registry_service:s0
+
 # IServiceBundleCrashNotificationService is interface that allows to subscribe/unsubscribe to
 # service bundles crash notifications.
 google.sdv.lifecycle.internal.crash_notification.IServiceBundleCrashNotificationService/default u:object_r:sdv_lc_crash_notification_service:s0
