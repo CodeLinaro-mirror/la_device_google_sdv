@@ -18,6 +18,7 @@
 
 SDV_BASE_SERVICES_SAMPLES_PACKAGES += \
     sdv_comms_client_rs \
+    sdv_comms_client_cpp \
     sdv_comms_dt_probe_rs \
     sdv_comms_performance_rpc_client_rs \
     sdv_comms_sample_rpc_client_rs \
