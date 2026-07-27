@@ -27,6 +27,16 @@ PRODUCT_VENDOR_PROPERTIES += ro.vendor.disable_rename_eth0=true
 
 $(call inherit-product, device/google/cuttlefish/vsoc_arm64_only/auto/aosp_cf.mk)
 
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance2.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance2_2disp.json)
+$(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3_2disp.json)
+
+TARGET_BOARD_INFO_FILE ?= device/google/sdv/sdv_ivi_arm64/android-info.txt
+
+
 PRODUCT_NAME := sdv_ivi_arm64
 PRODUCT_DEVICE := sdv_ivi_arm64
 
