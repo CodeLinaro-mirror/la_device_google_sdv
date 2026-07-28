@@ -1,4 +1,4 @@
 {
-  "memory_mb": 4096,
+  "memory_mb": 8192,
   "enable_vhal_proxy_server": true
 }

@@ -50,7 +50,7 @@ class CvdConfigSdvIviTest(unittest.TestCase):
   def test_common_keys(self):
     for name, config in self.configs.items():
       self.assertIn("memory_mb", config)
-      self.assertEqual(config["memory_mb"], 4096)
+      self.assertEqual(config["memory_mb"], 8192)
 
   def test_display_configs(self):
     # 1 display configs
