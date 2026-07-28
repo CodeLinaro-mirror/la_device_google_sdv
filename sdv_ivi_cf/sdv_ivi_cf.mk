@@ -18,6 +18,10 @@
 # sdv_ivi_cf is not meant to be extended by OEM targets. Use sdv_ivi
 # instead.
 
+# Include Display Safety packages and configs. ds_common.mk must be included before aosp_cf.mk
+# since both makefiles are adding display_settings.xml using PRODUCT_COPY_FILES +=
+# and the first addition will take precedence and be packaged into the build
+$(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.mk)
 
 $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance1.json)
@@ -91,8 +95,5 @@ PRODUCT_PACKAGES += \
     sdv_mw_native_rs_consumer_ivi_permissions \
     sdv_mw_native_rs_producer \
     sdv_mw_native_rs_consumer
-
-# Include Display Safety packages and configs
-$(call inherit-product, packages/services/display_safety/service/ivi/ds_common.mk)
 
 ENABLE_CLUSTER_OS_DOUBLE := true
