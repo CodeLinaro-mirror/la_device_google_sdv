@@ -42,7 +42,4 @@ sysctl -q -w net.ipv4.ip_local_port_range="4000 5999"
 
 setprop ro.sdv.oem.eth.rpc.up true
 
-echo "ifconfig output:"
-echo "$(ifconfig)"
-
 log -t boot-timing -p i "sdv-ethernet-rpc-setup has started successfully"
