@@ -17,3 +17,12 @@ core_service(sdv_spiffe_id_resolver)
 
 # sdv_spiffe_id_resolver implements the ISpiffeIdResolver Binder service
 add_service(sdv_spiffe_id_resolver, sdv_spiffe_id_resolver_service)
+
+# Allow sdv_spiffe_id_resolver to communicate with SDV Lifecycle manager agent via Binder IPC
+binder_call(sdv_spiffe_id_resolver, sdv_lc_default)
+
+# Allow sdv_spiffe_id_resolver to find IIdentityRegistry Binder service
+allow sdv_spiffe_id_resolver sdv_lc_identity_registry_service:service_manager find;
+
+# Allow sdv_spiffe_id_resolver to read /proc/<pid> files for process identity resolution
+r_dir_file(sdv_spiffe_id_resolver, domain)

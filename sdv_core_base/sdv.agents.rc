@@ -132,7 +132,7 @@ on property:ro.sdv.orchestrator.state.ready=true
 service sdv_spiffe_id_resolver /system/bin/sdv_spiffe_id_resolver_core
     class core
     user system
-    group system
+    group system readproc
     # Must be oneshot as its implementation is covered by a feature flag which will make it exit
     # early (ie, be a NOOP) when disabled. Given that init does not support feature flags. Once the
     # feature is no longer covered by a flag, this service will still have to be oneshot to allow
