@@ -18,6 +18,13 @@
 # sdv_ivi_cf is not meant to be extended by OEM targets. Use sdv_ivi
 # instead.
 
+# Don't use device/google/cuttlefish/shared/auto/auto_ethernet
+ENABLE_AUTO_ETHERNET := false
+# Define the Soong module with VM level permissions
+# This module has to be an APEX with id "com.oem.sdv.authz"
+SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
+ENABLE_SDV_INTEGRATION := true
+
 # Include Display Safety packages and configs. ds_common.mk must be included before aosp_cf.mk
 # since both makefiles are adding display_settings.xml using PRODUCT_COPY_FILES +=
 # and the first addition will take precedence and be packaged into the build
@@ -34,6 +41,11 @@ $(call soong_config_append,cvd,launch_configs,cvd_config_sdv_ivi_instance3_2disp
 PRODUCT_NAME := sdv_ivi_cf
 PRODUCT_DEVICE := sdv_ivi_cf
 
+# TODO: b/510265107 - check if SDV-IVI samples and config on /system can be moved to /product.
+# Disable artifact path enforcement, because there are SDV-IVI samples and config on /system that
+# is not upstreamed.
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
+
 LOCAL_VHAL_PRODUCT_PACKAGE := android.hardware.automotive.vehicle@V1-sdv-emulator-service
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_cf/config.fs
@@ -44,7 +56,6 @@ SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
 
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
-include device/google/sdv/sdv_ivi/sdv_ivi.mk
 include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
@@ -67,6 +78,7 @@ PRODUCT_PACKAGES += \
     vvmtruststore_instance3_etc_uds_certs \
     vvmtruststore_instance3_etc_uds_pubs
 
+PRODUCT_COPY_FILES += device/google/sdv/sdv_ivi/sdv.init.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/sdv.init.rc
 # include ethernet.rc in init.rc file to start on boot for ivi
 PRODUCT_COPY_FILES += device/google/sdv/sdv_ivi_cf/ethernet/ethernet.sdv_ivi_cf.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.sdv_ivi_cf.sh
 PRODUCT_COPY_FILES += device/google/sdv/sdv_ivi_cf/ethernet/ethernet.sdv_ivi_cf.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/ethernet.sdv_ivi_cf.rc

@@ -14,12 +14,6 @@
 
 # SDV-IVI's init .rc file which is used to start SDV specific services on IVI.
 
-on early-init
-    # Signal that apexd-bootstrap is ready, init_open_dice can execute. IVI is a derivative of Core
-    # Android, where apexd-bootstrap is run on early-init in the primary init .rc file, which
-    # executes first, before this trigger.
-    setprop ro.sdv.apex.bootstrap.ready true
-
 # Declare the SDV service discovery (SD) service.
 # Since IVI does not have a VPM service, we use a build of the SD service that
 # does not rely on VPM.

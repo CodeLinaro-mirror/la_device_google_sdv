@@ -31,32 +31,15 @@ PRODUCT_BRAND ?= google
 PRODUCT_MANUFACTURER ?= Google
 PRODUCT_MODEL ?= IVI and Software-Defined Vehicle Core
 
-# TODO hack to alloc sdv binary to be install to system partition
-PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
-
 # TODO: b/328846455 - Migrate to Soong way of adding product compatibility matrix.
 DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/sdv/sdv_ivi/product_comp_matrix.xml
 
 # TODO: b/341159539 - Figure out the correct init order for SDV agents on IVI wrt other
 # binaries started at init on IVI.
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_ivi/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc \
     device/google/sdv/sdv_ivi/sdv_gateway_config.json:vendor/etc/sdv_gateway_config.json
 
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.sdv.profile=ivi
-
-# Don't use device/google/cuttlefish/shared/auto/auto_ethernet
-ENABLE_AUTO_ETHERNET := false
-
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi/config.fs
-
-# Perfetto packages for tracing
-PRODUCT_PACKAGES_DEBUG += \
-    perfetto \
-    traced \
-    traced_probes \
-    traced_relay \
 
 # Contains all the local FQINs that SDV agents can register.
 # TODO: b/411314604 - DT agent is running within SdvGateway process for now
@@ -82,9 +65,26 @@ PRODUCT_COPY_FILES += \
 # updatable APEX.
 # """
 PRODUCT_PACKAGES += \
-    google.sdv.privileged.gatewaynetworking.xml \
     google.sdv.rpc-service.xml-vendor \
     google.sdv.sd-service.xml-vendor
 
-include device/google/sdv/sdv_base/sdv_base.mk
-include device/google/sdv/sdv_ivi/sdv_packages_ivi_services.mk
+PRODUCT_PACKAGES += \
+    sdv_dt_agent_permissions_textproto
+
+# SDV_VM_LEVEL_PERMISSIONS_MODULE must be set for properly working Authz permissions.
+# Not returning an error and not printing warning because this makefile will be included
+# in many upstream targets though aosp_cf.
+ifneq ($(SDV_VM_LEVEL_PERMISSIONS_MODULE),)
+PRODUCT_PACKAGES += \
+  $(SDV_VM_LEVEL_PERMISSIONS_MODULE)
+endif
+
+# Gateway client lib and vhal proxy reference libs that go to /vendor partition.
+PRODUCT_PACKAGES += \
+    com.android.sdv.gateway.client \
+    libsdvgatewayclient \
+    libvhal_proxy \
+    libvhal_proxy_config_loader
+
+# VHAL implementation can be overwritten by the OEM (goes to /vendor partition).
+PRODUCT_PACKAGES += $(LOCAL_VHAL_PRODUCT_PACKAGE)
