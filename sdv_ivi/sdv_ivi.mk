@@ -31,6 +31,9 @@ PRODUCT_BRAND ?= google
 PRODUCT_MANUFACTURER ?= Google
 PRODUCT_MODEL ?= IVI and Software-Defined Vehicle Core
 
+# SDV-devices release configuration maps
+include device/google/sdv/sdv_base/sdv_release_config.mk
+
 # TODO: b/328846455 - Migrate to Soong way of adding product compatibility matrix.
 DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/sdv/sdv_ivi/product_comp_matrix.xml
 
