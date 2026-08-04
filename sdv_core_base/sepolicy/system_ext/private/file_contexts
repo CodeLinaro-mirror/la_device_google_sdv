@@ -53,6 +53,9 @@
 # SDV Telemetry Service
 /system/bin/sdv_telemetry_service_agent    u:object_r:sdv_telemetry_exec:s0
 
+# SDV SPIFFE ID Resolver
+/system/bin/sdv_spiffe_id_resolver_core u:object_r:sdv_spiffe_id_resolver_exec:s0
+
 # Initial boot checkpoint handler
 /system/bin/initial_boot_checkpoint.sh u:object_r:initial_boot_checkpoint_exec:s0
 
