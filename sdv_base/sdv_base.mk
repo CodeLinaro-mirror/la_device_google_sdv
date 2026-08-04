@@ -24,8 +24,6 @@ include device/google/sdv/sdv_base/sdv_packages_base_services.mk
 
 include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
 
-include device/google/sdv/sdv_base/init_open_dice/init_open_dice.mk
-
 PRODUCT_PACKAGES += sdv_product_compatibility_matrix.xml
 
 PRODUCT_COPY_FILES += \

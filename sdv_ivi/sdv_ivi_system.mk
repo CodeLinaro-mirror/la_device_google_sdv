@@ -27,7 +27,6 @@ PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
 
 include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
-include device/google/sdv/sdv_base/init_open_dice/init_open_dice.mk
 
 # Install VINTF fragment for IPrivilegedGatewayNetworking
 # Otherwise you get such a failure:
@@ -51,6 +50,8 @@ PRODUCT_PACKAGES += \
     google.sdv.privileged.gatewaynetworking.xml
 
 PRODUCT_PACKAGES += \
+    init_open_dice \
+    check_sdv_dice_chain \
     rpcagent \
     sdv_sd_agent_ivi \
     dt_agent_ivi \

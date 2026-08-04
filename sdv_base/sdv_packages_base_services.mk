@@ -28,6 +28,8 @@ endif
 # TODO: b/415334868 - Investigate/prune the list SDV_BASE_SERVICES_PACKAGES.
 # It is possible that some of these items might not be actually needed in IVI
 SDV_BASE_SERVICES_PACKAGES += \
+    init_open_dice \
+    check_sdv_dice_chain \
     sdv_dt_agent_permissions_textproto \
     libsdv_authz_policy \
     libsdv_comms_ctx_impl \
