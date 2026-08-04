@@ -61,10 +61,6 @@ PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_ivi_arm64/ethernet/ethernet.sdv_ivi_arm64.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.sdv_ivi_arm64.sh \
     device/google/sdv/sdv_ivi_arm64/ethernet/ethernet.sdv_ivi_arm64.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/hw/ethernet.sdv_ivi_arm64.rc
 
-# Define the Soong module with VM level permissions
-# This module has to be an APEX with id "com.oem.sdv.authz"
-SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
-
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
@@ -74,17 +70,6 @@ include device/google/sdv/sdv_ivi/sdv_samples_ivi_telemetry.mk
 PRODUCT_CHARACTERISTICS := nosdcard,automotive
 
 include device/google/sdv/sdv_ivi/sepolicy/samples/device_sepolicy.mk
-
-# The Rust implementation of the non-secure, pure software KeyMint vendor HAL extended with test
-# functionalities for SDV. Among others, the KeyMint HAL provides the
-# android.hardware.security.keymint.IRemotelyProvisionedComponent Binder AIDL service required by
-# Service Discovery, and other interfaces for encryption key management which are used by the
-# Keystore system service.
-# This KeyMint implementation of the HAL is only intended to allow testing and policy compliance.
-# A real implementation **must implement the TA in a secure environment**, as per CDD 9.11 [C-1-1]:
-# "MUST back up the keystore implementation with an isolated execution environment."
-#LOCAL_KEYMINT_PRODUCT_PACKAGE := android.sdv.hardware.security.keymint-service.nonsecure
-#PRODUCT_PACKAGES += $(LOCAL_KEYMINT_PRODUCT_PACKAGE)
 
 # The default Boot Control HAL implementation. Required, for example, by the update_verifier.
 PRODUCT_PACKAGES += com.android.hardware.boot
