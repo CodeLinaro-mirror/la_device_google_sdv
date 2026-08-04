@@ -18,3 +18,6 @@ type sdv_dice_certifier_service, protected_service, service_manager_type;
 
 # Define Identity Verification service
 type sdv_identity_verifier_service, protected_service, service_manager_type;
+
+# Define SPIFFE ID Resolver service
+type sdv_spiffe_id_resolver_service, protected_service, service_manager_type;

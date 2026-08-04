@@ -43,7 +43,8 @@ SDV_CORE_SERVICES_PACKAGES += \
     com.android.sdv.update_manager \
     com.android.sdv.vsidl_provider \
     com.android.sdv.dt \
-    sdv_vsidl_provider_agent
+    sdv_vsidl_provider_agent \
+    sdv_spiffe_id_resolver_core
 
 # The Communication Stack Agents
 SDV_CORE_SERVICES_PACKAGES += \

@@ -12,7 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# init_open_dice runs on early init, consumes and wipes the open-dice device.
-PRODUCT_PACKAGES += \
-  check_sdv_dice_chain \
-  init_open_dice
+# SPIFFE ID resolver is a core SDV service.
+core_service(sdv_spiffe_id_resolver)
+
+# sdv_spiffe_id_resolver implements the ISpiffeIdResolver Binder service
+add_service(sdv_spiffe_id_resolver, sdv_spiffe_id_resolver_service)

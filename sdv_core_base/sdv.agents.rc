@@ -124,6 +124,24 @@ service sdv_health_monitor /system/bin/sdv_health_monitor
 on property:ro.sdv.orchestrator.state.ready=true
     start sdv_health_monitor
 
+###########################
+##  SDV Runtime Services ##
+###########################
+
+# Declare and start the SDV SPIFFE ID Resolver Service
+service sdv_spiffe_id_resolver /system/bin/sdv_spiffe_id_resolver_core
+    class core
+    user system
+    group system
+    # Must be oneshot as its implementation is covered by a feature flag which will make it exit
+    # early (ie, be a NOOP) when disabled. Given that init does not support feature flags. Once the
+    # feature is no longer covered by a flag, this service will still have to be oneshot to allow
+    # OEMs to control VM restart, like all other SDV services.
+    oneshot
+on property:ro.sdv.orchestrator.state.ready=true
+    start sdv_spiffe_id_resolver
+
+
 ##################################
 ##  Communication stack agents  ##
 ##################################
