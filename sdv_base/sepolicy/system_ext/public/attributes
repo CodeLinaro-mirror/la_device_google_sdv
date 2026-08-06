@@ -78,7 +78,7 @@ expandattribute sdv_telemetry_server false;
 # Attributes for SDV Telemetry Client
 # This attribute provides all rules required
 # for a client to interact with the telemetry service
-# and is accessible on both the product and vendor partitions
+# and is accessible on the product partition
 attribute sdv_telemetry_client;
 expandattribute sdv_telemetry_client true;
 
