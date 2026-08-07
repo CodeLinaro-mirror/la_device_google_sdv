@@ -18,7 +18,7 @@
 
 LOCAL_ANDROIDBOOT_HARDWARE := sdv
 
-TARGET_KERNEL_USE ?= 6.18
+TARGET_KERNEL_USE ?= 6.6
 TARGET_KERNEL_ARCH ?= $(TARGET_ARCH)
 TARGET_KERNEL_PATH ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)/kernel-$(TARGET_KERNEL_USE)
 SYSTEM_DLKM_SRC ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/$(TARGET_KERNEL_ARCH)
@@ -54,13 +54,24 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES = \
     $(KERNEL_MODULES_PATH)/virtio-rng.ko \
     $(KERNEL_MODULES_PATH)/virtio_net.ko \
 
+ifeq ($(TARGET_KERNEL_USE), 6.1)
+EXTRA_KERNEL_MODULES_PATH := $(KERNEL_MODULES_PATH)
+else
+EXTRA_KERNEL_MODULES_PATH := $(SYSTEM_DLKM_SRC)
+endif
+
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
-    $(SYSTEM_DLKM_SRC)/virtio_blk.ko \
-    $(SYSTEM_DLKM_SRC)/virtio_console.ko \
-    $(SYSTEM_DLKM_SRC)/virtio_pci.ko \
-    $(SYSTEM_DLKM_SRC)/virtio_pci_legacy_dev.ko \
-    $(SYSTEM_DLKM_SRC)/virtio_pci_modern_dev.ko \
-    $(SYSTEM_DLKM_SRC)/vmw_vsock_virtio_transport.ko
+    $(EXTRA_KERNEL_MODULES_PATH)/virtio_blk.ko \
+    $(EXTRA_KERNEL_MODULES_PATH)/virtio_console.ko \
+    $(EXTRA_KERNEL_MODULES_PATH)/virtio_pci.ko \
+    $(EXTRA_KERNEL_MODULES_PATH)/virtio_pci_legacy_dev.ko \
+    $(EXTRA_KERNEL_MODULES_PATH)/virtio_pci_modern_dev.ko \
+    $(EXTRA_KERNEL_MODULES_PATH)/vmw_vsock_virtio_transport.ko
+
+# GKI >6.4 will have an required vmw_vsock_virtio_transport_common.ko and vsock.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(wildcard $(KERNEL_MODULES_PATH)/vmw_vsock_virtio_transport_common.ko) \
+    $(wildcard $(KERNEL_MODULES_PATH)/vsock.ko)
 
 TARGET_NO_RECOVERY := true
 
