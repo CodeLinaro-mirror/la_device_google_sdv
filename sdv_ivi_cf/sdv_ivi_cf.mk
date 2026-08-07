@@ -50,10 +50,6 @@ LOCAL_VHAL_PRODUCT_PACKAGE := android.hardware.automotive.vehicle@V1-sdv-emulato
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_cf/config.fs
 
-# Define the Soong module with VM level permissions
-# This module has to be an APEX with id "com.oem.sdv.authz"
-SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.ivi
-
 include device/google/sdv/sdv_base/sdv_comms_ffi_stubs.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
 include device/google/sdv/sdv_ivi/sdv_ivi_telemetry.mk
