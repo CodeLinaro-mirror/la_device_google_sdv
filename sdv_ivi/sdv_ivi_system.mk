@@ -27,6 +27,7 @@ PRODUCT_COPY_FILES += \
     device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
 
 include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
+include device/google/sdv/sdv_base/sdv_packages_base_services.mk
 
 # Install VINTF fragment for IPrivilegedGatewayNetworking
 # Otherwise you get such a failure:
@@ -50,23 +51,11 @@ PRODUCT_PACKAGES += \
     google.sdv.privileged.gatewaynetworking.xml
 
 PRODUCT_PACKAGES += \
-    init_open_dice \
-    check_sdv_dice_chain \
-    rpcagent \
     sdv_sd_agent_ivi \
     dt_agent_ivi \
     sdv_empty_vsidl_provider_agent_for_ivi \
     sdv_ivi_rt.identity_verifier \
     sdv_ivi_rt.privileged_gateway_networking
-
-PRODUCT_PACKAGES += \
-    libsdv_authz_policy \
-    libsdv_comms_ctx_impl \
-    libsdv_comms_dt \
-    libsdv_comms_id \
-    libsdv_comms_sd \
-    libsdv_dt_core \
-    libsdv_status
 
 # Perfetto packages for tracing
 PRODUCT_PACKAGES_DEBUG += \
@@ -74,11 +63,3 @@ PRODUCT_PACKAGES_DEBUG += \
     traced \
     traced_probes \
     traced_relay
-
-PRODUCT_HOST_PACKAGES += \
-    sdv-avb-lock \
-    sdv-cf \
-    sdv-provision-dev-mesh \
-    vsidl_rc_generator \
-    vsidlc \
-    vvmconfig_generator

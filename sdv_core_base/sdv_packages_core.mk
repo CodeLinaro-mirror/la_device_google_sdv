@@ -49,17 +49,23 @@ SDV_CORE_SERVICES_PACKAGES += \
 # The Communication Stack Agents
 SDV_CORE_SERVICES_PACKAGES += \
     dt_agent \
-    rpcagent \
+    sdv_dt_agent_permissions_textproto \
     sdv_sd_agent
 
 # The testing utilities.
 SDV_CORE_SERVICES_PACKAGES += \
     sdv_noop_wm
 
+ifeq ($(SDV_VM_LEVEL_PERMISSIONS_MODULE),)
+  $(error $$SDV_VM_LEVEL_PERMISSIONS_MODULE is not set, so no VM level permissions will be installed. \
+    For a properly working Authz permissions, make sure that an implementation will be installed!)
+endif
+
+SDV_CORE_SERVICES_PACKAGES += \
+    $(SDV_VM_LEVEL_PERMISSIONS_MODULE)
+
 SDV_CORE_SERVICES_HOST_PACKAGES += \
-    someip_translation_generator \
-    vsidl_rc_generator \
-    vsidlc
+    someip_translation_generator
 
 PRODUCT_PACKAGES += $(SDV_CORE_SERVICES_PACKAGES)
 
