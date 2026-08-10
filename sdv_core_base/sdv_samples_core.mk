@@ -118,7 +118,10 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     sample_product_ota_postinstall_data \
     sample_system_ota_postinstall_data \
     update_engine_product_partition_post_install \
-    update_engine_system_partition_post_install
+    update_engine_system_partition_post_install \
+    sdv_cloud_agent
+
+
 
 # TODO: b/361610453 - include in com.android.sdv.sample.logging
 SDV_CORE_SERVICES_SAMPLES_PACKAGES += structured_logging_sdv_rust_sample
