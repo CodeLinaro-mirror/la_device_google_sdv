@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# sdv_base_system.mk defines the base SDV elements installed on the system partition.
+# This separation ensures strict partition boundary enforcement for GSI compliance.
+
 # SDV base packages required to be installed into the target are placed here.
 # These include any SDV components that are required for an Android based target
 # (including SDV Core) to work with other SDV targets (eg: as VMs in a multi-VM
@@ -47,3 +50,8 @@ SDV_BASE_SERVICES_HOST_PACKAGES += \
 PRODUCT_PACKAGES += $(SDV_BASE_SERVICES_PACKAGES)
 
 PRODUCT_HOST_PACKAGES += $(SDV_BASE_SERVICES_HOST_PACKAGES)
+
+include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
+
+PRODUCT_COPY_FILES += \
+    device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
