@@ -25,8 +25,7 @@ PRODUCT_MAKEFILES := \
      $(LOCAL_DIR)/sdv_har_arm64/sdv_media_har_arm64.mk \
      $(LOCAL_DIR)/sdv_ivi_arm64/sdv_ivi_arm64.mk \
      $(LOCAL_DIR)/sdv_ivi_cf/sdv_ivi_cf.mk \
-     $(LOCAL_DIR)/sdv_media_arm64/sdv_media_arm64.mk \
-     $(LOCAL_DIR)/sdv_media_cf/sdv_media_cf.mk
+     $(LOCAL_DIR)/sdv_media_arm64/sdv_media_arm64.mk
 
 COMMON_LUNCH_CHOICES := \
      aosp_cf_arm64_auto_sdv-trunk_staging-userdebug \
