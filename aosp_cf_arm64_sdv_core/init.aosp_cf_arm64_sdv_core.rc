@@ -15,7 +15,6 @@
 # SDV's primary init .rc file which is loaded first by the init process.
 
 import /system/etc/init/init.sdv_core_base.rc
-import /system/etc/init/vvmtruststore.rc
 import /product/etc/init/vvmtruststore.preprovisioned.rc
 import /product/etc/init/hw/ethernet.sdv_arm64.rc
 import /product/etc/init/oem_partition.rc

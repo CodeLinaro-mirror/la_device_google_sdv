@@ -110,8 +110,6 @@ PRODUCT_PACKAGES += \
     vvmtruststore_instance3_etc_uds_certs \
     vvmtruststore_instance3_etc_uds_pubs
 
-PRODUCT_PACKAGES += vvmtruststore.rc
-
 include device/google/sdv/vvmtruststore_preprovisioned/vvmtruststore_preprovisioned.mk
 
 TARGET_FS_CONFIG_GEN += device/google/sdv/sdv_ivi_arm64/config.fs
