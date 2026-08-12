@@ -15,12 +15,3 @@
 package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
-
-vintf_compatibility_matrix {
-    name: "sdv_product_compatibility_matrix.xml",
-    stem: "product_compatibility_matrix_sdv.xml",
-    product_specific: true,
-    srcs: [
-        "sdv_product_compatibility_matrix.xml",
-    ],
-}
