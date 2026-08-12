@@ -20,31 +20,28 @@
 # Discovery, Data Tunnel, etc., with the exception of agents, which are included
 # starting from sdv_core_base).
 
-ifeq ($(SDV_VM_LEVEL_PERMISSIONS_MODULE),)
-  $(error $$SDV_VM_LEVEL_PERMISSIONS_MODULE is not set, so no VM level permissions will be installed. \
-    For a properly working Authz permissions, make sure that an implementation will be installed!)
-endif
-
 # TODO: b/415334868 - Investigate/prune the list SDV_BASE_SERVICES_PACKAGES.
 # It is possible that some of these items might not be actually needed in IVI
 SDV_BASE_SERVICES_PACKAGES += \
     init_open_dice \
     check_sdv_dice_chain \
-    sdv_dt_agent_permissions_textproto \
+    vvmtruststore.rc \
+    rpcagent \
     libsdv_authz_policy \
     libsdv_comms_ctx_impl \
     libsdv_comms_dt \
     libsdv_comms_id \
     libsdv_comms_sd \
     libsdv_dt_core \
-    libsdv_status \
-    $(SDV_VM_LEVEL_PERMISSIONS_MODULE)
+    libsdv_status
 
 # Command line tools to help with development and manual testing.
 SDV_BASE_SERVICES_HOST_PACKAGES += \
     sdv-cf \
     sdv-avb-lock \
     sdv-provision-dev-mesh \
+    vsidl_rc_generator \
+    vsidlc \
     vvmconfig_generator \
 
 PRODUCT_PACKAGES += $(SDV_BASE_SERVICES_PACKAGES)

@@ -37,6 +37,3 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += device/google/sdv/aosp_cf_arm64_sdv_core/ethernet/ethernet.sdv_arm64.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.sdv_arm64.sh
 PRODUCT_COPY_FILES += device/google/sdv/aosp_cf_arm64_sdv_core/ethernet/ethernet.sdv_arm64.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/hw/ethernet.sdv_arm64.rc
-
-# vvmtruststore mounting logic
-PRODUCT_PACKAGES += vvmtruststore.rc
