@@ -25,6 +25,7 @@
 SDV_BASE_SERVICES_PACKAGES += \
     init_open_dice \
     check_sdv_dice_chain \
+    vvmtruststore.rc \
     rpcagent \
     libsdv_authz_policy \
     libsdv_comms_ctx_impl \

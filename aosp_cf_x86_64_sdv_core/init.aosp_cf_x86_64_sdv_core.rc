@@ -20,7 +20,6 @@ import /system/etc/init/init.sdv_cf.rc
 # init_open_dice_service.rc (from init.sdv_core_base.rc), and override the
 # service defined in it.
 import /system/etc/init/test_only_init_open_dice_from_file_service.rc
-import /system/etc/init/vvmtruststore.rc
 import /product/etc/init/vvmtruststore.preprovisioned.rc
 
 # Memory profiler daemon. Does not starts automatically on boot, only when requested.
