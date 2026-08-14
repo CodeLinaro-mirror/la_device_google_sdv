@@ -183,8 +183,7 @@ service rpcagent /system/bin/rpcagent
     user sdv_rpc_agent
     group system
     oneshot
-    # TODO: b/493533177 - Enable the networking namespace
-    # enter_namespace net /mnt/run/sdv_rpc_ns
+    enter_namespace net /mnt/run/sdv_rpc_ns
 
 on property:ro.sdv.orchestrator.state.ready=true
     start rpcagent

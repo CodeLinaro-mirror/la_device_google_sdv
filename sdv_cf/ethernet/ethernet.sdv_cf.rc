@@ -34,8 +34,7 @@ service sdv-ethernet-setup /product/bin/ethernet/ethernet.sdv_cf.sh
     oneshot
 
 # Create the network interfaces in separate network namespaces.
-# TODO: b/493533177 - Remove "--no_sdv_rpc_ns" flag
-service sdv-ethernet-namespace-setup /product/bin/ethernet/ethernet_namespace_setup.sh eth1 --no_sdv_rpc_ns
+service sdv-ethernet-namespace-setup /product/bin/ethernet/ethernet_namespace_setup.sh eth1
     class core
     user root
     group shell
@@ -68,8 +67,7 @@ service sdv-ethernet-dt-setup /product/bin/ethernet/ethernet_sdv_dt.sh
 
 # Setup routing rule for the sdv_rpc_ns network namespace designated to SDV RPC traffic.
 service sdv-ethernet-rpc-setup /product/bin/ethernet/ethernet_sdv_rpc.sh
-    # TODO: b/493533177 - Enable the networking namespace
-    # enter_namespace net /mnt/run/sdv_rpc_ns
+    enter_namespace net /mnt/run/sdv_rpc_ns
     class core
     user root
     group shell

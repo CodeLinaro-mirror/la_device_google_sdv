@@ -67,12 +67,8 @@ ip link add link "${NETWORK_INTERFACE}" name sdv_rpc type vlan id 3
 # interface for security isolation.
 # Once the sdv_rpc network interface is moved, we will no longer be able to see it from here
 # without entering sdv_rpc_ns network namespace.
-# TODO: b/493533177 - Enable the networking namespace for core and IVI
-USE_RPC_SDV_NS="$2"
-if [ "$USE_RPC_SDV_NS" != "--no_sdv_rpc_ns" ]; then
-  ip netns add sdv_rpc_ns
-  ip link set sdv_rpc netns sdv_rpc_ns
-fi
+ip netns add sdv_rpc_ns
+ip link set sdv_rpc netns sdv_rpc_ns
 
 setprop ro.sdv.oem.eth.namespaces.ready true
 
