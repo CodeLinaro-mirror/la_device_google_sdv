@@ -20,9 +20,4 @@
 # SDV-devices release configuration maps
 include device/google/sdv/sdv_base/sdv_release_config.mk
 
-include device/google/sdv/sdv_base/sdv_packages_base_services.mk
-
-include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
-
-PRODUCT_COPY_FILES += \
-  device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
+include device/google/sdv/sdv_base/sdv_base_system.mk

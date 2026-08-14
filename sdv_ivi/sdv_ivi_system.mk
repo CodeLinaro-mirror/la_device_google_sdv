@@ -23,11 +23,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.sdv.profile=ivi
 
 PRODUCT_COPY_FILES += \
-    device/google/sdv/sdv_ivi/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc \
-    device/google/sdv/sdv_base/init_authz_property.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init_authz_property.rc
+    device/google/sdv/sdv_ivi/sdv.agents.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/sdv.agents.rc
 
-include device/google/sdv/sdv_base/vvmtruststore/vvmtruststore.mk
-include device/google/sdv/sdv_base/sdv_packages_base_services.mk
+include device/google/sdv/sdv_base/sdv_base_system.mk
 
 # Install VINTF fragment for IPrivilegedGatewayNetworking
 # Otherwise you get such a failure:
