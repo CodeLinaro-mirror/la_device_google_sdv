@@ -14,7 +14,7 @@
 
 # Sample packages for SDV base components.
 #
-# They are not included by sdv_base.mk, only by downstream targets.
+# They are not included by sdv_base_{system|system_ext|product}.mk, only by downstream targets.
 
 SDV_BASE_SERVICES_SAMPLES_PACKAGES += \
     sdv_comms_client_rs \
