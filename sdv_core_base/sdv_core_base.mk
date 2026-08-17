@@ -54,9 +54,8 @@ PRODUCT_BUILD_GENERIC_OTA_PACKAGE := true
 
 # Defining the SEPolicies of the SDV packages located on the system_ext partition by amending the
 # private and public policies of the partition. See system/sepolicy/README.md for more details.
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/private
+include device/google/sdv/sdv_base/sdv_base_system_ext.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/system_ext/private
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/public
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/system_ext/public
 PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_core_base/sepolicy/product/private
 
@@ -251,7 +250,10 @@ PRODUCT_PACKAGES += keystore2
 PRODUCT_PACKAGES += vold
 PRODUCT_PACKAGES += vdc
 
-include device/google/sdv/sdv_base/sdv_base.mk
+# SDV-devices release configuration maps
+include device/google/sdv/sdv_base/sdv_release_config.mk
+
+include device/google/sdv/sdv_base/sdv_base_system.mk
 include device/google/sdv/sdv_core_base/sdv_packages_automotive_services.mk
 include device/google/sdv/sdv_core_base/sdv_packages_core.mk
 include device/google/sdv/sdv_core_base/sdv_packages_platform.mk

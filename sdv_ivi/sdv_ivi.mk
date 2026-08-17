@@ -18,10 +18,6 @@
 # sdv_ivi defines all the SDV IVI elements. It's intended to be included
 # by OEM targets that require SDV IVI functionality.
 
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/private
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext/private
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/public
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext/public
 PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/product/private
 
 PRODUCT_BRAND ?= google
@@ -30,6 +26,15 @@ PRODUCT_MODEL ?= IVI and Software-Defined Vehicle Core
 
 # SDV-devices release configuration maps
 include device/google/sdv/sdv_base/sdv_release_config.mk
+
+# System partition components are included separately via sdv_ivi_system.mk.
+
+#
+# Components that go to the system_ext image
+#
+include device/google/sdv/sdv_base/sdv_base_system_ext.mk
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_ivi/sepolicy/system_ext/public
 
 # TODO: b/328846455 - Migrate to Soong way of adding product compatibility matrix.
 DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += device/google/sdv/sdv_ivi/product_comp_matrix.xml

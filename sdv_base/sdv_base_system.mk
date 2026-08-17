@@ -13,15 +13,13 @@
 # limitations under the License.
 
 # sdv_base_system.mk defines the base SDV elements installed on the system partition.
-# This separation ensures strict partition boundary enforcement for GSI compliance.
+# This separation enables strict partition boundary enforcement for GSI compliance.
 
 # SDV base packages required to be installed into the target are placed here.
 # These include any SDV components that are required for an Android based target
 # (including SDV Core) to work with other SDV targets (eg: as VMs in a multi-VM
 # environment). Currently this comprises of the SDV specific connectivity
-# components (vsock, ipv4, etc.). SDV Comms stack components (SDV Service
-# Discovery, Data Tunnel, etc., with the exception of agents, which are included
-# starting from sdv_core_base).
+# components.
 
 # TODO: b/415334868 - Investigate/prune the list SDV_BASE_SERVICES_PACKAGES.
 # It is possible that some of these items might not be actually needed in IVI

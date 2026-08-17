@@ -12,12 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Software-Defined Vehicle (SDV) is a headless vehicle Android OS.
-#
-# sdv_base defines all the SDV Core elements. It's intended to be included
-# by OEM targets that needs to use the SDV communication stack.
+# sdv_base_system_ext.mk defines base SDV elements installed on the system_ext partition.
 
-# SDV-devices release configuration maps
-include device/google/sdv/sdv_base/sdv_release_config.mk
-
-include device/google/sdv/sdv_base/sdv_base_system.mk
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/google/sdv/sdv_base/sepolicy/system_ext/public
