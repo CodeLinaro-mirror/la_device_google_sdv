@@ -66,3 +66,7 @@ debug_sdv_agent(sdv_telemetry)
 # Telemetry reads /dev/cpuctl/cpu.cfs_quota_us and /dev/cpuctl/cpu.cfs_period_us
 # to determine the available CPU quota.
 allow sdv_telemetry cgroup:file r_file_perms;
+
+# Allow SDV Telemetry to query IPermissionController for permission checks
+allow sdv_telemetry permission_service:service_manager find;
+binder_call(sdv_telemetry, system_server)
