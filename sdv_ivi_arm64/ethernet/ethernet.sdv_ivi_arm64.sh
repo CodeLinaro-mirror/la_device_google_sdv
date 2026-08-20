@@ -16,17 +16,19 @@
 # Fail on errors
 set -e
 
-# Set the static IPs 192.68.98.118/119, but Connectivity Manager only
-# reconfigures the network to use the first IP in the overlay configuration.
+# The IP 192.168.98.118 is used by Wifi (VirtWifi on eth0 renamed to wlan0).
+# SDV uses eth1 in the arm64 config.
+
+# Default host environment expects IP of 192.68.98.3, so default to it.
 VMID="$(getprop ro.boot.virt.address 3)"
-FIRST_IP="$(getprop ro.boot.virt.static_ip1 "192.168.98.118")"
+FIRST_IP="$(getprop ro.boot.virt.static_ip1 "192.168.98.$VMID")"
 DEFAULT_GW_IP="$(getprop ro.boot.virt.static_gateway_ip "192.168.98.1")"
 
 # Only one process of `ip` is spawned which executes all the commands
-# `route add 224.0.0.0/4 dev wlan0` is to enable multicast on wlan0 interface (required for SOMEIP SD)
-echo "link set wlan0 up
-addr add '$FIRST_IP/24' dev wlan0
-route add 224.0.0.0/4 dev wlan0" | ip -b -
+# `route add 224.0.0.0/4 dev eth1` is to enable multicast on eth1 interface (required for SOMEIP SD)
+echo "link set eth1 up
+addr add '$FIRST_IP/24' dev eth1
+route add 224.0.0.0/4 dev eth1" | ip -b -
 
 # Started failing on IVI arm64 recently, does not seem to be mandatory.
 echo "skipping on IVI arm64: ip r add default via '$DEFAULT_GW_IP'"

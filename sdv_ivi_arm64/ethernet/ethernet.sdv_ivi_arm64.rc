@@ -36,7 +36,7 @@ service sdv-ethernet-setup /product/bin/ethernet/ethernet.sdv_ivi_arm64.sh
     oneshot
 
 # Create the network interfaces in separate network namespaces.
-service sdv-ethernet-namespace-setup /product/bin/ethernet/ethernet_namespace_setup.sh wlan0
+service sdv-ethernet-namespace-setup /product/bin/ethernet/ethernet_namespace_setup.sh eth1
     class core
     user root
     group shell
