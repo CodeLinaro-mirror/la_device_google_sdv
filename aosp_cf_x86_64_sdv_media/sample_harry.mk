@@ -40,6 +40,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Enable auto-launch of Harry by default on boot.
 PRODUCT_SYSTEM_PROPERTIES += ro.boot.sdv.har.start_harry=true
+# Enable auto-launch of someip stack and broker by default on boot.
+PRODUCT_SYSTEM_PROPERTIES += ro.boot.sdv.someip.enable=true
 
 SOONG_CONFIG_NAMESPACES += HARRY_PREBUILT
 SOONG_CONFIG_HARRY_PREBUILT += USE_PREBUILT_HARRY_APP
