@@ -50,7 +50,8 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.sdv.google.sample.testing.sdv_debug \
     com.google.sdv.sample.qos_scheduling \
     com_google_sdv_sample_qos_scheduling_orchestration_configurations \
-    someip_samples_orch_config \
+    someip_samples_orch_config_cuj_core_23 \
+    someip_samples_orch_config_cuj_core_26 \
     hm_suspend_to_ram_test_vm_orch_config \
     cujs_orchestration_configurations \
     com.android.sdv.sample.update_manager.client \
