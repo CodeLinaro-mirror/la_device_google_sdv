@@ -19,7 +19,8 @@
 # given SDV Runtime on IVI is currently not supported.
 
 SDV_IVI_TELEMETRY_PACKAGES += \
-    sdv_ivi_telemetry_service_agent
+    sdv_ivi_telemetry_service_agent \
+    SdvTelemetryPermissionStub
 
 ifeq ($(RELEASE_CAR_SDV_TELEMETRY_STATS_PUBLISHER),true)
 SDV_IVI_TELEMETRY_PACKAGES += \
