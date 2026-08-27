@@ -45,8 +45,8 @@ SDV_CORE_SERVICES_SAMPLES_PACKAGES += \
     com.android.sdv.sample.vsidl_provider.apex_with_per_bundle_config_file \
     com.android.sdv.sample.vsidl_provider.apex_with_shared_config_file \
     com.android.sdv.sample.vsidl_vhal_proxy_integration \
+    com.android.sdv.sample.demo_car_controller \
     com.android.sdv.sample.someip \
-    carla_someip_client_cli \
     com.sdv.google.sample.testing.sdv_debug \
     com.google.sdv.sample.qos_scheduling \
     com_google_sdv_sample_qos_scheduling_orchestration_configurations \
