@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # SDV VHAL Proxy
-#/vendor/bin/hw/android.hardware.automotive.vehicle@V1-sdv-emulator-service u:object_r:hal_vehicle_default_exec:s0
+/vendor/bin/hw/android.hardware.automotive.vehicle@V1-sdv-emulator-service u:object_r:hal_vehicle_default_exec:s0
 
 # Allow vendor privileged apps (priv_app domain) and vendor native test clients
 # to load libsdvgatewayclient_jni and other required .so dependencies

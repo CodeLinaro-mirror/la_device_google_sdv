@@ -13,4 +13,4 @@
 # limitations under the License
 
 # /proc/<pid>/ns
-#genfscon nsfs / u:object_r:nsfs:s0
+genfscon nsfs / u:object_r:nsfs:s0
